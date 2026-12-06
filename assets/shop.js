@@ -97,7 +97,7 @@ function renderCart(){
   <h4>${T("Delivery","Livraison")}</h4>
   <div class="pay-opts">
    <label><input type="radio" name="ful" value="pickup" ${c.ful==="pickup"?"checked":""}> ${T("Pick up at Carta Magica Ottawa · free","Ramasser chez Carta Magica Ottawa · gratuit")}<div class="small muted">1179 St. Laurent Blvd, Ottawa ON K1K 3B7</div></label>
-   <label><input type="radio" name="ful" value="ship" ${c.ful==="ship"?"checked":""}> ${T(`Ship in Canada, tracked · ${O.money(S.ship,2)}`,`Expédier au Canada, avec suivi · ${O.money(S.ship,2)}`)}<div class="small muted">${T("Sleeved and toploaded. Demo rate, final rate to be set.","En pochette et toploader. Tarif démo, tarif final à fixer.")}</div></label>
+   <label><input type="radio" name="ful" value="ship" ${c.ful==="ship"?"checked":""}> ${T(`Ship in Canada, tracked · ${O.money(S.ship,2)}`,`Expédier au Canada, avec suivi · ${O.money(S.ship,2)}`)}<div class="small muted">${T("Sleeved, toploaded, and tracked.","En pochette et toploader, avec suivi.")}</div></label>
   </div>
   ${sumHTML(t)}
   ${t.lines.length?`<div class="credit-apply"><div class="small">${T("Credit balance","Solde de crédit")}: <b>${O.money(t.bal,2)}</b> · <a href="../credit/">${T("history","historique")}</a></div>

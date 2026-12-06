@@ -220,7 +220,7 @@ function finish(skipped){
   <div class="choice" id="choice">
    <button data-c="keep"><b>${T("Keep in my vault","Garder dans mon coffre")}</b>${T("Free, insured storage. Decide later.","Entreposage gratuit et assuré. Décide plus tard.")}</button>
    <button data-c="sell"><b>${T("Sell back: ","Revendre : ")}${O.money(credit,2)} ${T("credit","de crédit")}</b>${T("90% of store value in Carta Magica credit. Open for 7 days, no fee.","90 % de la valeur en crédit Carta Magica. Offre ouverte 7 jours, sans frais.")}</button>
-   <button data-c="ship"><b>${T("Ship it in Canada","Expédier au Canada")}</b>${T("Sleeved, toploaded, tracked. No customs. Rates TBD.","Pochette, toploader, suivi. Aucune douane. Tarifs à venir.")}</button>
+   <button data-c="ship"><b>${T("Ship it in Canada","Expédier au Canada")}</b>${T("Sleeved, toploaded, and tracked. No customs. Shipping cost is shown at checkout.","Pochette, toploader et suivi. Aucune douane. Les frais d'expédition sont indiqués au paiement.")}</button>
    <button data-c="pickup"><b>${T("Pick up in Ottawa","Ramasser à Ottawa")}</b>${T("1179 St. Laurent Blvd, during store hours.","1179, boul. St-Laurent, aux heures d'ouverture.")}</button>
   </div>
   <div class="cta-row"><button class="btn ghost sm" id="share">${T("Share this pull (image)","Partager cette carte (image)")}</button><button class="btn ghost sm" id="again">${T("Reset demo","Réinitialiser la démo")}</button><a class="btn ghost sm" href="#odds">${T("See the odds","Voir les probabilités")}</a></div>

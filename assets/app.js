@@ -100,8 +100,8 @@ function initExit(){
   document.addEventListener("mouseout",e=>{if(!e.relatedTarget&&e.clientY<=0)show()});
   // mobile: fast back-scroll toward the top, or 45 s idle
   let lastY=scrollY,lastT=performance.now(),idle;
-  const resetIdle=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(matchMedia("(pointer:coarse)").matches)show()},45000)};
-  addEventListener("scroll",()=>{const now=performance.now(),y=scrollY,v=(y-lastY)/Math.max(1,now-lastT);if(matchMedia("(pointer:coarse)").matches&&v<-2.2&&lastY>700)show();lastY=y;lastT=now;resetIdle()},{passive:true});
+  const resetIdle=()=>{clearTimeout(idle);idle=setTimeout(()=>{if(matchMedia("(pointer:coarse)").matches)show()},90000)};
+  addEventListener("scroll",()=>{const now=performance.now(),y=scrollY,v=(y-lastY)/Math.max(1,now-lastT);/* mobile flick-up trigger removed: fired during normal scrolling */lastY=y;lastT=now;resetIdle()},{passive:true});
   ["touchstart","pointerdown","keydown"].forEach(ev=>addEventListener(ev,resetIdle,{passive:true}));resetIdle();
   O.showExit=()=>{armed=true;SS.set("ouv_exit","");show()};
 }

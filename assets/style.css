@@ -2005,3 +2005,23 @@ picture:has(> .yg25-vid){display:contents}
 @media (max-width:560px){.th-hero .yg25-vid.foil{max-width:120px}}
 video.yg25-vid{background:none}
 .gd-media video[hidden]{display:none!important}
+
+
+/* ===== Mobile polish 2026-12-19: consistent pop-out art, brand cards, week grid ===== */
+@media (max-width:600px){
+  .sp-wrap .sp,.sp-wrap .sp .sp-art{overflow:visible!important}
+  .sp-wrap .sp .sp-art{height:240px!important;min-height:0!important;background:transparent!important}
+  .sp-wrap .sp .sp-char-wrap{position:absolute!important;left:4%!important;right:4%!important;top:auto!important;bottom:0!important;width:92%!important;height:310px!important;max-width:none!important;max-height:none!important;margin:0!important;aspect-ratio:auto!important;transform:none!important}
+  .sp-wrap .sp .sp-char{position:absolute!important;left:0!important;right:0!important;top:0!important;bottom:0!important;width:100%!important;height:100%!important;max-width:none!important;max-height:none!important;margin:0!important;object-fit:contain!important;object-position:50% 100%!important;-webkit-mask-image:linear-gradient(to top,transparent 0,#000 12%)!important;mask-image:linear-gradient(to top,transparent 0,#000 12%)!important;clip-path:none!important}
+  .sp-wrap{padding-top:60px}
+  .bcs .bc{padding-top:205px!important}
+  .bcs .bc>.bc-char,.bcs .bc>.bc-char-pic{position:absolute!important;z-index:1;top:-66px!important;left:4%!important;right:4%!important;bottom:auto!important;width:92%!important;height:262px!important;max-width:none!important;margin:0!important;display:block}
+  .bcs .bc>.bc-char,.bcs .bc>.bc-char-pic .bc-char{object-fit:contain!important;object-position:50% 100%!important}
+  .bcs .bc>.bc-char-pic .bc-char{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;max-width:none!important;margin:0!important}
+  .bcs .bc .bc-card{z-index:2}
+  .week{grid-auto-rows:1fr}
+  .week .wk{height:100%;display:flex;flex-direction:column}
+  .week .wk-b{flex:1;display:flex;flex-direction:column;justify-content:flex-start}
+  .week .wk-l{gap:4px}.week .wk-l a{padding:3px 7px;font-size:11.5px}
+}
+

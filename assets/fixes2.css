@@ -1,0 +1,35 @@
+/* fixes-2 (24 Dec 2026): mobile fixes at phone widths */
+
+/* Cookie banner: on phones it sits in normal page flow after the header, so it never covers the first screen. */
+@media (max-width:600px){
+  #cookieBar.ck-flow{position:static!important;left:auto!important;right:auto!important;bottom:auto!important;max-width:none!important;margin:0!important;border-radius:0!important;border-left:0!important;border-right:0!important;box-shadow:none!important;padding:10px 14px!important}
+  #cookieBar.ck-flow p{font-size:13px;line-height:1.35}
+}
+
+/* FR (and EN) per-card tables: fit the phone width, no sideways scroll. */
+@media (max-width:600px){
+  .tbl-wrap{overflow-x:visible}
+  .tbl-wrap > table.tbl{width:100%;table-layout:fixed}
+  .tbl-wrap > table.tbl th, .tbl-wrap > table.tbl td{padding:8px 6px;overflow-wrap:anywhere;word-break:normal;hyphens:auto}
+  .tbl-wrap > table.tbl th{font-size:11px;letter-spacing:.02em}
+  .tbl-wrap > table.tbl td{font-size:13px}
+  details.lineup-cards details{margin-left:4px!important}
+}
+
+/* Tap targets: at least 44px on touch screens and small screens. */
+@media (max-width:900px), (pointer:coarse){
+  a[href], button, summary, select, textarea, input:not([type=hidden]), [role=button]{min-height:44px}
+  a[href]{display:inline-flex;align-items:center;justify-content:center;min-width:44px}
+  a.brand, .links a, footer a, .cta-row a, .btn, button.btn{min-height:44px}
+  button, .btn, summary, .links a, footer a{min-width:44px}
+  summary{display:flex;align-items:center;flex-wrap:wrap;gap:4px}
+  input[type=checkbox], input[type=radio]{min-width:44px;min-height:44px;width:44px;height:44px;flex:none}
+  label:has(> input[type=checkbox]), label:has(> input[type=radio]){min-height:44px;display:inline-flex;align-items:center}
+  .burger, .lang, button.x{min-width:44px;min-height:44px}
+  .wk-l a, .wk-date{min-height:44px}
+}
+
+/* Build-your-own (fixes-2) */
+.bld-step{margin-top:22px}
+.bld-pools,.bld-builds{display:flex;flex-wrap:wrap;gap:8px}
+.bld .callout{border:1px solid var(--line);border-radius:12px;padding:12px 14px}

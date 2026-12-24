@@ -1,8 +1,0 @@
-Gate D - noindex and robots.txt
-run: 2026-12-24 17:54:32 Athens
-HTML files: 51; with noindex robots meta: 51
-robots.txt:
-User-agent: *
-Disallow: /
-
-RESULT: PASS

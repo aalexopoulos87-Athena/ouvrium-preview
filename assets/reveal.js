@@ -67,7 +67,7 @@ const snd={
     lp.type="lowpass";lp.frequency.setValueAtTime(300,t);lp.frequency.exponentialRampToValueAtTime(900+lvl*700,t+dur);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.035+lvl*.012,t+dur*.9);g.gain.exponentialRampToValueAtTime(.0001,t+dur+.08);
     o.connect(lp).connect(g).connect(a.destination);o.start(t);o.stop(t+dur+.1);noise(dur,400,2500+lvl*1500,.05+lvl*.03)},
   impact:(lvl)=>{const a=A();if(!a)return;const t=a.currentTime;const o=a.createOscillator(),g=a.createGain();o.type="sine";o.frequency.setValueAtTime(70+lvl*6,t);o.frequency.exponentialRampToValueAtTime(32,t+.45);
-    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25+lvl*.08,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.55);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.6);noise(.22,3000,300,.19+lvl*.05)},
+    g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.25+lvl*.08,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.55);o.connect(g).connect(a.destination);o.start(t);o.stop(t+.6);noise(.22,3000,300,.18+lvl*.05)},
   chord:(lvl)=>{const sets=[[523.25,659.25,783.99],[523.25,659.25,783.99,987.77],[523.25,659.25,783.99,987.77,1174.66]];const ch=sets[Math.min(2,Math.max(0,lvl-2))];
     ch.forEach((f,i)=>{tone(f,i*.06,1.2+lvl*.3,.05,"triangle");tone(f*1.0035,i*.06+.01,1.2+lvl*.3,.03,"sine")});
     if(lvl>=3)[2093,2637,3136].forEach((f,i)=>tone(f,.35+i*.11,.5,.025,"sine"));if(lvl>=4)[3520,4186,3136,4699].forEach((f,i)=>tone(f,.9+i*.09,.35,.018,"sine"))},

@@ -11,6 +11,9 @@ Earlier releases are in the git history (v1 8354ec2, v2 0094c5b, build-your-own 
 - assets/app.js: dead exit pop-up handler (initExit) and daily free reveal handler (initDaily, O.daily, O.today, dayDiff) removed.
 - assets/reveal.js: sound constant restored from .19+lvl*.05 to .18+lvl*.05 (the .18 is a known ban-scan false match).
 - All changes are made by the generator post-step fixes3.py, run after fixes2.
+- CTO review follow-up: the share image drawn by assets/reveal.js no longer has the "Powered by Carta Magica · Ottawa & Montréal" line (it was English only; there was no FR equivalent). The remaining caption ("DEMO PULL · Ouvrium preview · not a real award" / "TIRAGE DÉMO · aperçu Ouvrium · aucun prix réel") moves down from y=1200 to y=1230 on the 1080x1350 image so the bottom stays balanced.
+- CTO review follow-up: tools/ban_scan.py now skips the gate-logs/ folder and CHANGES.md. Documentation: tools/BAN_SCAN.md.
+- Removing the home waitlist form (inside the removed "Founding members" section) was approved by the CTO. assets/builder-core.js is left for a later, separate PR.
 
 ## 2026-12-24 (fixes-2): quick fixes and Build-your-own back · BRANCH preview/fixes-2
 

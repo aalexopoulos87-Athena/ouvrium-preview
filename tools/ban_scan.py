@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Ban-list scan over the whole generated site (EN + FR), including buyback, chase, Prismatic, house edge."""
+"""Ban-list scan over the whole generated site (EN + FR), including buyback, chase, Prismatic, house edge.
+
+Usage: python3 tools/ban_scan.py <site_dir> [-v]
+
+Excluded since preview/fixes-3 (CTO decision, 24 Dec 2026): the gate-logs/ folder and every file named
+CHANGES.md. Gate logs quote ban-list terms and totals, and CHANGES.md is the change history; neither is
+site copy. README.md and tools/ are still scanned. See tools/BAN_SCAN.md."""
 import os, re, sys, html
 from collections import defaultdict
 root = sys.argv[1]
@@ -28,9 +34,13 @@ hits = defaultdict(list)
 for dp, dn, fs in os.walk(root):
     if '.git' in dp.split(os.sep):
         continue
+    if 'gate-logs' in os.path.relpath(dp, root).split(os.sep):
+        continue  # gate logs quote ban-list terms; not site copy
     for f in fs:
         if not f.endswith(exts):
             continue
+        if f == 'CHANGES.md':
+            continue  # change history; not site copy
         p = os.path.join(dp, f)
         try:
             s = open(p, encoding='utf-8').read()

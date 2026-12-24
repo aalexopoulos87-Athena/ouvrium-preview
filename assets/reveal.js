@@ -250,8 +250,7 @@ function shareImage(c,total){
   g.fillStyle="#fff";g.font="56px Georgia";wrapText(g,c.name.split(" - ")[0],W/2,560,440,64);
   g.fillStyle="#F6E3A1";g.font="bold 64px system-ui";g.fillText(O.money(c.value,2),W/2,820);
   g.fillStyle="#fff";g.font="40px system-ui";g.fillText(pack.name+" "+O.money(pack.price,0)+" CAD",W/2,990);
-  g.fillStyle="#9AA3B8";g.font="32px system-ui";g.fillText(O.t("DEMO PULL · Ouvrium preview · not a real award","TIRAGE DÉMO · aperçu Ouvrium · aucun prix réel"),W/2,1200);
-  g.fillText("Powered by Carta Magica · Ottawa & Montréal",W/2,1260);
+  g.fillStyle="#9AA3B8";g.font="32px system-ui";g.fillText(O.t("DEMO PULL · Ouvrium preview · not a real award","TIRAGE DÉMO · aperçu Ouvrium · aucun prix réel"),W/2,1230);
   cv.toBlob(async b=>{const f=new File([b],"ouvrium-demo-pull.png",{type:"image/png"});
     try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Ouvrium demo pull"});return}}catch(e){}
     const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="ouvrium-demo-pull.png";document.body.appendChild(a);a.click();a.remove();O.toast(O.t("Image saved: ouvrium-demo-pull.png","Image enregistrée : ouvrium-demo-pull.png"))},"image/png");

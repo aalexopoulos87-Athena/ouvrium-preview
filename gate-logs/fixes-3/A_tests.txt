@@ -1,6 +1,6 @@
 Gate A - builder tests (14)
-repo: aalexopoulos87-Athena/ouvrium-preview  branch: preview/fixes-3 (working tree, base main 729dbe7)
-run: 2026-12-24 17:48:21 Athens
+repo: aalexopoulos87-Athena/ouvrium-preview  branch: preview/fixes-3 (CTO review update, base main 729dbe7)
+run: 2026-12-24 18:24:09 Athens
 $ python3 tools/test_builder.py -v
 test_available_copies_equal_stock_minus_reserved (__main__.AllocatedStockExcluded.test_available_copies_equal_stock_minus_reserved) ... /workspace/ouvrium-build/fixes-3/repo/tools/test_builder.py:160: ResourceWarning: unclosed file <_io.TextIOWrapper name='/workspace/ouvrium-build/fixes-3/repo/tools/reserved_pools.csv' mode='r' encoding='utf-8-sig'>
   for r in csv.DictReader(open(os.path.join(HERE, 'reserved_pools.csv'), encoding='utf-8-sig')):
@@ -27,7 +27,7 @@ test_published_builds_pass_validator (__main__.ValidBuilds.test_published_builds
 test_template_pool_builds_and_meets_formula (__main__.ValidBuilds.test_template_pool_builds_and_meets_formula) ... ok
 
 ----------------------------------------------------------------------
-Ran 14 tests in 4.140s
+Ran 14 tests in 4.061s
 
 OK
 exit code: 0

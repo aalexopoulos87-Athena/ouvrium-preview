@@ -1,6 +1,6 @@
 Gate A - builder validator
-repo: aalexopoulos87-Athena/ouvrium-preview  branch: preview/fixes-3 (working tree, base main 729dbe7)
-run: 2026-12-24 17:48:21 Athens
+repo: aalexopoulos87-Athena/ouvrium-preview  branch: preview/fixes-3 (CTO review update, base main 729dbe7)
+run: 2026-12-24 18:24:09 Athens
 $ python3 tools/validate_builder.py .
 Build-your-own validator (stock export 23 Nov 2026 minus copies reserved to the 11 packs)
 reserved copies in reserved_pools.csv: 4406

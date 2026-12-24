@@ -1,36 +1,37 @@
-Gate B - ban scan
-repo: aalexopoulos87-Athena/ouvrium-preview  branch: preview/fixes-3 (working tree, before gate logs are added)
-run: 2026-12-24 17:48:12 Athens
+Gate B - ban scan (excludes gate-logs/ and CHANGES.md since this update)
+repo: aalexopoulos87-Athena/ouvrium-preview  branch: preview/fixes-3 (CTO review update)
+run: 2026-12-24 18:24:13 Athens
 $ python3 tools/ban_scan.py .
-== win/wins/won/winning/winner: 27
+== win/wins/won/winning/winner: 28
 == gagner/gagné variants: 0
-== prize(s): 58
+== prize(s): 57
 == prix: 188
 == lot(s)/gros lot: 0
-== chase: 5
-== vedette: 2
-== house edge / avantage maison: 3
+== chase: 3
+== vedette: 0
+== house edge / avantage maison: 0
 == jackpot: 0
 == bet/betting: 0
 == pari(s/er): 0
 == odds of winning: 0
 == cash out: 0
 == near-miss / quasi-gain: 0
-== buyback / rachat: 71
-== sell-back / revente / revendre: 2
-== Prismatic / Prismatique: 315
-== 18+: 3
-total 674
+== buyback / rachat: 66
+== sell-back / revente / revendre: 0
+== Prismatic / Prismatique: 311
+== 18+: 1
+total 654
 exit code: 0
 
 $ python3 tools/ban_scan.py . -v
-== win/wins/won/winning/winner: 27
+== win/wins/won/winning/winner: 28
    pack-onepiece-10.html: l="fr">1 sur 244|||||Tony Tony.Chopper (Winner Pack 2024 Oct.-Dec.) - OP04-010 - C - F
    pack-onepiece-10.html: data-l="fr">1 sur 244|||||Roronoa Zoro (Winner Pack 2025 Vol. 3) - EB02-019 - R - Foil
    pack-onepiece-10.html: ta-l="fr">1 sur 333|||||Monkey.D.Luffy (Winner Pack 2026 Vol. 2) - P-106 - P - Foil<di
    pack-all-50.html: ta-l="fr">1 sur 262|||||Monkey.D.Luffy (Winner Pack 2026 Vol. 2) - P-106 - P - Foil<di
    signup.html:  notre part||||We won't email about this again. If Ouvrium is
    pack-onepiece-25.html: -l="fr">1 sur 71|||||Tony Tony.Chopper (Winner Pack 2024 Oct.-Dec.) - OP04-010 - C - F
+   tools/BAN_SCAN.md: for "price"; - README history; - the listed false matches: "won't", ".18" in code, "purchases". ## Exc
    assets/data.js: tion", "One Piece", 32.01, 1, 802596], ["Tony Tony.Chopper (Winner Pack 2024 Oct.-Dec.) - OP04-010 - C - F
    assets/data.js: ce Promos", "One Piece", 28.43, 1, 802100], ["Roronoa Zoro (Winner Pack 2025 Vol. 3) - EB02-019 - R - Foil
    assets/data.js:  - OP15", "One Piece", 69.99, 1, 814099], ["Monkey.D.Luffy (Winner Pack 2026 Vol. 2) - P-106 - P - Foil", 
@@ -53,13 +54,12 @@ $ python3 tools/ban_scan.py . -v
    assets/tp/onepiece-10.js:  - OP15", "One Piece", 69.99, 1, 814099], ["Monkey.D.Luffy (Winner Pack 2026 Vol. 2) - P-106 - P - Foil", 
    assets/tp/onepiece-25.js: peed", "One Piece", 33.16, 2, 802728], ["Tony Tony.Chopper (Winner Pack 2024 Oct.-Dec.) - OP04-010 - C - F
 == gagner/gagné variants: 0
-== prize(s): 58
+== prize(s): 57
    pack-yugioh-25.html: limited Edition|Duelist League 2011 Prize Cards| · 2 copies</spa
    pack-yugioh-25.html: limited Edition|Duelist League 2011 Prize Cards|||Yu-Gi-Oh!|<td c
    pack-yugioh-25.html: limited Edition|Duelist League 2011 Prize Cards|||Yu-Gi-Oh!|<td c
    pack-yugioh-25.html: limited Edition|Duelist League 2011 Prize Cards|||Yu-Gi-Oh!|<td c
    pack-yugioh-25.html: limited Edition|Duelist League 2011 Prize Cards|||Yu-Gi-Oh!|<td c
-   CHANGES.md:  pack and card is open every day. No timers, no urgency, no prizes. - "This week" calendar now uses the sa
    pack-yugioh-5.html: limited Edition|Duelist League 2011 Prize Cards|||Yu-Gi-Oh!|<td c
    pack-yugioh-5.html: limited Edition|Duelist League 2011 Prize Cards|||Yu-Gi-Oh!|<td c
    pack-yugioh-5.html: limited Edition|Duelist League 2011 Prize Cards|||Yu-Gi-Oh!|<td c
@@ -284,7 +284,7 @@ $ python3 tools/ban_scan.py . -v
    assets/reveal.js:  price; the odds are below.`,`${O.money(tot,2)} en cartes · prix du paquet ${O.money(pack.price,0)}. La 
    assets/reveal.js:  |||${T("Total vs pack price","Total vs prix du paquet")}|||<b
    assets/reveal.js: cune carte, aucun crédit ni argent n'est échangé. Valeurs : prix en magasin Ouvrium Ottawa (export du 10
-   assets/reveal.js: w · not a real award","TIRAGE DÉMO · aperçu Ouvrium · aucun prix réel"),W/2,1200); g.fillText("Powered
+   assets/reveal.js: w · not a real award","TIRAGE DÉMO · aperçu Ouvrium · aucun prix réel"),W/2,1230); cv.toBlob(async b=>
    assets/builder.js: ed from the pool: price = expected card value ÷ 0.90.", "Le prix est calculé à partir du bassin : prix =
    assets/builder.js: d value ÷ 0.90.", "Le prix est calculé à partir du bassin : prix = valeur attendue de la carte ÷ 0,90.")
    assets/builder.js: due de la carte est sortie de la fourchette de 88 à 92 % du prix, ou une carte n'est plus disponible. Ri
@@ -302,26 +302,19 @@ $ python3 tools/ban_scan.py . -v
    credit/index.html: edit.|||Taxes et retours :| les prix sont avant taxes; l'application de la T
    credit/index.html: lto:info@ouvrium.com">info@ouvrium.com|. 19 ans et plus. Prix en dollars canadiens. Les paquets Ouvri
 == lot(s)/gros lot: 0
-== chase: 5
-   CHANGES.md:  and the demo draw are unchanged. - Copy swaps, EN and FR: "chase" → "Top" / "top card" (FR "vedette"/"ch
-   CHANGES.md: chase" → "Top" / "top card" (FR "vedette"/"chasse" used for chase → "carte top"); "house edge" / "avant
+== chase: 3
    assets/pool.js: ","Lightning Overdrive","Yu-Gi-Oh",3.71,3,748704],["S-Force Chase - LIOV-EN077 - Ultra Rare - 1st Edition
    assets/shop-data.js: n Promos",0,3.21,2,566143,2,"bwp/BW61_hires.png"],["S-Force Chase - LIOV-EN077 - Ultra Rare - 1st Edition
    assets/builder-data.js: Lightning Overdrive","Yu-Gi-Oh!",2.94,8],"748717":["S-Force Chase - LIOV-EN077 - Ultra Rare - 1st Edition
-== vedette: 2
-   CHANGES.md: der tier names: "Carte forte" and "Carte phare" instead of "vedette" / "Carte hit"; reveal aria text "Carte
-   CHANGES.md:  - Copy swaps, EN and FR: "chase" → "Top" / "top card" (FR "vedette"/"chasse" used for chase → "carte top")
-== house edge / avantage maison: 3
-   CHANGES.md: d" (FR "vedette"/"chasse" used for chase → "carte top"); "house edge" / "avantage maison" removed in favour 
-   CHANGES.md: "/"chasse" used for chase → "carte top"); "house edge" / "avantage maison" removed in favour of "expected card va
-   CHANGES.md: e de la carte" (the edge figure beside it is dropped; the House edge column on theme pages is removed becaus
+== vedette: 0
+== house edge / avantage maison: 0
 == jackpot: 0
 == bet/betting: 0
 == pari(s/er): 0
 == odds of winning: 0
 == cash out: 0
 == near-miss / quasi-gain: 0
-== buyback / rachat: 71
+== buyback / rachat: 66
    pack-yugioh-25.html: n">Shop||Boutique||||Trade-in|
    pack-yugioh-25.html: |Probabilités et équité||||Trade-in|
    pack-gundam-5.html: n">Shop||Boutique||||Trade-in|
@@ -330,11 +323,6 @@ $ python3 tools/ban_scan.py . -v
    fairness.html: |Probabilités et équité||||Trade-in|
    pack-onepiece-10.html: n">Shop||Boutique||||Trade-in|
    pack-onepiece-10.html: |Probabilités et équité||||Trade-in|
-   CHANGES.md: redit) removed, with their source lines. - Copy, EN and FR: buyback / sell-back -> trade-in for store credi
-   CHANGES.md: m-site/backups/2026-11-16-credit-*` (src/*.py, site/assets, buyback/vault/index HTML). ### New files - `as
-   CHANGES.md: istory `ouv_credit_hist`); credit is earned only from 90% buybacks; `O.creditEarn` / `O.creditSpend`; head
-   CHANGES.md: ck is opened (tear or Skip); panel re-arms on "Reset demo"; buyback now writes a history line and shows "
-   CHANGES.md:  `index.html`: extra "Or shop singles with credit" button. `buyback.html`: "Spend it two ways" callout link
    pack-pokemon-5.html: n">Shop||Boutique||||Trade-in|
    pack-pokemon-5.html: |Probabilités et équité||||Trade-in|
    pack-yugioh-5.html: n">Shop||Boutique||||Trade-in|
@@ -393,16 +381,10 @@ $ python3 tools/ban_scan.py . -v
    credit/index.html: Shop||Boutique||||Trade-in|
    credit/index.html: r">Ouvrir un paquet||||About trade-in<
    credit/index.html: an data-l="fr">Probabilités et équité||||Trade-in|
-== sell-back / revente / revendre: 2
-   CHANGES.md: oved, with their source lines. - Copy, EN and FR: buyback / sell-back -> trade-in for store credit; "Keep in 
-   CHANGES.md: ditpage.js`: /credit/ wallet balance, history table, "Demo: sell back a sample pull". - `shop/index.html`: sh
-== Prismatic / Prismatique: 315
+== sell-back / revente / revendre: 0
+== Prismatic / Prismatique: 311
    pack-yugioh-25.html: span>||||Red-Eyes Dark Dragoon - MP22-EN264 - Prismatic Secret Rare - 1st Edition<div class="sm
    pack-yugioh-25.html: 0|||||Thunder Dragondark - MP19-EN167 - Prismatic Secret Rare - Unlimited Edition<div cla
-   CHANGES.md: dam-25/50, onepiece-50/100, pokemon-50/100). - Brand page: "prismatic title card" wording replaced with "irid
-   CHANGES.md: ary choice and "Trade-in for store credit" the secondary; Prismatic -> Top tier; 19+. Footer: "[NUMBER] Ont
-   CHANGES.md: umber, rarity, set, shelf price, tier). It shows the real Prismatic-tier chance from the pack's published o
-   CHANGES.md: cended Heroes, images.scrydex.com), Umbreon ex 161/131 SIR (Prismatic Evolutions), Charizard 4/102 Holo (Ba
    pack-yugioh-5.html: 6|||||Magicalized Fusion - MP20-EN245 - Prismatic Secret Rare - 1st Edition<div class="sm
    pack-yugioh-5.html: >1 sur 606|||||Swap Frog - RA03-EN005 - Prismatic Collector's Rare - 1st Edition<div clas
    pack-yugioh-5.html: r>||Blue-Eyes Alternative White Dragon - RA02-EN010 - Prismatic Collector's Rare - 1st Edition<div clas
@@ -712,8 +694,6 @@ $ python3 tools/ban_scan.py . -v
    assets/tp/yugioh-10.js: -Oh!", 12.57, 2, 746100], ["Favorite Contact - MP24-EN063 - Prismatic Secret Rare - 1st Edition", "25th Anniv
    assets/tp/yugioh-10.js:  "Yu-Gi-Oh!", 65.57, 3, 77890], ["Dark Magician - PCY-004 - Prismatic Secret Rare - Limited Edition", "Power 
    assets/tp/yugioh-10.js: 3.99, 1, 78299], ["Legendary Dragon of White - WSUP-EN051 - Prismatic Secret Rare - 1st Edition", "World Supe
-== 18+: 3
-   CHANGES.md: ets/reveal.js: sound constant restored from .19+lvl*.05 to .18+lvl*.05 (the .18 is a known ban-scan fal
-   CHANGES.md: rovince" replaced with "19+ everywhere in Canada". No other 18+ remained. - Removed the "Daily free rev
+== 18+: 1
    assets/reveal.js: (a.destination);o.start(t);o.stop(t+.6);noise(.22,3000,300,.18+lvl*.05)}, chord:(lvl)=>{const sets=[[
-total 674
+total 654

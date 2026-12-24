@@ -1,6 +1,6 @@
 Gate A - pool validator
-repo: aalexopoulos87-Athena/ouvrium-preview  branch: preview/fixes-3 (working tree, base main 729dbe7)
-run: 2026-12-24 17:48:21 Athens
+repo: aalexopoulos87-Athena/ouvrium-preview  branch: preview/fixes-3 (CTO review update, base main 729dbe7)
+run: 2026-12-24 18:24:09 Athens
 $ python3 tools/validate_pools.py tools/reserved_pools.csv
 CSV: tools/reserved_pools.csv
 rows 2292, copies 4406, listed $83,666.50

@@ -1,5 +1,5 @@
-Gate C - fixes-3 content checks and earlier quick fixes (local preview/fixes-3)
-run: 2026-12-24 17:52:18 Athens
+Gate C - fixes-3 content checks and earlier quick fixes (local preview/fixes-3, CTO review update)
+run: 2026-12-24 18:28:03 Athens
 $ python3 f3_check.py http://localhost:8768/ <site root>
 STATIC
   html pages: 51
@@ -18,3 +18,9 @@ RENDERED (headless Chrome, EN and FR, 1280px and 390px)
   fr 390px: pages 51, footer brand line visible 0, pages with founding/skill-testing text [], page errors []
   builder: pools offered ['all', 'unionarena'], builds shown 7, errors []
 exit code: 0
+
+Share image check (reveal.js):
+  'Powered by Carta Magica' occurrences in assets/reveal.js: 0
+  'Propulsé par' occurrences in assets/reveal.js: 0
+W/2,1230
+  share images generated (EN/FR) in screenshots-share/: share-image-after-en.png, share-image-after-fr.png; no page errors

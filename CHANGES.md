@@ -14,6 +14,25 @@ on smaller screens, or Saturday's taller `top:-88px` when the subject sits at th
 soft mask fade in the overflow that is solid by the gold edge, same layering and shadows. Art pixels
 are not redrawn. New or replaced spotlight art must ship with this treatment; a rebuild must keep it.
 
+## 2026-12-24 (odds): five-tier base odds, minimum card value, retail copy · BRANCH preview/odds-update, NOT DEPLOYED
+
+Prepared on branch `preview/odds-update` only. `main` (GitHub Pages) is unchanged until Boss's direct go, confirmed by the CTO.
+
+- Every pack page (5 core + 15 themed) now shows, above "Full odds table":
+  - **Minimum card value**: 30% of the pack price, or 40% for packs of $25 and up (ADR-0001 Amendment 2), in CAD.
+  - **Base odds (5 tiers, card value / pack price)**: Floor 30–60% (40–60% at $25+) 50% · Near 60–100% 20% ·
+    Hit 1–2× 24% · Big hit 2–5× 4.5% · Top 5× and up 1.5%. The existing per-pack odds tables and the demo draw are unchanged.
+- Copy swaps, EN and FR: "chase" → "Top" / "top card" (FR "vedette"/"chasse" used for chase → "carte top");
+  "house edge" / "avantage maison" removed in favour of "expected card value" / "valeur attendue de la carte"
+  (the edge figure beside it is dropped; the House edge column on theme pages is removed because it repeated 100% − EV).
+  Amendment 2 retail list: "Responsible play" / "Play well" → "Responsible Purchasing", FR "Jeu responsable" → "Achats responsables".
+  French copy is a draft pending translator review.
+- Generator: `/workspace/ouvrium-site/src/build.py` (not in this repo) runs `src/odds_update.py` as a post step.
+  That step first replays the live-site edits committed after the generator last matched `main` (inventory sync 23 Nov,
+  placeholder removal 6 Dec, mobile polish 19 Dec and others), because `builder_build.py` currently stops the build
+  ("example card not found: Boa Hancock (SP) - OP12-014") and a raw rebuild would otherwise revert those edits.
+- Unchanged: noindex, preview banner, prices, odds data, demo draws, art and media.
+
 ## 2026-11-26 (gy25 v2): Gundam $25/$50 and Yu-Gi-Oh! $25 redone with the full card-to-scene cycle · DEPLOYED TO PREVIEW
 
 Owner review (26 Nov): keep the motion/effects, but add the full cycle the $5 / Pokemon loops use:

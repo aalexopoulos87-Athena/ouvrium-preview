@@ -86,16 +86,16 @@ function summary(){
   <div class="bld-kv"><span>${T("Expected value","Valeur attendue")}</span><b>${O.money(ev,2)} · ${pc(ev/P,0)}</b></div>
   <div class="bld-kv"><span>${T("90% credit buyback value","Valeur de rachat à 90 % en crédit")}</span><b>${O.money(ev*.9,2)} · ${pc(ev*.9/P,1)}</b></div>
   <div class="bld-kv"><span>${T("Packs to hit one of your picks","Paquets pour une de tes vedettes")}</span><b>${oneIn(sol.pH)}</b></div>
-  <div class="bld-kv"><span>${T("Packs to hit a chase (5×+)","Paquets pour une vedette 5 ×+")}</span><b>${sol.ptc?oneIn(1/sol.ptc):T("no 5× card","aucune carte 5 ×")}</b></div>
-  <div class="bld-kv"><span>${T("Average cost to hit a chase","Coût moyen pour une vedette")}</span><b>${sol.cost?O.money(sol.cost,0):"—"}</b></div>
+  <div class="bld-kv"><span>${T("Packs to hit a top card (5×+)","Paquets pour une carte top 5 ×+")}</span><b>${sol.ptc?oneIn(1/sol.ptc):T("no 5× card","aucune carte 5 ×")}</b></div>
+  <div class="bld-kv"><span>${T("Average cost to hit a top card","Coût moyen pour une carte top")}</span><b>${sol.cost?O.money(sol.cost,0):"—"}</b></div>
   <div class="bld-kv muted small"><span>${T("Competitor median at this price","Médiane concurrents à ce prix")}${ben.fb?"*":""}</span><span>${ben.v?oneIn(1/ben.v):"—"}</span></div>
   <div class="bld-kv"><span>${T("Minimum card value","Valeur minimale par carte")}</span><b>${O.money(sol.floor,2)}</b></div>
   <div class="bld-kv"><span>${T("Series size (stock-limited)","Taille de série (selon le stock)")}</span><b>${sol.series.toLocaleString(fr()?"fr-CA":"en-CA")} ${T("opens","ouvertures")}</b></div>
   <h4>${T("Odds per hit","Probabilité par vedette")}</h4><table class="tbl sm">${hitRows}</table>
   <h4>${T("Odds per tier","Probabilité par palier")}</h4><table class="tbl sm"><tr><td>${T("Medium","Moyen")} <span class="small muted">${T("avg","moy.")} ${O.money(sol.med.mean,2)}</span></td><td class="num">${pc(sol.pM,2)}</td><td class="num">${oneIn(sol.pM)}</td></tr><tr><td>${T("Low","Bas")} <span class="small muted">${T("avg","moy.")} ${O.money(sol.low.mean,2)}</span></td><td class="num">${pc(sol.pL,2)}</td><td class="num">${oneIn(sol.pL)}</td></tr></table>
   <table class="tbl sm" style="margin-top:6px">${tierRows}</table>
-  <p class="small muted" style="margin:6px 0 0">${T("Chase = card worth 5× the price or more, same as the themed pages.","Vedette = carte valant 5 × le prix ou plus, comme les pages thématiques.")}${ben.fb?" "+T("*Pokémon median used (no data for this game).","*Médiane Pokémon utilisée (aucune donnée pour ce jeu)."):""}</p>`;
-  $("#peek").innerHTML=`${O.money(P,0)} · EV ${pc(ev/P,0)} · ${T("chase","vedette")} ${sol.ptc?oneIn(1/sol.ptc):"—"} <span class="muted">▲</span>`;
+  <p class="small muted" style="margin:6px 0 0">${T("Top card = card worth 5× the price or more, same as the themed pages.","Carte top = carte valant 5 × le prix ou plus, comme les pages thématiques.")}${ben.fb?" "+T("*Pokémon median used (no data for this game).","*Médiane Pokémon utilisée (aucune donnée pour ce jeu)."):""}</p>`;
+  $("#peek").innerHTML=`${O.money(P,0)} · EV ${pc(ev/P,0)} · ${T("top card","carte top")} ${sol.ptc?oneIn(1/sol.ptc):"—"} <span class="muted">▲</span>`;
 }
 function bench(P){const b=BD.bench[st.theme==="all"?"pokemon":st.theme]||BD.bench.pokemon;const k=P<15?"0-15":P<40?"15-40":P<80?"40-80":P<180?"80-180":P<400?"180-400":"400-1000000000";return {v:b[k],fb:!!b.fallback||st.theme==="all"}}
 function allOdds(){

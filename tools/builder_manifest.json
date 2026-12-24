@@ -1,0 +1,82 @@
+{
+ "stock_export": "Carta Magica Ottawa inventory export, 23 Nov 2026",
+ "pools": [
+  {
+   "id": "all",
+   "stock_products": 15792,
+   "stock_copies": 87817,
+   "valid_builds_found": 14,
+   "published": [
+    7.26,
+    14.99,
+    26.81,
+    99.33,
+    179.78,
+    233.83,
+    401.55
+   ],
+   "available": true
+  },
+  {
+   "id": "pokemon",
+   "stock_products": 7242,
+   "stock_copies": 37147,
+   "valid_builds_found": 0,
+   "published": [],
+   "available": false
+  },
+  {
+   "id": "yugioh",
+   "stock_products": 5576,
+   "stock_copies": 24197,
+   "valid_builds_found": 0,
+   "published": [],
+   "available": false
+  },
+  {
+   "id": "onepiece",
+   "stock_products": 255,
+   "stock_copies": 2339,
+   "valid_builds_found": 0,
+   "published": [],
+   "available": false
+  },
+  {
+   "id": "gundam",
+   "stock_products": 202,
+   "stock_copies": 3643,
+   "valid_builds_found": 0,
+   "published": [],
+   "available": false
+  },
+  {
+   "id": "unionarena",
+   "stock_products": 1416,
+   "stock_copies": 14177,
+   "valid_builds_found": 7,
+   "published": [
+    7.29,
+    15.29,
+    30.41,
+    35.1
+   ],
+   "available": true
+  },
+  {
+   "id": "riftbound",
+   "stock_products": 947,
+   "stock_copies": 6037,
+   "valid_builds_found": 0,
+   "published": [],
+   "available": false
+  },
+  {
+   "id": "magic",
+   "stock_products": 154,
+   "stock_copies": 277,
+   "valid_builds_found": 0,
+   "published": [],
+   "available": false
+  }
+ ]
+}

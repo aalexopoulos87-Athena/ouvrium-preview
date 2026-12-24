@@ -88,6 +88,7 @@ function initFeed(){
 
 /* ---------- exit intent: one modal per session ---------- */
 function initExit(){
+  return; /* fixes-2: founding-member pop-up removed */
   const m=$("#exitModal");if(!m)return;
   if(SS.get("ouv_exit"))return;
   if(/signup\.html/.test(location.pathname))return;

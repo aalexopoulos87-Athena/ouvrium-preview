@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Validate the reserved pools CSV against the approved 11-pack lineup (Spec for CTO, 24 Dec 2026).
 
-Usage: python3 tools/validate_pools.py [reserved_pools.csv]
+Usage: python3 tools/validate_pools.py [reserved_pools.csv] [stock_export.csv]
+Stock export: Carta Magica Ottawa Crystal Commerce inventory search 326 (23 Nov 2026), column "Total Qty".
 Read-only: never modifies the CSV. Exit code 1 if any pack fails.
 
 Checks per pack:
@@ -10,12 +11,13 @@ Checks per pack:
   * caps: hit <= 1.75x, big hit <= 4x, top <= 8x, with the approved exceptions
   * tier odds 50/20/24/4.5/1.5 applied; EV 88-92% of price; share of pulls at or above price about 30%
   * reserved copies per tier match the spec table; run size not above reserved copies
-  * a product sits in one pack pool only
+  * per product: sum of reserved copies across all packs <= copies in stock (CTO decision 24 Dec 2026)
 Within a tier each reserved copy is equally likely, so tier means are copy-weighted.
 """
 import csv, sys, os
 from collections import defaultdict
 
+STOCK_DEFAULT = '/workspace/ottawa-exports/2026-11-23/cartamagicaottawa-inventory-search-326.csv'
 DEFAULT = '/workspace/shared/artifacts/legal-director/2026-12/ouvrium-pack-pricing/2026-12-24_Ouvrium_Pack_Pricing_vs_Stock_v2_reserved_pools.csv'
 ODDS = {'Floor': 0.50, 'Near': 0.20, 'Hit': 0.24, 'Big': 0.045, 'Top': 0.015}
 EV_LO, EV_HI = 88.0, 92.0
@@ -119,23 +121,50 @@ def main(path):
         print('    tier means: ' + ', '.join(f'{t} ${means[t]:.2f} ({copies_by[t]} copies)' for t in ODDS))
         for f in fails:
             print('    - ' + f)
-    # one product, one pack
-    where = defaultdict(set)
+    # Shared products vs stock (CTO decision, 24 Dec 2026): copies of one product may be split
+    # across packs, as long as each physical copy is reserved to exactly one pack, i.e. per product
+    # sum(copies_reserved across all packs) <= copies in stock (stock export "Total Qty").
+    stock_path = sys.argv[2] if len(sys.argv) > 2 else STOCK_DEFAULT
+    agg = defaultdict(int); packs_of = defaultdict(set); names = {}
     for r in rows:
-        where[r['product_id']].add(r['pack'])
-    multi = {k: v for k, v in where.items() if len(v) > 1}
-    print(f'\nProducts reserved in more than one pack pool: {len(multi)} (spec: "A card sits in one pack pool only")')
-    for k, v in sorted(multi.items(), key=lambda kv: sorted(kv[1])):
-        name = next(r['product_name'] for r in rows if r['product_id'] == k)
-        detail = ', '.join(f"{r['pack']} {r['tier']} x{r['copies_reserved']}" for r in rows if r['product_id'] == k)
-        print(f'    - {k} {name}: {detail}')
+        agg[r['product_id']] += int(r['copies_reserved']); packs_of[r['product_id']].add(r['pack']); names[r['product_id']] = r['product_name']
+    multi = {k for k, v in packs_of.items() if len(v) > 1}
+    print(f'\nProducts reserved in more than one pack pool: {len(multi)} (allowed: copies may be split across packs if each physical copy is reserved to one pack)')
+    stock_fail = False; over = []; missing = []; unparsed = []
+    if not os.path.exists(stock_path):
+        print(f'STOCK CHECK: NOT RUN. Stock export not found at {stock_path}. Pass it as the second argument.')
+        stock_fail = True
+    else:
+        stock = {}
+        with open(stock_path, encoding='utf-8-sig', errors='replace', newline='') as f:
+            for r in csv.DictReader(f):
+                try: stock[r['Product ID'].strip()] = int(float(r['Total Qty'] or 0))
+                except ValueError: stock[r['Product ID'].strip()] = None
+        for k in sorted(agg):
+            if k not in stock: missing.append(k)
+            elif stock[k] is None: unparsed.append(k)
+            elif agg[k] > stock[k]: over.append((k, agg[k], stock[k]))
+        exact = sum(1 for k in agg if stock.get(k) == agg[k])
+        print(f'Stock source: {stock_path} ({len(stock)} products, column "Total Qty")')
+        print(f'Products reserved: {len(agg)}; found in stock export: {len(agg) - len(missing)}; reserved == stock: {exact}; reserved < stock: {len(agg) - len(missing) - len(unparsed) - len(over) - exact}')
+        print(f'Over-reserved products (sum of reserved copies > stock): {len(over)}')
+        for k, a, st in over:
+            print(f'    - {k} {names[k]}: reserved {a} across {", ".join(sorted(packs_of[k]))}; stock {st}')
+        if missing:
+            print(f'Products not found in the stock export: {len(missing)}: ' + ', '.join(missing))
+        if unparsed:
+            print(f'Products with unreadable stock qty: {len(unparsed)}: ' + ', '.join(unparsed))
+        ok = not over and not missing and not unparsed
+        print('Stock check: ' + ('PASS' if ok else 'FAIL'))
+        stock_fail = not ok
     print('\nSummary')
     print(f'{"Pack":16} {"Price":>5} {"Run":>4} {"SKUs":>5} {"Copies":>6} {"Lowest":>8} {"Low%":>6} {"EV$":>8} {"EV%":>6} {">=price%":>8}  Result')
     for s in summary:
         print(f'{s[0]:16} {s[1]:>5} {s[2]:>4} {s[3]:>5} {s[4]:>6} {s[5]:>8.2f} {s[6]:>6.1f} {s[7]:>8.2f} {s[8]:>6.1f} {s[9]:>8.1f}  {s[10]}')
     nfail = sum(1 for s in summary if s[10] == 'FAIL')
-    print(f'\nPacks failing: {nfail} of {len(summary)}; check failures: {fails_total}; products in more than one pool: {len(multi)}')
-    return 1 if (nfail or multi or unknown) else 0
+    print(f'\nPacks failing: {nfail} of {len(summary)}; check failures: {fails_total}; products in more than one pool (allowed): {len(multi)}')
+    print(f'products over-reserved vs stock: {len(over)}')
+    return 1 if (nfail or stock_fail or unknown) else 0
 
 if __name__ == '__main__':
     sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else DEFAULT))

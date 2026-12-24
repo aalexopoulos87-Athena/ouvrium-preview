@@ -146,7 +146,7 @@ function dealCards(){
   stage.style.setProperty("--cue",CUES[lvl].c);stage.dataset.lvl=lvl;
   cards.forEach((c,i)=>{const hit=i===cards.length-1;const t=O.tierOf(c.tier);const el=document.createElement("div");el.className="flip"+(hit?" hit":"");el.style.setProperty("--ac",hit?CUES[lvl].c:t.color);el.style.setProperty("--ai",(.35+lvl*.12).toFixed(2));
     el.innerHTML=`<div class="aura"></div><div class="cue"></div><div class="backf"><div class="tcard back"></div></div><div class="face">${O.cardHTML(c)}<div class="sweep"></div></div>`;el.setAttribute("role","button");el.tabIndex=0;
-    el.setAttribute("aria-label",hit?O.t(`Hit card, face down. ${CUES[lvl].en} glow`,`Carte vedette, face cachée. Lueur ${CUES[lvl].fr.toLowerCase()}`):O.t("Card, face down. Tap to turn over","Carte face cachée. Touche pour retourner"));
+    el.setAttribute("aria-label",hit?O.t(`Hit card, face down. ${CUES[lvl].en} glow`,`Carte hit, face cachée. Lueur ${CUES[lvl].fr.toLowerCase()}`):O.t("Card, face down. Tap to turn over","Carte face cachée. Touche pour retourner"));
     cardsEl.appendChild(el);setTimeout(()=>el.classList.add("in"),reduced?0:120+i*160);
     el.addEventListener("click",()=>onCard(i));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onCard(i)}});
   });

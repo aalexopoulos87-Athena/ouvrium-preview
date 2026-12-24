@@ -1,5 +1,5 @@
 /* Ouvrium DEMO store-credit wallet. Preview only: lives in this browser (localStorage), no real money, no payment fields.
-   Credit is earned only from 90% buybacks; it spends 1:1 on packs (full or partial) and on shop singles at shelf price.
+   Credit is earned only from 90% trade-ins; it spends 1:1 on packs (full or partial) and on shop singles at shelf price.
    It can never be withdrawn, transferred or exchanged for money. */
 (function(){
 "use strict";
@@ -9,12 +9,12 @@ const r2=x=>Math.round(x*100)/100;
 O.T=O.T||T;O.r2=r2;
 O.creditHist=()=>LS.get("ouv_credit_hist",[]);
 function log(type,amt,en,fr,extra){const h=O.creditHist();h.unshift(Object.assign({ts:Date.now(),type,amt:r2(amt),en,fr,bal:O.credit()},extra||{}));LS.set("ouv_credit_hist",h.slice(0,300))}
-// one-time: give earlier demo buybacks (made before history existed) an opening line
-if(O.credit()>0&&!O.creditHist().length)log("earn",O.credit(),"Opening balance (earlier demo buybacks)","Solde d'ouverture (rachats démo précédents)");
+// one-time: give earlier demo trade-ins (made before history existed) an opening line
+if(O.credit()>0&&!O.creditHist().length)log("earn",O.credit(),"Opening balance (earlier demo trade-ins)","Solde d'ouverture (échanges démo précédents)");
 function changed(){badge();document.dispatchEvent(new CustomEvent("ouv:credit",{detail:O.credit()}))}
-O.creditEarn=(amt,en,fr)=>{amt=r2(amt);if(!(amt>0))return;LS.set("ouv_credit",r2(O.credit()+amt));log("earn",amt,en||"Buyback at 90%",fr||"Rachat à 90 %");changed()};
+O.creditEarn=(amt,en,fr)=>{amt=r2(amt);if(!(amt>0))return;LS.set("ouv_credit",r2(O.credit()+amt));log("earn",amt,en||"Trade-in at 90%",fr||"Échange à 90 %");changed()};
 O.creditSpend=(amt,en,fr,extra)=>{amt=r2(amt);if(!(amt>0))return true;if(amt>O.credit()+1e-9)return false;LS.set("ouv_credit",r2(O.credit()-amt));log("spend",-amt,en,fr,extra);changed();return true};
-O.addCredit=x=>O.creditEarn(x); // older callers (buyback in the reveal)
+O.addCredit=x=>O.creditEarn(x); // older callers (trade-in in the reveal)
 
 /* ---------- wallet badge in the header ---------- */
 function badge(){
@@ -50,7 +50,7 @@ O.payPanel=function(el,pack){
    <label class="${bal>0?"":"dis"}"><input type="radio" name="paym" value="part" id="payPart" ${mode==="part"?"checked":""} ${bal>0?"":"disabled"}> ${T("Use part of my credit","Utiliser une partie de mon crédit")}</label>
    ${mode==="part"?`<div class="pay-part"><input type="range" id="payAmt" min="0" max="${max}" step="0.01" value="${amt}" aria-label="${O.t("Credit to apply","Crédit à utiliser")}"><span><b data-amt>${O.money(amt,2)}</b> ${T("credit","crédit")} + <b data-rest>${O.money(r2(P-amt),2)}</b> ${T("at checkout","au paiement")}</span></div>`:""}
   </div>
-  <p class="small muted" style="margin:6px 0 0">${T("Credit comes from 90% buybacks, spends 1:1 and can't be cashed out.","Le crédit vient des rachats à 90 %, s'utilise 1:1 et n'est pas monnayable.")} <a href="${O.root||""}credit/">${T("How credit works","Fonctionnement du crédit")}</a></p></div>`;
+  <p class="small muted" style="margin:6px 0 0">${T("Credit comes from 90% trade-ins, spends 1:1 and can't be cashed out.","Le crédit vient des échanges à 90 %, s'utilise 1:1 et n'est pas monnayable.")} <a href="${O.root||""}credit/">${T("How credit works","Fonctionnement du crédit")}</a></p></div>`;
     O.applyLang(O.lang(),false);
     el.querySelectorAll('input[name=paym]').forEach(i=>i.onchange=()=>{mode=i.value;if(mode==="part")amt=r2(Math.min(O.credit(),P)/2);render()});
     const rg=el.querySelector("#payAmt");if(rg)rg.oninput=()=>{amt=r2(+rg.value);el.querySelector("[data-amt]").textContent=O.money(amt,2);el.querySelector("[data-rest]").textContent=O.money(r2(P-amt),2)};

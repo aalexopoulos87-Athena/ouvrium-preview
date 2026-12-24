@@ -9,7 +9,7 @@ function ageGate(){
   if(LS.get("ouv_age",null)?.ok)return;
   const bg=document.createElement("div");bg.className="modal-bg open";bg.id="ageGate";bg.setAttribute("role","dialog");bg.setAttribute("aria-modal","true");
   bg.innerHTML=`<div class="modal"><img src="assets/logo.svg" alt="" style="width:46px"><h2 style="margin:10px 0">${T("Are you of age?","As-tu l'âge requis?")}</h2>
-  <p class="small">${T("You must be 18 or older (or the age of majority where you live) to enter. We verify age before your first purchase.","Vous devez avoir 18 ans ou plus (ou l'âge de la majorité là où vous habitez) pour entrer. Nous vérifions l'âge avant votre premier achat.")}</p>
+  <p class="small">${T("You must be 19 or older to enter. We verify age before your first purchase.","Vous devez avoir 19 ans ou plus pour entrer. Nous vérifions l'âge avant votre premier achat.")}</p>
   <label for="agProv">${T("Province or territory","Province ou territoire")}</label><select id="agProv">${PROVS.map(p=>`<option${p==="ON"?" selected":""}>${p}</option>`).join("")}</select>
   <div class="cta-row"><button class="btn gold" id="agYes">${T("I am of age in my province","J'ai l'âge requis")}</button><button class="btn ghost" id="agNo">${T("I am not","Je n'ai pas l'âge requis")}</button></div>
   <div id="agMsg" class="small"></div><p class="small muted">${T("Your answer is stored only in this browser.","Ta réponse reste dans ce navigateur.")}</p>

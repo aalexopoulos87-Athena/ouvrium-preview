@@ -1,0 +1,2251 @@
+{
+ "base": "http://localhost:8768/",
+ "viewport": "390x844",
+ "pages": {
+  "en:404.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/404.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:accessibility.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/accessibility.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:brand.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/brand.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:build/how-it-works/index.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/build/how-it-works/index.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:build/index.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/build/index.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:buyback.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/buyback.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:checkout.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/checkout.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:contest.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/index.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:credit/index.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/credit/index.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:fairness.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/fairness.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:faq.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/faq.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:index.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/index.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-all-100.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/pack-all-100.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-all-50.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/pack-all-50.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-anime-25.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-anime-5.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-anime-50.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-couronne.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-etincelle.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-gundam-25.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-gundam-5.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/pack-gundam-5.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-gundam-50.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-legende.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-onepiece-10.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/pack-onepiece-10.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-onepiece-100.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-onepiece-25.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/pack-onepiece-25.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-onepiece-50.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-or.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-pokemon-10.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/pack-pokemon-10.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-pokemon-100.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-pokemon-25.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/pack-pokemon-25.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-pokemon-5.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/pack-pokemon-5.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-pokemon-50.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-prestige.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-yugioh-10.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/pack-yugioh-10.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-yugioh-25.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/pack-yugioh-25.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:pack-yugioh-5.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/pack-yugioh-5.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:packs.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:privacy.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/privacy.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:responsible.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/responsible.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:shipping.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/shipping.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:shop/index.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/shop/index.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:signup.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/signup.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:terms.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/terms.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:theme-anime.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:theme-gundam.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:theme-onepiece.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:theme-pokemon.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:theme-yugioh.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:themes.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "en:vault.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/vault.html",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 302,
+    "h": 188,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:404.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/404.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:accessibility.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/accessibility.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:brand.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/brand.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:build/how-it-works/index.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/build/how-it-works/index.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:build/index.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/build/index.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:buyback.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/buyback.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:checkout.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/checkout.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:contest.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/index.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:credit/index.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/credit/index.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:fairness.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/fairness.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:faq.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/faq.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:index.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/index.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-all-100.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/pack-all-100.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-all-50.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/pack-all-50.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-anime-25.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-anime-5.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-anime-50.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-couronne.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-etincelle.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-gundam-25.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-gundam-5.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/pack-gundam-5.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-gundam-50.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-legende.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-onepiece-10.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/pack-onepiece-10.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-onepiece-100.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-onepiece-25.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/pack-onepiece-25.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-onepiece-50.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-or.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-pokemon-10.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/pack-pokemon-10.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-pokemon-100.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-pokemon-25.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/pack-pokemon-25.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-pokemon-5.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/pack-pokemon-5.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-pokemon-50.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-prestige.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-yugioh-10.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/pack-yugioh-10.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-yugioh-25.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/pack-yugioh-25.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:pack-yugioh-5.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/pack-yugioh-5.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:packs.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:privacy.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/privacy.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:responsible.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/responsible.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:shipping.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/shipping.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:shop/index.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/shop/index.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:signup.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/signup.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:terms.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/terms.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:theme-anime.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:theme-gundam.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:theme-onepiece.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:theme-pokemon.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:theme-yugioh.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:themes.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/packs.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  },
+  "fr:vault.html": {
+   "status": 200,
+   "final_url": "http://localhost:8768/vault.html?lang=fr",
+   "cookie": {
+    "present": true,
+    "pos": "static",
+    "top": 114,
+    "bottom": 392,
+    "h": 277,
+    "overlapsFirstScreen": false,
+    "inFlowOnFirstScreen": true,
+    "vh": 844
+   },
+   "scroll": {
+    "bad": [],
+    "docSW": 390,
+    "bodySW": 390,
+    "vw": 390
+   },
+   "small_taps": [],
+   "errors": []
+  }
+ },
+ "failures": []
+}

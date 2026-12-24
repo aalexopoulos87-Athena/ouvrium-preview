@@ -1,0 +1,20 @@
+Gate C - fixes-3 content checks and earlier quick fixes (local preview/fixes-3)
+run: 2026-12-24 17:52:18 Athens
+$ python3 f3_check.py http://localhost:8768/ <site root>
+STATIC
+  html pages: 51
+  footer "Powered by Carta Magica" / "Propulsé par Carta Magica" in html: []
+  header class="by" (by Carta Magica): []
+  founding / fondateur / skill-testing / habileté mentions (site files): []
+  home Founding members section present: False
+  daily card / exit pop-up markup: []
+  app.js dead handlers present (initExit/initDaily/O.daily): []
+  reveal.js volume constant: .18+lvl*.05
+  7-day trade-in wording: []
+RENDERED (headless Chrome, EN and FR, 1280px and 390px)
+  en 1280px: pages 51, footer brand line visible 0, pages with founding/skill-testing text [], page errors []
+  en 390px: pages 51, footer brand line visible 0, pages with founding/skill-testing text [], page errors []
+  fr 1280px: pages 51, footer brand line visible 0, pages with founding/skill-testing text [], page errors []
+  fr 390px: pages 51, footer brand line visible 0, pages with founding/skill-testing text [], page errors []
+  builder: pools offered ['all', 'unionarena'], builds shown 7, errors []
+exit code: 0

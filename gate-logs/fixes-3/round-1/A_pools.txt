@@ -1,0 +1,63 @@
+Gate A - pool validator
+repo: aalexopoulos87-Athena/ouvrium-preview  branch: preview/fixes-3 (working tree, base main 729dbe7)
+run: 2026-12-24 17:48:21 Athens
+$ python3 tools/validate_pools.py tools/reserved_pools.csv
+CSV: tools/reserved_pools.csv
+rows 2292, copies 4406, listed $83,666.50
+
+[PASS] Pokémon $5: price $5, run 750, 383 SKUs, 858 copies; lowest $1.50 (30.0%, floor 30%); EV $4.48 (89.7%); at or above price 30.0%; caps hit/big/top 1.75x/5x/8x
+    tier means: Floor $1.88 (407 copies), Near $3.84 (176 copies), Hit $5.77 (208 copies), Big $17.99 (47 copies), Top $38.66 (20 copies)
+
+[PASS] Yu-Gi-Oh! $5: price $5, run 550, 333 SKUs, 643 copies; lowest $1.50 (30.0%, floor 30%); EV $4.52 (90.4%); at or above price 30.0%; caps hit/big/top 1.75x/5x/8x
+    tier means: Floor $1.98 (303 copies), Near $3.89 (132 copies), Hit $5.79 (156 copies), Big $17.98 (37 copies), Top $36.93 (15 copies)
+
+[PASS] Gundam $5: price $5, run 200, 40 SKUs, 258 copies; lowest $1.66 (33.2%, floor 30%); EV $4.52 (90.4%); at or above price 30.0%; caps hit/big/top 1.75x/4x/8x
+    tier means: Floor $2.00 (117 copies), Near $4.33 (54 copies), Hit $6.24 (63 copies), Big $12.84 (16 copies), Top $38.38 (8 copies)
+
+[PASS] Pokémon $10: price $10, run 500, 305 SKUs, 589 copies; lowest $3.00 (30.0%, floor 30%); EV $9.05 (90.5%); at or above price 30.0%; caps hit/big/top 1.75x/4x/8x
+    tier means: Floor $3.70 (277 copies), Near $7.01 (121 copies), Hit $14.19 (143 copies), Big $31.29 (34 copies), Top $65.51 (14 copies)
+
+[PASS] Yu-Gi-Oh! $10: price $10, run 500, 330 SKUs, 589 copies; lowest $3.02 (30.2%, floor 30%); EV $9.05 (90.5%); at or above price 30.0%; caps hit/big/top 1.75x/4x/8x
+    tier means: Floor $3.71 (277 copies), Near $7.38 (121 copies), Hit $14.28 (143 copies), Big $28.12 (34 copies), Top $68.18 (14 copies)
+
+[PASS] One Piece $10: price $10, run 110, 78 SKUs, 153 copies; lowest $3.00 (30.0%, floor 30%); EV $9.05 (90.5%); at or above price 30.0%; caps hit/big/top 1.9x/4x/8x
+    tier means: Floor $3.72 (68 copies), Near $7.01 (32 copies), Hit $14.42 (37 copies), Big $29.39 (11 copies), Top $66.92 (5 copies)
+
+[PASS] Pokémon $25: price $25, run 250, 192 SKUs, 313 copies; lowest $10.14 (40.6%, floor 40%); EV $22.62 (90.5%); at or above price 30.0%; caps hit/big/top 1.75x/4x/8x
+    tier means: Floor $12.67 (144 copies), Near $21.21 (65 copies), Hit $28.92 (76 copies), Big $68.35 (19 copies), Top $135.19 (9 copies)
+
+[PASS] Yu-Gi-Oh! $25: price $25, run 280, 232 SKUs, 346 copies; lowest $10.00 (40.0%, floor 40%); EV $22.60 (90.4%); at or above price 30.0%; caps hit/big/top 1.75x/4x/10x
+    tier means: Floor $11.41 (160 copies), Near $18.46 (72 copies), Hit $30.75 (84 copies), Big $73.73 (21 copies), Top $167.23 (9 copies)
+
+[PASS] One Piece $25: price $25, run 100, 72 SKUs, 141 copies; lowest $10.53 (42.1%, floor 40%); EV $22.62 (90.5%); at or above price 30.0%; caps hit/big/top 1.75x/4x/8x
+    tier means: Floor $13.63 (62 copies), Near $20.14 (30 copies), Hit $28.06 (34 copies), Big $57.80 (10 copies), Top $162.99 (5 copies)
+
+[PASS] All games $50: price $50, run 200, 167 SKUs, 258 copies; lowest $20.05 (40.1%, floor 40%); EV $45.24 (90.5%); at or above price 30.0%; caps hit/big/top 1.75x/4x/8x
+    tier means: Floor $24.62 (117 copies), Near $38.10 (54 copies), Hit $62.23 (63 copies), Big $133.35 (16 copies), Top $291.97 (8 copies)
+
+[PASS] All games $100: price $100, run 200, 160 SKUs, 258 copies; lowest $40.00 (40.0%, floor 40%); EV $90.50 (90.5%); at or above price 30.0%; caps hit/big/top 1.75x/4x/10x
+    tier means: Floor $46.60 (117 copies), Near $80.98 (54 copies), Hit $115.40 (63 copies), Big $248.28 (16 copies), Top $808.76 (8 copies)
+
+Products reserved in more than one pack pool: 54 (allowed: copies may be split across packs if each physical copy is reserved to one pack)
+Stock source: /workspace/ottawa-exports/2026-11-23/cartamagicaottawa-inventory-search-326.csv (18005 products, column "Total Qty")
+Products reserved: 2238; found in stock export: 2238; reserved == stock: 2183; reserved < stock: 55
+Over-reserved products (sum of reserved copies > stock): 0
+Stock check: PASS
+
+Summary
+Pack             Price  Run  SKUs Copies   Lowest   Low%      EV$    EV% >=price%  Result
+Pokémon $5           5  750   383    858     1.50   30.0     4.48   89.7     30.0  PASS
+Yu-Gi-Oh! $5         5  550   333    643     1.50   30.0     4.52   90.4     30.0  PASS
+Gundam $5            5  200    40    258     1.66   33.2     4.52   90.4     30.0  PASS
+Pokémon $10         10  500   305    589     3.00   30.0     9.05   90.5     30.0  PASS
+Yu-Gi-Oh! $10       10  500   330    589     3.02   30.2     9.05   90.5     30.0  PASS
+One Piece $10       10  110    78    153     3.00   30.0     9.05   90.5     30.0  PASS
+Pokémon $25         25  250   192    313    10.14   40.6    22.62   90.5     30.0  PASS
+Yu-Gi-Oh! $25       25  280   232    346    10.00   40.0    22.60   90.4     30.0  PASS
+One Piece $25       25  100    72    141    10.53   42.1    22.62   90.5     30.0  PASS
+All games $50       50  200   167    258    20.05   40.1    45.24   90.5     30.0  PASS
+All games $100     100  200   160    258    40.00   40.0    90.50   90.5     30.0  PASS
+
+Packs failing: 0 of 11; check failures: 0; products in more than one pool (allowed): 54
+products over-reserved vs stock: 0
+exit code: 0

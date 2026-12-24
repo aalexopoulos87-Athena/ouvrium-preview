@@ -13,7 +13,7 @@ const poolFor=id=>id==="all"?Object.values(BD.cards).flat():(BD.cards[id]||[]);
 const MEDL={auto:["Auto","Auto"],m1:["$3–10","3–10 $"],m2:["$10–25","10–25 $"],m3:["$25–50","25–50 $"],m4:["$50–100","50–100 $"],m5:["$100–250","100–250 $"]};
 const LOWL={auto:["Auto-fill (recommended)","Auto-remplissage (recommandé)"],l1:["$1–3","1–3 $"],l2:["$3–10","3–10 $"],l3:["$10–25","10–25 $"]};
 const TCOL={grey:"#9AA3B5",blue:"#3D8BFF",purple:"#9B5CFF",gold:"#F2C14E",prism:"#F5D0FF"};
-const TN={grey:["Grey","Gris"],blue:["Blue","Bleu"],purple:["Purple","Violet"],gold:["Gold","Or"],prism:["Prismatic","Prismatique"]};
+const TN={grey:["Grey","Gris"],blue:["Blue","Bleu"],purple:["Purple","Violet"],gold:["Gold","Or"],prism:["Top tier","Palier top"]};
 const DEF={theme:"pokemon",hits:[],low:"auto",r:0.90,price:"auto",q:""};
 let st=Object.assign({},DEF,O.LS.get("ouv_build",{}));if(!THEMES.some(t=>t.id===st.theme))st.theme="pokemon";
 let sol=null,res=null,note="";
@@ -84,7 +84,7 @@ function summary(){
   <div class="bld-price">${O.money(P,0)} <span class="small muted">CAD${res.priceFallback?" · "+T("your price wasn't feasible","ton prix n'était pas possible"):""}</span></div>
   <div class="bld-kv"><span>${T("Cards in the pool","Cartes du bassin")}</span><b>${sol.hits.length} ${sol.hits.length>1?T("hits","vedettes"):T("hit","vedette")} · ${sol.med.n} ${T("medium","moyennes")} · ${sol.low.n} ${T("low","basses")}</b></div>
   <div class="bld-kv"><span>${T("Expected value","Valeur attendue")}</span><b>${O.money(ev,2)} · ${pc(ev/P,0)}</b></div>
-  <div class="bld-kv"><span>${T("90% credit buyback value","Valeur de rachat à 90 % en crédit")}</span><b>${O.money(ev*.9,2)} · ${pc(ev*.9/P,1)}</b></div>
+  <div class="bld-kv"><span>${T("90% credit trade-in value","Valeur d'échange à 90 % en crédit")}</span><b>${O.money(ev*.9,2)} · ${pc(ev*.9/P,1)}</b></div>
   <div class="bld-kv"><span>${T("Packs to hit one of your picks","Paquets pour une de tes vedettes")}</span><b>${oneIn(sol.pH)}</b></div>
   <div class="bld-kv"><span>${T("Packs to hit a top card (5×+)","Paquets pour une carte top 5 ×+")}</span><b>${sol.ptc?oneIn(1/sol.ptc):T("no 5× card","aucune carte 5 ×")}</b></div>
   <div class="bld-kv"><span>${T("Average cost to hit a top card","Coût moyen pour une carte top")}</span><b>${sol.cost?O.money(sol.cost,0):"—"}</b></div>

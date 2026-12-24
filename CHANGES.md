@@ -14,6 +14,21 @@ on smaller screens, or Saturday's taller `top:-88px` when the subject sits at th
 soft mask fade in the overflow that is solid by the gold edge, same layering and shadows. Art pixels
 are not redrawn. New or replaced spotlight art must ship with this treatment; a rebuild must keep it.
 
+## 2026-12-24 (lineup): approved 11-pack lineup from reserved pools · BRANCH preview/odds-update, NOT DEPLOYED
+
+Prepared on branch `preview/odds-update` only. `main` (GitHub Pages) is unchanged. Replaces the earlier round-2 pool re-cut, which was never committed.
+
+- Lineup (Spec for CTO, 24 Dec 2026): Pokémon $5/$10/$25, Yu-Gi-Oh! $5/$10/$25, One Piece $10/$25 (limited), Gundam $5 (limited), All-games $50/$100.
+  Each pack loads only its own rows of the reserved pools CSV (copy in `tools/reserved_pools.csv`), unchanged.
+- Every pack page shows, in order: one summary line (price, expected card value and %, minimum card, % of pulls worth the price or more, trade-in 90% in store credit),
+  the tier table (value range, %), per-card odds as "1 in X" collapsed by default, "Most pulls are worth less than the pack price", and a link to the fairness page.
+- Removed from the site: the five core packs, the Union Arena packs, the other themed packs, $250 (hidden), $500 (removed) and One Piece $100 (deferred).
+  Their URLs and the theme pages now redirect to `packs.html`.
+- Competitor comparison blocks (index, trade-in page, fairness, store credit) removed, with their source lines.
+- Copy, EN and FR: buyback / sell-back -> trade-in for store credit; "Keep in my collection" is the primary choice and "Trade-in for store credit" the secondary;
+  Prismatic -> Top tier; 19+. Footer: "[NUMBER] Ontario Inc. operating as Ouvrium", contact info@ouvrium.com, 19+.
+- `tools/validate_pools.py` checks every pack against the floor, caps, EV 88-92% and about 30% at or above price, and reports products reserved in more than one pool.
+
 ## 2026-12-24 (odds): five-tier base odds, minimum card value, retail copy · BRANCH preview/odds-update, NOT DEPLOYED
 
 Prepared on branch `preview/odds-update` only. `main` (GitHub Pages) is unchanged until Boss's direct go, confirmed by the CTO.

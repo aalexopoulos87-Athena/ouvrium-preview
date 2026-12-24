@@ -4,7 +4,7 @@ function render(){
  const v=O.vault();const kept=v.filter(c=>c.status!=="sold");
  $("#vCount").textContent=kept.length;$("#vValue").textContent=O.money(kept.reduce((a,c)=>a+c.value,0),2);$("#vCredit").textContent=O.money(O.credit(),2);$("#vStreak").textContent=Math.min(O.daily().streak||0,7);
  $("#vEmpty").style.display=v.length?"none":"";
- $("#vGrid").innerHTML=v.slice(0,60).map(c=>`<div>${O.cardHTML(c)}<div class="small muted" style="margin-top:4px">${O.esc(c.pack||"")}${c.status==="sold"?" · "+O.t("sold back","revendue"):""}</div></div>`).join("");
+ $("#vGrid").innerHTML=v.slice(0,60).map(c=>`<div>${O.cardHTML(c)}<div class="small muted" style="margin-top:4px">${O.esc(c.pack||"")}${c.status==="sold"?" · "+O.t("traded in","échangée"):""}</div></div>`).join("");
  const tiers=new Set(v.map(c=>c.tier));const names=new Set(v.map(c=>c.name));
  const pk8=window.OUV_SETS.pk8;const have8=pk8.filter(n=>names.has(n)).length;
  const games=new Set(v.map(c=>c.game));

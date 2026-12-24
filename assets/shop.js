@@ -102,7 +102,7 @@ function renderCart(){
   ${sumHTML(t)}
   ${t.lines.length?`<div class="credit-apply"><div class="small">${T("Credit balance","Solde de crédit")}: <b>${O.money(t.bal,2)}</b> · <a href="../credit/">${T("history","historique")}</a></div>
    ${t.max>0?`<label class="small" for="crAmt">${T("Credit to use","Crédit à utiliser")}</label><input type="range" id="crAmt" min="0" max="${t.max}" step="0.01" value="${t.cr}"><div class="small"><b data-cr>${O.money(t.cr,2)}</b> ${T("credit","crédit")} + <b data-rest>${O.money(t.rest,2)}</b> ${T("at checkout","au paiement")}</div>`
-   :`<div class="small muted">${T("No credit yet. Sell a pulled card back to earn 90% credit, or pay the whole order at checkout.","Pas encore de crédit. Revends une carte tirée pour obtenir 90 % en crédit, ou paie toute la commande au paiement.")}</div>`}</div>`:""}
+   :`<div class="small muted">${T("No credit yet. Trade in a pulled card to earn 90% credit, or pay the whole order at checkout.","Pas encore de crédit. Échange une carte tirée pour obtenir 90 % en crédit, ou paie toute la commande au paiement.")}</div>`}</div>`:""}
   <button class="btn gold" id="toReview" style="width:100%;margin-top:10px" ${t.lines.length?"":"disabled"}>${T("Review demo order","Vérifier la commande démo")}</button>
   <p class="small muted" style="margin:8px 0 0">${T("Credit spends 1:1 at shelf price on cards and shipping. It can't be cashed out.","Le crédit s'utilise 1:1 au prix affiché sur les cartes et la livraison. Il n'est pas monnayable.")}</p>`;
   wire();

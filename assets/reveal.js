@@ -1,5 +1,5 @@
 /* Ouvrium DEMO reveal, v2: staged rarity-tier reveal.
-   Rules: no roulette strip or near-miss reel, no autoplay/turbo, no countdowns; the face-down cue colour is the
+   Rules: no roulette strip, no autoplay/turbo, no countdowns; the face-down cue colour is the
    real outcome tier (it never fakes up); celebration only when total value >= pack price, a calm summary otherwise;
    Skip always available; reduced-motion gets a static, instant version; sound muted by default. */
 (function(){
@@ -131,8 +131,8 @@ async function tearOff(){
 
 /* ---------- deal + staged reveal ---------- */
 /* Cue ladder: the face-down glow colour IS the outcome tier, set from total pull value / pack price.
-   grey <0.6x · blue 0.6-1x · purple 1-2x · gold 2-5x · prismatic >=5x (the "chase" line used on every pack page). */
-const CUES=[{c:"#9AA3B5",en:"Grey",fr:"Gris"},{c:"#3D8BFF",en:"Blue",fr:"Bleu"},{c:"#9B5CFF",en:"Purple",fr:"Violet"},{c:"#F2C14E",en:"Gold",fr:"Or"},{c:"#F5D0FF",en:"Prismatic",fr:"Prismatique"}];
+   grey <0.6x · blue 0.6-1x · purple 1-2x · gold 2-5x · prismatic >=5x (the "top card" line used on every pack page). */
+const CUES=[{c:"#9AA3B5",en:"Grey",fr:"Gris"},{c:"#3D8BFF",en:"Blue",fr:"Bleu"},{c:"#9B5CFF",en:"Purple",fr:"Violet"},{c:"#F2C14E",en:"Gold",fr:"Or"},{c:"#F5D0FF",en:"Top tier",fr:"Palier top"}];
 const lvlOf=m=>m>=5?4:m>=2?3:m>=1?2:m>=.6?1:0;
 const total=()=>cards.reduce((a,c)=>a+c.value,0);
 const priceOK=()=>total()>=pack.price;
@@ -163,7 +163,7 @@ function nextControls(){
   const nCommons=cards.length-1;
   if(flipped<nCommons){controls.innerHTML=`<button class="btn ghost" id="nx">${T(`Turn over card ${flipped+1} of ${nCommons}`,`Retourner la carte ${flipped+1} sur ${nCommons}`)}</button>`;$("#nx").onclick=()=>onCard(flipped)}
   else if(flipped===nCommons){const hitEl=cardsEl.children[nCommons];later(()=>{hitEl.classList.add("charge");cueStage(hitEl)},reduced?0:250);
-    controls.innerHTML=`<button class="btn gold" id="flipBtn">${T("Flip the hit card","Retourner la carte vedette")}</button>`;$("#flipBtn").onclick=()=>onCard(nCommons)}
+    controls.innerHTML=`<button class="btn gold" id="flipBtn">${T("Flip the hit card","Retourner la carte top")}</button>`;$("#flipBtn").onclick=()=>onCard(nCommons)}
   O.applyLang(O.lang(),false);
 }
 /* Stage 2 (flip): calm for grey/blue; push-in, slow-mo, shockwave and glints scale up for purple, gold, prismatic. */
@@ -218,8 +218,8 @@ function finish(skipped){
   ${cards.map(c=>`<tr><td>${O.esc(c.name)}<div class="small muted">${O.esc(c.set)}</div></td><td><span class="rc" style="--c:${O.tierOf(c.tier).color}">${O.tierOf(c.tier).short||c.tier}</span></td><td class="num">${O.money(c.value,2)}</td></tr>`).join("")}
   <tr><td colspan="2"><b>${T("Total vs pack price","Total vs prix du paquet")}</b></td><td class="num"><b>${O.money(tot,2)}</b> / ${O.money(pack.price,0)}</td></tr></table></div>
   <div class="choice" id="choice">
-   <button data-c="keep"><b>${T("Keep in my vault","Garder dans mon coffre")}</b>${T("Free, insured storage. Decide later.","Entreposage gratuit et assuré. Décide plus tard.")}</button>
-   <button data-c="sell"><b>${T("Sell back: ","Revendre : ")}${O.money(credit,2)} ${T("credit","de crédit")}</b>${T("90% of store value in Carta Magica credit. Open for 7 days, no fee.","90 % de la valeur en crédit Carta Magica. Offre ouverte 7 jours, sans frais.")}</button>
+   <button data-c="keep" class="primary"><b>${T("Keep in my collection","Garder dans ma collection")}</b>${T("Free, insured storage. Decide later.","Entreposage gratuit et assuré. Décide plus tard.")}</button>
+   <button data-c="sell"><b>${T("Trade-in for store credit: ","Échange contre du crédit en magasin : ")}${O.money(credit,2)}</b>${T("90% of store value in Carta Magica credit. Open for 7 days, no fee.","90 % de la valeur en crédit Carta Magica. Offre ouverte 7 jours, sans frais.")}</button>
    <button data-c="ship"><b>${T("Ship it in Canada","Expédier au Canada")}</b>${T("Sleeved, toploaded, and tracked. No customs. Shipping cost is shown at checkout.","Pochette, toploader et suivi. Aucune douane. Les frais d'expédition sont indiqués au paiement.")}</button>
    <button data-c="pickup"><b>${T("Pick up in Ottawa","Ramasser à Ottawa")}</b>${T("1179 St. Laurent Blvd, during store hours.","1179, boul. St-Laurent, aux heures d'ouverture.")}</button>
   </div>
@@ -228,7 +228,7 @@ function finish(skipped){
   O.applyLang(O.lang(),false);
   $$("#choice button").forEach(b=>b.onclick=()=>{$$("#choice button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");const c=b.dataset.c;
     cards.forEach(cd=>O.vaultAdd({...cd,pack:pack.name}));
-    if(c==="sell"){const nm=cards.map(x=>x.name.split(" - ")[0]).join(", ");if(O.creditEarn)O.creditEarn(credit,`Buyback 90%: ${nm}`,`Rachat 90 % : ${nm}`);else O.addCredit(credit);const ac=$("#after .card");if(ac&&O.root!=null)ac.insertAdjacentHTML("beforeend",`<p class="small" id="spendLinks">${T("Spend your credit:","Utilise ton crédit :")} <a href="${O.root}packs.html">${T("on packs","sur des paquets")}</a> · <a href="${O.root}shop/">${T("on cards in the shop","sur des cartes de la boutique")}</a> · <a href="${O.root}credit/">${T("balance and history","solde et historique")}</a></p>`),O.applyLang(O.lang(),false);const v=O.vault();for(let i=0;i<cards.length;i++)v[i].status="sold";O.LS.set("ouv_vault",v);O.toast(O.t(`Demo: ${O.money(credit,2)} store credit added. You have 7 days to change your mind.`,`Démo : ${O.money(credit,2)} de crédit ajouté. Tu as 7 jours pour changer d'idée.`))}
+    if(c==="sell"){const nm=cards.map(x=>x.name.split(" - ")[0]).join(", ");if(O.creditEarn)O.creditEarn(credit,`Trade-in 90%: ${nm}`,`Échange 90 % : ${nm}`);else O.addCredit(credit);const ac=$("#after .card");if(ac&&O.root!=null)ac.insertAdjacentHTML("beforeend",`<p class="small" id="spendLinks">${T("Spend your credit:","Utilise ton crédit :")} <a href="${O.root}packs.html">${T("on packs","sur des paquets")}</a> · <a href="${O.root}shop/">${T("on cards in the shop","sur des cartes de la boutique")}</a> · <a href="${O.root}credit/">${T("balance and history","solde et historique")}</a></p>`),O.applyLang(O.lang(),false);const v=O.vault();for(let i=0;i<cards.length;i++)v[i].status="sold";O.LS.set("ouv_vault",v);O.toast(O.t(`Demo: ${O.money(credit,2)} store credit added. You have 7 days to change your mind.`,`Démo : ${O.money(credit,2)} de crédit ajouté. Tu as 7 jours pour changer d'idée.`))}
     else O.toast(O.t("Demo: saved to your demo vault.","Démo : ajouté à ton coffre démo."));
     $$("#choice button").forEach(x=>x.disabled=true)});
   $("#share").onclick=()=>shareImage(hit,tot);

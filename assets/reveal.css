@@ -46,7 +46,7 @@
 .result{position:absolute;inset:auto 10px 70px;z-index:8;display:none;text-align:center}
 .result.show{display:block}
 .result .verdict{display:inline-block;padding:8px 16px;border-radius:999px;background:rgba(0,0,0,.55);border:1px solid rgba(255,255,255,.15);font-weight:700}
-.result .verdict.win{border-color:var(--gold);color:var(--gold-hi);box-shadow:0 0 30px rgba(212,175,55,.5)}
+.result .verdict.above{border-color:var(--gold);color:var(--gold-hi);box-shadow:0 0 30px rgba(212,175,55,.5)}
 .after{display:none;margin-top:16px}
 .after.show{display:block}
 .choice{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}

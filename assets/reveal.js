@@ -196,14 +196,14 @@ async function tearOffSkip(){state="opening";const {r}=await rollsFor(seed);card
 /* Stage 3 (title card or calm summary). Celebration only when total value >= pack price. */
 function finish(skipped){
   if(state==="done")return;state="done";clearTimers();
-  const tot=total(),hit=cards[cards.length-1],win=tot>=pack.price,mult=tot/pack.price;
+  const tot=total(),hit=cards[cards.length-1],above=tot>=pack.price,mult=tot/pack.price;
   const v=$("#verdict");$("#result").classList.add("show");
-  $$(".flip.open .tcard",cardsEl).forEach(e=>e.style.setProperty("--holo",win?(lvl>=4?"1":".8"):".25"));
+  $$(".flip.open .tcard",cardsEl).forEach(e=>e.style.setProperty("--holo",above?(lvl>=4?"1":".8"):".25"));
   const tc=$("#titlecard");const cue=CUES[lvl];const mx=(mult>=10?Math.floor(mult).toFixed(0):(Math.floor(mult*10)/10).toFixed(1)).replace(".",O.lang()==="fr"?",":".");
-  if(win){
+  if(above){
     tc.className="titlecard show lvl"+lvl+(skipped||reduced?" static":"");stage.classList.add("done");
     tc.innerHTML=`<div class="tc-tier">${T(cue.en,cue.fr)} · ${T("demo pull","tirage démo")}</div><div class="tc-name">${O.esc(hit.name.split(" - ")[0])}</div><div class="tc-val">${O.money(hit.value,2)}${cards.length>1?` <span class="muted">(${T("pack total","total du paquet")} ${O.money(tot,2)})</span>`:""}</div><div class="tc-x">${T(`${mx}× the pack price`,`${mx} × le prix du paquet`)}</div>`;
-    v.className="verdict win";v.innerHTML=T(`${O.money(tot,2)} in cards from a ${O.money(pack.price,0)} pack`,`${O.money(tot,2)} en cartes pour un paquet de ${O.money(pack.price,0)}`);
+    v.className="verdict above";v.innerHTML=T(`${O.money(tot,2)} in cards from a ${O.money(pack.price,0)} pack`,`${O.money(tot,2)} en cartes pour un paquet de ${O.money(pack.price,0)}`);
   }else{
     tc.className="titlecard";tc.innerHTML="";
     v.className="verdict calm";v.innerHTML=T(`${O.money(tot,2)} in cards · pack price ${O.money(pack.price,0)}. Most pulls land below the pack price; the odds are below.`,`${O.money(tot,2)} en cartes · prix du paquet ${O.money(pack.price,0)}. La plupart des tirages valent moins que le paquet; les probabilités sont plus bas.`);

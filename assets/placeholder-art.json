@@ -3,91 +3,63 @@
   "assets": {
     "assets/video/pokemon5.webm": {
       "placeholder_art": true,
-      "reason": "franchise-character pack art (Pokemon)"
+      "reason": "franchise-character pack art (Pokemon); pass2 recut, alpha ok; placeholder until cleared"
     },
     "assets/video/pokemon5.mp4": {
       "placeholder_art": true,
-      "reason": "franchise-character pack art (Pokemon)"
+      "reason": "franchise-character pack art (Pokemon); pass2 recut, alpha ok; placeholder until cleared"
     },
     "assets/video/pokemon5.png": {
       "placeholder_art": true,
-      "reason": "franchise-character pack art (Pokemon)"
+      "reason": "franchise-character pack art (Pokemon); pass2 recut, alpha ok; placeholder until cleared"
     },
     "assets/video/pokemon50.webm": {
       "placeholder_art": true,
-      "reason": "franchise-character pack art (Pokemon)"
+      "reason": "franchise-character pack art (Pokemon); pass2 recut, alpha ok; placeholder until cleared"
     },
     "assets/video/pokemon50.mp4": {
       "placeholder_art": true,
-      "reason": "franchise-character pack art (Pokemon)"
-    },
-    "assets/video/pokemon50-poster.jpg": {
-      "placeholder_art": true,
-      "reason": "franchise-character pack art (Pokemon)"
+      "reason": "franchise-character pack art (Pokemon); pass2 recut, alpha ok; placeholder until cleared"
     },
     "assets/video/pokemon100.webm": {
       "placeholder_art": true,
-      "reason": "franchise-character pack art (Pokemon)"
+      "reason": "franchise-character pack art (Pokemon); pass2 recut, alpha ok; placeholder until cleared"
     },
     "assets/video/pokemon100.mp4": {
       "placeholder_art": true,
-      "reason": "franchise-character pack art (Pokemon)"
-    },
-    "assets/video/pokemon100-poster.jpg": {
-      "placeholder_art": true,
-      "reason": "franchise-character pack art (Pokemon)"
+      "reason": "franchise-character pack art (Pokemon); pass2 recut, alpha ok; placeholder until cleared"
     },
     "assets/video/wildlands.webm": {
       "placeholder_art": true,
-      "reason": "franchise-character pack art; no alpha channel; shown on Pokemon $25 until the distinct pack_pokemon_25 loop lands"
+      "reason": "franchise-character pack art; pass2 recut, alpha ok; not wired (Pokemon $25 uses original pack_pokemon_25)"
     },
     "assets/video/wildlands.mp4": {
       "placeholder_art": true,
-      "reason": "franchise-character pack art; no alpha channel"
-    },
-    "assets/video/wildlands-poster.jpg": {
-      "placeholder_art": true,
-      "reason": "franchise-character pack art; no alpha"
+      "reason": "franchise-character pack art; pass2 recut, alpha ok; not wired (Pokemon $25 uses original pack_pokemon_25)"
     },
     "assets/video/treasure.webm": {
       "placeholder_art": true,
-      "reason": "franchise-character pack art; no alpha channel; not wired"
+      "reason": "franchise-character pack art; pass2 recut, alpha ok; not wired"
     },
     "assets/video/treasure.mp4": {
       "placeholder_art": true,
-      "reason": "franchise-character pack art; no alpha channel; not wired"
-    },
-    "assets/video/treasure-poster.jpg": {
-      "placeholder_art": true,
-      "reason": "franchise-character pack art; not wired"
+      "reason": "franchise-character pack art; pass2 recut, alpha ok; not wired"
     },
     "assets/video/yugioh.webm": {
       "placeholder_art": true,
-      "reason": "franchise-character pack art (Yu-Gi-Oh!); no alpha channel"
+      "reason": "franchise-character pack art (Yu-Gi-Oh!); pass2 recut, alpha ok; placeholder until cleared"
     },
     "assets/video/yugioh.mp4": {
       "placeholder_art": true,
-      "reason": "franchise-character pack art (Yu-Gi-Oh!); no alpha channel"
-    },
-    "assets/video/yugioh-poster.jpg": {
-      "placeholder_art": true,
-      "reason": "franchise-character pack art (Yu-Gi-Oh!)"
+      "reason": "franchise-character pack art (Yu-Gi-Oh!); pass2 recut, alpha ok; placeholder until cleared"
     },
     "assets/video/yugioh25.webm": {
       "placeholder_art": true,
-      "reason": "franchise-character pack art (Yu-Gi-Oh!)"
-    },
-    "assets/video/yugioh25.png": {
-      "placeholder_art": true,
-      "reason": "franchise-character pack art (Yu-Gi-Oh!)"
-    },
-    "assets/video/yugioh25.webp": {
-      "placeholder_art": true,
-      "reason": "franchise-character pack art (Yu-Gi-Oh!)"
+      "reason": "franchise-character pack art (Yu-Gi-Oh!); pass2 recut, alpha ok; placeholder until cleared"
     },
     "assets/video/yugioh25.mp4": {
       "placeholder_art": true,
-      "reason": "franchise-character pack art (Yu-Gi-Oh!)"
+      "reason": "franchise-character pack art (Yu-Gi-Oh!); pass2 recut, alpha ok; placeholder until cleared"
     },
     "assets/video/onepiece25.webm": {
       "placeholder_art": true,
@@ -115,43 +87,39 @@
     },
     "assets/video/gundam.webm": {
       "placeholder_art": true,
-      "reason": "franchise pack art (Gundam)"
+      "reason": "franchise pack art (Gundam); pass2 recut, alpha ok; placeholder until cleared"
     },
     "assets/video/gundam.png": {
       "placeholder_art": true,
-      "reason": "franchise pack art (Gundam)"
+      "reason": "franchise pack art (Gundam); pass2 recut, alpha ok; placeholder until cleared"
     },
     "assets/video/gundam.webp": {
       "placeholder_art": true,
-      "reason": "franchise pack art (Gundam)"
-    },
-    "assets/video/gundam-poster.jpg": {
-      "placeholder_art": true,
-      "reason": "franchise pack art (Gundam)"
+      "reason": "franchise pack art (Gundam); pass2 recut, alpha ok; placeholder until cleared"
     },
     "assets/video/gundam25.webm": {
       "placeholder_art": true,
-      "reason": "franchise pack art (Gundam)"
+      "reason": "franchise pack art (Gundam); pass2 recut, alpha ok; placeholder until cleared"
     },
     "assets/video/gundam25.png": {
       "placeholder_art": true,
-      "reason": "franchise pack art (Gundam)"
+      "reason": "franchise pack art (Gundam); pass2 recut, alpha ok; placeholder until cleared"
     },
     "assets/video/gundam25.webp": {
       "placeholder_art": true,
-      "reason": "franchise pack art (Gundam)"
+      "reason": "franchise pack art (Gundam); pass2 recut, alpha ok; placeholder until cleared"
     },
     "assets/video/gundam50.webm": {
       "placeholder_art": true,
-      "reason": "franchise pack art (Gundam)"
+      "reason": "franchise pack art (Gundam); pass2 recut, alpha ok; placeholder until cleared"
     },
     "assets/video/gundam50.png": {
       "placeholder_art": true,
-      "reason": "franchise pack art (Gundam)"
+      "reason": "franchise pack art (Gundam); pass2 recut, alpha ok; placeholder until cleared"
     },
     "assets/video/gundam50.webp": {
       "placeholder_art": true,
-      "reason": "franchise pack art (Gundam)"
+      "reason": "franchise pack art (Gundam); pass2 recut, alpha ok; placeholder until cleared"
     },
     "assets/brands/official/mega_charizard_y_retailer_kit.png": {
       "placeholder_art": true,
@@ -220,6 +188,66 @@
     "assets/cards/": {
       "placeholder_art": true,
       "reason": "real card scans, shown only as the pulled card; placeholder until cleared"
+    },
+    "assets/video/gundam-poster.png": {
+      "placeholder_art": true,
+      "reason": "franchise pack art (Gundam); pass2 recut, alpha ok; placeholder until cleared"
+    },
+    "assets/video/gundam.mp4": {
+      "placeholder_art": true,
+      "reason": "franchise pack art (Gundam); pass2 recut, alpha ok; placeholder until cleared"
+    },
+    "assets/video/gundam25-poster.png": {
+      "placeholder_art": true,
+      "reason": "franchise pack art (Gundam); pass2 recut, alpha ok; placeholder until cleared"
+    },
+    "assets/video/gundam25.mp4": {
+      "placeholder_art": true,
+      "reason": "franchise pack art (Gundam); pass2 recut, alpha ok; placeholder until cleared"
+    },
+    "assets/video/gundam50-poster.png": {
+      "placeholder_art": true,
+      "reason": "franchise pack art (Gundam); pass2 recut, alpha ok; placeholder until cleared"
+    },
+    "assets/video/gundam50.mp4": {
+      "placeholder_art": true,
+      "reason": "franchise pack art (Gundam); pass2 recut, alpha ok; placeholder until cleared"
+    },
+    "assets/video/pokemon100-poster.png": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (Pokemon); pass2 recut, alpha ok; placeholder until cleared"
+    },
+    "assets/video/pokemon25-poster.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass2 original art, no franchise characters, logos or wordmarks"
+    },
+    "assets/video/pokemon25.webm": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass2 original art, no franchise characters, logos or wordmarks"
+    },
+    "assets/video/pokemon5-poster.png": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (Pokemon); pass2 recut, alpha ok; placeholder until cleared"
+    },
+    "assets/video/pokemon50-poster.png": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (Pokemon); pass2 recut, alpha ok; placeholder until cleared"
+    },
+    "assets/video/treasure-poster.png": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art; pass2 recut, alpha ok; not wired"
+    },
+    "assets/video/wildlands-poster.png": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art; pass2 recut, alpha ok; not wired (Pokemon $25 uses original pack_pokemon_25)"
+    },
+    "assets/video/yugioh-poster.png": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (Yu-Gi-Oh!); pass2 recut, alpha ok; placeholder until cleared"
+    },
+    "assets/video/yugioh25-poster.png": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (Yu-Gi-Oh!); pass2 recut, alpha ok; placeholder until cleared"
     }
   },
   "pack_loop_slots": {

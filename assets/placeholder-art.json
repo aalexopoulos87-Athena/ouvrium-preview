@@ -248,6 +248,346 @@
     "assets/video/yugioh25-poster.png": {
       "placeholder_art": true,
       "reason": "franchise-character pack art (Yu-Gi-Oh!); pass2 recut, alpha ok; placeholder until cleared"
+    },
+    "assets/backdrops/backdrop_dusk_desktop_2560x1440.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 original art"
+    },
+    "assets/backdrops/backdrop_dusk_mobile_1080x1920.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 original art"
+    },
+    "assets/backdrops/backdrop_ember_desktop_2560x1440.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 original art"
+    },
+    "assets/backdrops/backdrop_ember_mobile_1080x1920.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 original art"
+    },
+    "assets/backdrops/backdrop_facet_desktop_2560x1440.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 original art"
+    },
+    "assets/backdrops/backdrop_facet_mobile_1080x1920.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 original art"
+    },
+    "assets/backdrops/backdrop_harbor_desktop_2560x1440.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 original art"
+    },
+    "assets/backdrops/backdrop_harbor_mobile_1080x1920.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 original art"
+    },
+    "assets/backdrops/backdrop_meadow_desktop_2560x1440.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 original art"
+    },
+    "assets/backdrops/backdrop_meadow_mobile_1080x1920.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 original art"
+    },
+    "assets/backdrops/backdrop_tide_desktop_2560x1440.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 original art"
+    },
+    "assets/backdrops/backdrop_tide_mobile_1080x1920.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 original art"
+    },
+    "assets/backdrops/points_icon.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 original art"
+    },
+    "assets/overlays/reveal_big_hit_fx.webm": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_big_hit_fx_poster.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_big_hit_fx_sprite.json": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_big_hit_fx_sprite.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_allgames_fx.webm": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_allgames_fx_poster.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_allgames_fx_sprite.json": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_allgames_fx_sprite.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_gundam_fx.webm": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_gundam_fx_poster.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_gundam_fx_sprite.json": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_gundam_fx_sprite.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_onepiece_fx.webm": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_onepiece_fx_poster.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_onepiece_fx_sprite.json": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_onepiece_fx_sprite.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_pokemon_fx.webm": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_pokemon_fx_poster.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_pokemon_fx_sprite.json": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_pokemon_fx_sprite.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_riftbound_fx.webm": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_riftbound_fx_poster.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_riftbound_fx_sprite.json": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_riftbound_fx_sprite.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_unionarena_fx.webm": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_unionarena_fx_poster.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_unionarena_fx_sprite.json": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_unionarena_fx_sprite.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_yugioh_fx.webm": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_yugioh_fx_poster.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_yugioh_fx_sprite.json": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_bighit_yugioh_fx_sprite.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_floor_fx.webm": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_floor_fx_poster.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_floor_fx_sprite.json": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_floor_fx_sprite.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_hit_fx.webm": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_hit_fx_poster.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_hit_fx_sprite.json": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_hit_fx_sprite.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_near_fx.webm": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_near_fx_poster.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_near_fx_sprite.json": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_near_fx_sprite.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_allgames_fx.webm": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_allgames_fx_poster.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_allgames_fx_sprite.json": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_allgames_fx_sprite.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_gundam_fx.webm": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_gundam_fx_poster.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_gundam_fx_sprite.json": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_gundam_fx_sprite.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_onepiece_fx.webm": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_onepiece_fx_poster.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_onepiece_fx_sprite.json": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_onepiece_fx_sprite.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_pokemon_fx.webm": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_pokemon_fx_poster.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_pokemon_fx_sprite.json": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_pokemon_fx_sprite.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_riftbound_fx.webm": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_riftbound_fx_poster.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_riftbound_fx_sprite.json": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_riftbound_fx_sprite.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_unionarena_fx.webm": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_unionarena_fx_poster.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_unionarena_fx_sprite.json": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_unionarena_fx_sprite.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_yugioh_fx.webm": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_yugioh_fx_poster.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_yugioh_fx_sprite.json": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/overlays/reveal_top_yugioh_fx_sprite.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio pass 3 effects-only overlay, no card image"
     }
   },
   "pack_loop_slots": {

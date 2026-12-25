@@ -30,3 +30,19 @@
 .bd-stage{position:relative;margin-top:8px}
 .bd-stage-label{position:absolute;left:12px;bottom:12px;font-weight:700}
 @media (max-width:900px){.coll-layout,.bd-layout{grid-template-columns:1fr}.coll-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.coll-detail{position:static}.bd-grid{grid-template-columns:1fr}.coll-stats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.coll-stat{padding:10px}.coll-stat b{font-size:22px}}
+/* pass 3 original backdrops */
+.bd-grid-6{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:8px}
+.bd-card picture,.bd-coll-card .tcard{display:block}
+.bd-price{display:flex;align-items:center;gap:6px;font-weight:700}
+.bd-points-icon{width:28px;height:28px}
+.bd-collection{margin-top:22px}
+.bd-coll-stage{position:relative;border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.12);min-height:420px}
+.bd-coll-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bd-coll-inner{position:relative;z-index:1;padding:22px 22px 26px}
+.bd-coll-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:16px}
+.bd-coll-head h2{margin:0}
+.bd-coll-points{display:flex;align-items:center;gap:6px;background:rgba(0,0,0,.35);border:1px solid rgba(242,193,78,.45);border-radius:999px;padding:6px 12px}
+.bd-coll-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.bd-coll-card{border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px var(--c)}
+@media (max-width:900px){.bd-grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}.bd-coll-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.bd-grid-6{grid-template-columns:1fr}}

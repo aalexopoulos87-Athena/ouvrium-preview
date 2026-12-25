@@ -149,37 +149,51 @@
 
   /* ---------------- backdrops page (points display only) ---------------- */
   const BACKDROPS = [
-    { id: "backdrop_brand_blue", en: "Brand blue", fr: "Bleu de la marque", price: 100, a: "#1d3f8f", b: "#070d22", shape: "ring" },
-    { id: "backdrop_brand_night", en: "Night", fr: "Nuit", price: 150, a: "#3a2a6b", b: "#06050f", shape: "spark" },
-    { id: "backdrop_brand_gold", en: "Gold frame", fr: "Cadre doré", price: 250, a: "#8a6a1f", b: "#120d04", shape: "diamond" }
+    { id: "tide", en: "Tide", fr: "Marée", price: 400 },
+    { id: "harbor", en: "Harbor", fr: "Port", price: 600 },
+    { id: "meadow", en: "Meadow", fr: "Prairie", price: 800 },
+    { id: "dusk", en: "Dusk", fr: "Crépuscule", price: 1000 },
+    { id: "ember", en: "Ember", fr: "Braise", price: 1200 },
+    { id: "facet", en: "Facet", fr: "Facette", price: 1500 }
   ];
-  function shapeSvg(kind, col) {
-    if (kind === "ring") return '<circle cx="50" cy="50" r="26" fill="none" stroke="' + col + '" stroke-width="3"/><circle cx="50" cy="50" r="12" fill="none" stroke="' + col + '" stroke-width="2"/>';
-    if (kind === "diamond") return '<path d="M50 18 L78 50 L50 82 L22 50 Z" fill="none" stroke="' + col + '" stroke-width="3"/>';
-    return '<path d="M50 16 L57 42 L84 50 L57 58 L50 84 L43 58 L16 50 L43 42 Z" fill="none" stroke="' + col + '" stroke-width="3"/>';
-  }
-  function backdropArt(b) {
-    return '<svg viewBox="0 0 100 140" class="bd-art" aria-hidden="true"><defs><radialGradient id="g-' + b.id + '" cx="50%" cy="35%" r="75%"><stop offset="0" stop-color="' + b.a + '"/><stop offset="1" stop-color="' + b.b + '"/></radialGradient></defs>' +
-      '<rect width="100" height="140" rx="8" fill="url(#g-' + b.id + ')"/>' + shapeSvg(b.shape, "rgba(255,255,255,.55)") + '</svg>';
+  function backdropPicture(b, kind) {
+    const desk = "assets/backdrops/backdrop_" + b.id + "_desktop_2560x1440.png";
+    const mob = "assets/backdrops/backdrop_" + b.id + "_mobile_1080x1920.png";
+    if (kind === "mobile") return '<img class="bd-art" src="' + mob + '" alt="" width="1080" height="1920" loading="lazy">';
+    return '<picture><source media="(max-width:700px)" srcset="' + mob + '"><img class="bd-art" src="' + desk + '" alt="" width="2560" height="1440" loading="lazy"></picture>';
   }
   function initBackdrops() {
     const root = document.getElementById("bdApp");
     if (!root) return;
-    const points = 320; // demo display value only
+    const points = 2400; // demo display value only, matches the Creative Studio example balance
     let preview = O.LS.get("ouv_backdrop_preview", null);
+    const sample = collectionCards().cards.slice(0, 8);
     root.innerHTML =
       '<div class="eyebrow">' + T("Collection", "Collection") + '</div><h1>' + T("Backdrops", "Toiles de fond") + '</h1>' +
-      '<p class="lead">' + T("Cosmetic backgrounds for your profile and collection. Points are earned only by the daily login and the 7-day streak.", "Des fonds décoratifs pour ton profil et ta collection. Les points s'obtiennent seulement par la connexion quotidienne et la série de 7 jours.") + '</p>' +
-      '<div class="bd-points"><span class="small muted">' + T("Points", "Points") + '</span><b>' + points + '</b><span class="pill">' + T("Demo display only", "Affichage démo seulement") + '</span></div>' +
-      '<div class="bd-layout"><div class="bd-grid">' + BACKDROPS.map((b) =>
-        '<div class="bd-card" data-id="' + b.id + '">' + backdropArt(b) + '<b>' + T(b.en, b.fr) + '</b><span class="small muted">' + b.price + ' ' + T("points", "points") + '</span>' +
+      '<p class="lead">' + T("Cosmetic backgrounds for your profile and collection. Prices are example values, fixed, with no timers.", "Des fonds décoratifs pour ton profil et ta collection. Les prix sont des valeurs d'exemple, fixes, sans minuteur.") + '</p>' +
+      '<div class="bd-points"><img class="bd-points-icon" src="assets/backdrops/points_icon.png" alt="" width="28" height="28"><span class="small muted">' + T("Your points", "Tes points") + '</span><b>' + points.toLocaleString("en-CA") + '</b><span class="pill">' + T("Example balance", "Solde d'exemple") + '</span></div>' +
+      '<div class="bd-grid bd-grid-6">' + BACKDROPS.map((b) =>
+        '<div class="bd-card" data-id="' + b.id + '">' + backdropPicture(b) + '<b>' + T(b.en, b.fr) + '</b>' +
+        '<span class="bd-price"><img src="assets/backdrops/points_icon.png" alt="" width="16" height="16"> ' + b.price.toLocaleString("en-CA") + ' ' + T("points", "points") + '</span>' +
+        '<span class="small muted">' + T("Example price", "Prix d'exemple") + '</span>' +
         '<button type="button" class="btn ghost sm" data-preview="' + b.id + '">' + T("Preview", "Aperçu") + '</button>' +
         '<button type="button" class="btn gold sm" disabled title="Preview: no redemption">' + T("Redeem (preview only)", "Échanger (aperçu seulement)") + '</button></div>').join("") +
-      '</div><div class="bd-preview" id="bdPreview"></div></div>' +
+      '</div>' +
+      '<section class="bd-collection" id="bdPreview" aria-live="polite"></section>' +
       '<p class="small muted" style="margin-top:14px">' + T("Preview only: no points are spent and no backdrop is redeemed. Points are never bought, cashed out or transferred, and are never used on packs.", "Aperçu seulement : aucun point n'est dépensé et aucune toile de fond n'est échangée. Les points ne sont jamais achetés, encaissés ni transférés, et ne servent jamais pour les paquets.") + '</p>';
     function drawPreview() {
       const b = BACKDROPS.find((x) => x.id === preview) || BACKDROPS[0];
-      document.getElementById("bdPreview").innerHTML = '<div class="small muted">' + T("Collection preview", "Aperçu de la collection") + '</div><div class="bd-stage">' + backdropArt(b) + '<div class="bd-stage-label">' + T(b.en, b.fr) + '</div></div>';
+      const cards = sample.map((c) => {
+        const t = tierOf(c.tier);
+        return '<div class="bd-coll-card" style="--c:' + t.c + '">' + O.cardHTML(c, { noValue: true }) + '</div>';
+      }).join("");
+      document.getElementById("bdPreview").innerHTML =
+        '<div class="bd-coll-stage">' +
+        '<picture><source media="(max-width:700px)" srcset="assets/backdrops/backdrop_' + b.id + '_mobile_1080x1920.png"><img class="bd-coll-bg" src="assets/backdrops/backdrop_' + b.id + '_desktop_2560x1440.png" alt=""></picture>' +
+        '<div class="bd-coll-inner"><div class="bd-coll-head"><div><h2>' + T("My collection", "Ma collection") + '</h2><p class="small muted">' + T("Backdrop", "Toile de fond") + ': ' + T(b.en, b.fr) + '</p></div>' +
+        '<div class="bd-coll-points"><img src="assets/backdrops/points_icon.png" alt="" width="18" height="18"> ' + points.toLocaleString("en-CA") + ' ' + T("points", "points") + '<span class="small muted"> · ' + T("example balance", "solde d'exemple") + '</span></div></div>' +
+        '<div class="bd-coll-grid">' + cards + '</div></div></div>';
+      document.querySelectorAll("#bdPreview .tmeta").forEach((m) => m.remove());
       root.querySelectorAll(".bd-card").forEach((c) => c.classList.toggle("on", c.dataset.id === b.id));
       O.applyLang(O.lang(), false);
     }

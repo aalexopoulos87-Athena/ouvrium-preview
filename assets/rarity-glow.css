@@ -1,0 +1,20 @@
+/* Rarity glow: static edge in the card's tier colour. No animation, no flashing. */
+.rg{position:relative;border:2px solid var(--rg)!important;box-shadow:0 0 14px -2px var(--rg)!important}
+.rg-grey{--rg:#9AA3B5}
+.rg-blue{--rg:#3D8BFF}
+.rg-purple{--rg:#9B5CFF}
+.rg-gold{--rg:#F2C14E}
+.rg-prism{--rg:#F5D0FF;border-color:transparent!important}
+/* CSS-only multicolour edge for Top tier (a sprite can replace it later). */
+.rg-prism::after{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;pointer-events:none;
+  background:conic-gradient(#ff9bd2,#ffe28a,#9dffb0,#8fd8ff,#c9a6ff,#ff9bd2);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);mask-composite:exclude}
+.coll-detail-art.rg-prism::after{inset:0}
+/* A selected card keeps its tier edge; selection is an outer outline. */
+.coll-card.rg.sel{outline:2px solid #fff;outline-offset:3px}
+.rg-label{display:inline-block;font-size:10px;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--rg);color:var(--rg);border-radius:999px;padding:1px 7px;line-height:1.5}
+.bd-coll-card.rg{overflow:visible}
+.bd-coll-card .rg-label{position:absolute;left:6px;top:6px;z-index:2;background:#070a14}
+.fi.rg{box-shadow:0 0 10px -3px var(--rg)!important}
+.fi .rg-label{margin-left:6px;vertical-align:1px}

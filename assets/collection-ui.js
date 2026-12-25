@@ -13,7 +13,8 @@
     { k: "gold", en: "Big hit", fr: "Gros hit", c: "#F2C14E" },
     { k: "prism", en: "Top tier", fr: "Palier top", c: "#F5D0FF" }
   ];
-  const tierOf = (k) => TIERS.find((t) => t.k === k) || TIERS[0];
+  // An unknown tier is never shown as Floor: it gets no label and no edge.
+  const tierOf = (k) => TIERS.find((t) => t.k === k) || { k: "", en: "", fr: "", c: "#5b6478" };
   const GAMES_ORDER = ["Pokémon", "Yu-Gi-Oh!", "One Piece", "Gundam"];
   const gameKey = (g) => (g || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
 
@@ -115,8 +116,8 @@
       if (state.sel >= v.length) state.sel = 0;
       g.innerHTML = v.map((c, i) => {
         const t = tierOf(c.tier);
-        return '<button type="button" class="coll-card' + (i === state.sel ? " sel" : "") + '" data-i="' + i + '" style="--c:' + t.c + '" aria-pressed="' + (i === state.sel) + '">' +
-          '<span class="coll-tier">' + T(t.en, t.fr) + '</span><span class="coll-art">' + O.cardHTML(c, { noValue: true }) + '</span>' +
+        return '<button type="button" class="coll-card' + (i === state.sel ? " sel" : "") + window.OUV_GLOW.cls(c.tier) + '" data-i="' + i + '" style="--c:' + t.c + '" aria-pressed="' + (i === state.sel) + '">' +
+          (t.k ? '<span class="coll-tier">' + T(t.en, t.fr) + '</span>' : "") + '<span class="coll-art">' + O.cardHTML(c, { noValue: true }) + '</span>' +
           '<span class="coll-name">' + esc((c.name || "").split(" - ")[0]) + '</span><span class="coll-set small muted">' + esc(c.set || "") + '</span></button>';
       }).join("");
       g.querySelectorAll(".coll-card .tmeta").forEach((m) => m.remove());
@@ -127,10 +128,10 @@
     function drawDetail(c) {
       const t = tierOf(c.tier);
       const d = document.getElementById("collDetail");
-      d.innerHTML = '<div class="coll-detail-art" style="--c:' + t.c + '">' + O.cardHTML(c, { noValue: true }) + '</div>' +
+      d.innerHTML = '<div class="coll-detail-art' + window.OUV_GLOW.cls(c.tier) + '" style="--c:' + t.c + '">' + O.cardHTML(c, { noValue: true }) + '</div>' +
         '<div class="small muted">' + T("In your collection", "Dans ta collection") + (c.status === "sold" ? " · " + T("traded in", "échangée") : "") + '</div>' +
         '<h2>' + esc((c.name || "").split(" - ")[0]) + '</h2>' +
-        '<dl class="coll-dl"><dt>' + T("Tier", "Palier") + '</dt><dd style="color:' + t.c + '">' + T(t.en, t.fr) + '</dd>' +
+        '<dl class="coll-dl"><dt>' + T("Tier", "Palier") + '</dt><dd style="color:' + t.c + '">' + (t.k ? T(t.en, t.fr) : "—") + '</dd>' +
         '<dt>' + T("Game", "Jeu") + '</dt><dd>' + esc(c.game || "") + '</dd>' +
         '<dt>' + T("Set", "Extension") + '</dt><dd>' + esc(c.set || "") + '</dd>' +
         '<dt>' + T("From pack", "Paquet d'origine") + '</dt><dd>' + esc(O.lang() === "fr" && c.pack_fr ? c.pack_fr : (c.pack || "")) + '</dd>' +
@@ -185,7 +186,7 @@
       const b = BACKDROPS.find((x) => x.id === preview) || BACKDROPS[0];
       const cards = sample.map((c) => {
         const t = tierOf(c.tier);
-        return '<div class="bd-coll-card" style="--c:' + t.c + '">' + O.cardHTML(c, { noValue: true }) + '</div>';
+        return '<div class="bd-coll-card' + window.OUV_GLOW.cls(c.tier) + '" style="--c:' + t.c + '">' + window.OUV_GLOW.label(c.tier) + O.cardHTML(c, { noValue: true }) + '</div>';
       }).join("");
       document.getElementById("bdPreview").innerHTML =
         '<div class="bd-coll-stage">' +

@@ -39,12 +39,10 @@
 <ol class="muted">
 <li><span data-l="en">Before you open, we show the SHA-256 hash of a secret server seed. That locks the result in.</span><span data-l="fr">Avant l'ouverture, on affiche l'empreinte SHA-256 d'une graine serveur secrète. Le résultat est verrouillé.</span></li>
 <li><span data-l="en">Your browser adds its own client seed, plus a nonce that counts your packs.</span><span data-l="fr">Ton navigateur ajoute sa propre graine client et un nonce qui compte tes paquets.</span></li>
-<li><span data-l="en">The draw is HMAC-SHA-256(server seed, "client seed:nonce"). Each 4 bytes become a number from 0 to 1: first the tier (from the published odds), then the copy within the tier.</span><span data-l="fr">Le tirage est HMAC-SHA-256(graine serveur, « graine client:nonce »). Chaque groupe de 4 octets devient un nombre de 0 à 1 : d'abord le palier, puis la copie dans le palier.</span></li>
+<li><span data-l="en">The draw is HMAC-SHA-256 keyed by the server seed, over the client seed, nonce, odds hash, snapshot hash and a block counter. Whole numbers come from it by rejection sampling: first the tier (from the published odds), then one copy within the tier.</span><span data-l="fr">Le tirage est un HMAC-SHA-256 avec la graine serveur comme clé, calculé sur la graine client, le nonce, l'empreinte des probabilités, celle de l'instantané et un compteur de bloc. Des nombres entiers en sont tirés par échantillonnage avec rejet : d'abord le palier (selon les probabilités publiées), puis une copie dans le palier.</span></li>
 <li><span data-l="en">After the reveal we show the server seed. Hash it yourself: it must match the hash shown before you opened.</span><span data-l="fr">Après la révélation, on affiche la graine serveur. Calcule son empreinte : elle doit correspondre à celle affichée avant.</span></li>
 </ol>
-<div class="card" style="margin-top:14px"><h3><span data-l="en">Check a SHA-256 hash</span><span data-l="fr">Vérifier une empreinte SHA-256</span></h3>
-<label for="vs"><span data-l="en">Server seed</span><span data-l="fr">Graine serveur</span></label><input id="vs" autocomplete="off">
-<div class="cta-row"><button class="btn ghost sm" id="vbtn"><span data-l="en">Hash it</span><span data-l="fr">Calculer</span></button></div><div class="kbd" id="vout">—</div></div>
+<p><a class="btn gold sm" href="verify.html" id="verifyLink"><span data-l="en">Verify a pull</span><span data-l="fr">Vérifier un tirage</span></a></p>
 <h2 style="margin-top:34px"><span data-l="en">What we will never build</span><span data-l="fr">Ce qu'on ne fera jamais</span></h2>
 <div class="tbl-wrap"><table class="tbl"><tr><th><span data-l="en">Tactic</span><span data-l="fr">Tactique</span></th><th><span data-l="en">Rating</span><span data-l="fr">Cote</span></th><th><span data-l="en">Ouvrium rule</span><span data-l="fr">Règle Ouvrium</span></th></tr>
 <tr><td><span data-l="en">Roulette-style strips</span><span data-l="fr">Bandes de type roulette</span></td><td><span class="pill r">RED</span></td><td><span data-l="en">Never. The reveal is a tear and a flip.</span><span data-l="fr">Jamais. La révélation, c'est déchirer et retourner.</span></td></tr>
@@ -68,5 +66,5 @@
 <div class="resume" id="resume"><b><span data-l="en">Pick up where you left off</span><span data-l="fr">Reprends là où tu étais</span></b>
 <div class="bar" style="margin:8px 0"><i></i></div><div class="small muted"><span data-pct>0%</span> <span data-l="en">of the sign-up demo done. Saved only in this browser.</span><span data-l="fr">de l'inscription démo terminée. Sauvegardé dans ce navigateur seulement.</span></div>
 <div class="cta-row" style="margin:8px 0 0"><a class="btn gold sm" href="signup.html"><span data-l="en">Continue</span><span data-l="fr">Continuer</span></a><button class="btn ghost sm" data-dismiss><span data-l="en">Not now</span><span data-l="fr">Pas maintenant</span></button></div></div>
-<script src="assets/data.js"></script><script src="assets/app.js?v=20261117d"></script><script src="assets/gates.js"></script><script src="assets/credit.js"></script><script src="assets/fairness.js"></script>
+<script src="assets/data.js"></script><script src="assets/app.js?v=20261117d"></script><script src="assets/gates.js"></script><script src="assets/credit.js"></script>
 </body></html>

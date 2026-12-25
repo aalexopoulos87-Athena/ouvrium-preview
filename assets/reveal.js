@@ -125,7 +125,7 @@ const hex=b=>[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,"0")).join(
 async function newSeed(){
   const sv=new Uint8Array(32);crypto.getRandomValues(sv);const server=hex(sv);const cl=new Uint8Array(8);crypto.getRandomValues(cl);const client=hex(cl);const nonce=session.opened+1;
   let hash="(SHA-256 unavailable)";
-  if(crypto.subtle){hash=hex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(server)))}
+  if(crypto.subtle){hash=window.OUVFair?await OUVFair.commitHash(server):hex(await crypto.subtle.digest("SHA-256",new TextEncoder().encode(server)))}
   seed={server,client,nonce,hash};drawFair(false);
 }
 async function rollsFor(s){
@@ -135,9 +135,15 @@ async function rollsFor(s){
   let i=0;const r=()=>{const v=((dig[i]<<24)|(dig[i+1]<<16)|(dig[i+2]<<8)|dig[i+3])>>>0;i=(i+4)%32;return v/4294967296};
   return{r,first:hex(dig).slice(0,16)};
 }
+/* Published demo packs draw with the engine's method, so the pull can be checked on verify.html. */
+async function drawCards(){
+  seed.proof=null;
+  if(window.OUVDemo&&crypto.subtle&&pack.own){const d=await OUVDemo.draw(pack,seed);seed.proof=d.proof;return d.cards}
+  const {r}=await rollsFor(seed);return O.openPack(pack,r);
+}
 function drawFair(revealed){const f=$("#fair");if(!seed){f.textContent="";return}
   f.innerHTML=T("Provably fair (demo): before you tear, the server seed is locked by its SHA-256 hash ","Équité prouvable (démo) : avant la déchirure, la graine serveur est verrouillée par son empreinte SHA-256 ")+`<span class="kbd">${seed.hash}</span>`+
-  (revealed?`<br>${T("Revealed server seed","Graine serveur révélée")}: <span class="kbd">${seed.server}</span> · client <span class="kbd">${seed.client}</span> · nonce ${seed.nonce}. <a href="${O.root||""}fairness.html#verify">${T("How to verify","Comment vérifier")}</a>`:"")}
+  (revealed?`<br>${T("Revealed server seed","Graine serveur révélée")}: <span class="kbd">${seed.server}</span> · client <span class="kbd">${seed.client}</span> · nonce ${seed.nonce}. <a href="${seed.proof?OUVDemo.href(seed.proof):(O.root||"")+"fairness.html#verify"}">${T("How to verify","Comment vérifier")}</a>`:"")}
 newSeed();
 
 /* ---------- tear interaction ---------- */
@@ -150,7 +156,7 @@ $("#tearBtn").onclick=()=>{if(state!=="sealed")return;A();askGyro();if(reduced){
 
 async function tearOff(){
   if(state!=="sealed")return;state="opening";
-  const {r}=await rollsFor(seed);cards=O.openPack(pack,r);
+  cards=await drawCards();
   session.opened++;session.spend+=pack.price;O.LS.set("ouv_session",session);drawSess();if(pay)pay.commit();
   packEl.classList.add("torn");$("#strip").classList.add("off");$("#hint").style.display="none";snd.tear();
   const b=$("#burst");b.classList.remove("go");void b.offsetWidth;b.classList.add("go");
@@ -227,7 +233,7 @@ $("#skip").onclick=()=>{
   if(state==="sealed"){A();tearOffSkip();return}
   if(state==="reveal"||state==="flipping"){clearTimers();[...cardsEl.children].forEach(e=>{e.classList.remove("slow","med","charge");e.classList.add("in","open")});stage.classList.remove("dim","push","rays-on","rays-hot");flipped=cards.length;finish(true);if(FX)FX.start(lvl,"poster")}
 };
-async function tearOffSkip(){state="opening";const {r}=await rollsFor(seed);cards=O.openPack(pack,r);session.opened++;session.spend+=pack.price;O.LS.set("ouv_session",session);drawSess();if(pay)pay.commit();wrap.classList.add("gone");$("#hint").style.display="none";dealCards();[...cardsEl.children].forEach(e=>e.classList.add("in","open"));flipped=cards.length;finish(true);if(FX)FX.start(lvl,"poster")}
+async function tearOffSkip(){state="opening";cards=await drawCards();session.opened++;session.spend+=pack.price;O.LS.set("ouv_session",session);drawSess();if(pay)pay.commit();wrap.classList.add("gone");$("#hint").style.display="none";dealCards();[...cardsEl.children].forEach(e=>e.classList.add("in","open"));flipped=cards.length;finish(true);if(FX)FX.start(lvl,"poster")}
 
 /* Stage 3 (title card or calm summary). Celebration only when total value >= pack price. */
 function finish(skipped){
@@ -254,6 +260,7 @@ function finish(skipped){
   }
   stage.classList.remove("push","rays-on");later(()=>stage.classList.remove("rays-hot"),reduced?0:1600);
   drawFair(true);
+  if(seed.proof)OUVDemo.savePull(seed.proof,hit);
   const credit=Math.round(tot*0.9*100)/100;
   if(NOVAL){finishNoValue(hit);return}
   const after=$("#after");after.classList.add("show");
@@ -271,7 +278,7 @@ function finish(skipped){
   <p class="small muted">${T("Demo only. No card, credit or money changes hands. Values are Carta Magica Ottawa store prices (10 Nov 2026 export). Low tiers draw from a sample of the pool.","Démo seulement. Aucune carte, aucun crédit ni argent n'est échangé. Valeurs : prix en magasin Ouvrium Ottawa (export du 10 nov. 2026). Les paliers bas utilisent un échantillon du stock.")}</p></div>`;
   O.applyLang(O.lang(),false);
   $$("#choice button").forEach(b=>b.onclick=()=>{$$("#choice button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");const c=b.dataset.c;
-    cards.forEach(cd=>O.collectionAdd({...cd,pack:pack.name}));
+    cards.forEach(cd=>O.collectionAdd({...cd,pack:pack.name,proof:seed.proof||undefined}));
     if(c==="sell"){const nm=cards.map(x=>x.name.split(" - ")[0]).join(", ");if(O.creditEarn)O.creditEarn(credit,`Trade-in 90%: ${nm}`,`Échange 90 % : ${nm}`);else O.addCredit(credit);const ac=$("#after .card");if(ac&&O.root!=null)ac.insertAdjacentHTML("beforeend",`<p class="small" id="spendLinks">${T("Spend your credit:","Utilise ton crédit :")} <a href="${O.root}packs.html">${T("on packs","sur des paquets")}</a> · <a href="${O.root}shop/">${T("on cards in the shop","sur des cartes de la boutique")}</a> · <a href="${O.root}credit/">${T("balance and history","solde et historique")}</a></p>`),O.applyLang(O.lang(),false);const v=O.collection();for(let i=0;i<cards.length;i++)v[i].status="sold";O.LS.set("ouv_vault",v);O.toast(O.t(`Demo: ${O.money(credit,2)} store credit added. Trade-ins are final.`,`Démo : ${O.money(credit,2)} de crédit ajouté. Les échanges sont définitifs.`))}
     else O.toast(O.t("Demo: saved to your demo collection.","Démo : ajouté à ta collection démo."));
     $$("#choice button").forEach(x=>x.disabled=true)});

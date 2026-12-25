@@ -135,13 +135,14 @@
         '<dt>' + T("Set", "Extension") + '</dt><dd>' + esc(c.set || "") + '</dd>' +
         '<dt>' + T("From pack", "Paquet d'origine") + '</dt><dd>' + esc(O.lang() === "fr" && c.pack_fr ? c.pack_fr : (c.pack || "")) + '</dd>' +
         '<dt>' + T("Listed value", "Valeur affichée") + '</dt><dd>' + (c.value != null ? O.money(c.value, 2) : "—") + (sample ? ' <span class="small muted">' + T("example", "exemple") + '</span>' : "") + '</dd></dl>' +
+        (window.OUVDemo && c.proof ? '<a class="btn ghost verify-link" href="' + esc(window.OUVDemo.href(c.proof)) + '">' + T("Verify this pull", "Vérifier ce tirage") + '</a>' : "") +
         '<button type="button" class="btn gold" disabled>' + T("Keep in my collection", "Garder dans ma collection") + '</button>' +
         '<button type="button" class="btn ghost" disabled>' + T("Trade-in for store credit", "Échange contre du crédit en magasin") + '</button>' +
         '<p class="small muted">' + T("Preview: these actions are shown for layout only.", "Aperçu : ces actions sont montrées pour la mise en page seulement.") + '</p>';
       d.querySelectorAll(".coll-detail-art .tmeta").forEach((m) => m.remove());
     }
     const clr = document.getElementById("collClear");
-    if (clr) clr.onclick = () => { ["ouv_collection", "ouv_vault", "ouv_credit", "ouv_daily", "ouv_session", "ouv_signup", "ouv_credit_hist", "ouv_cart", "ouv_orders", "ouv_shop_sold", "ouv_lastpay"].forEach((k) => O.LS.del(k)); location.reload(); };
+    if (clr) clr.onclick = () => { ["ouv_collection", "ouv_vault", "ouv_credit", "ouv_daily", "ouv_session", "ouv_signup", "ouv_credit_hist", "ouv_cart", "ouv_orders", "ouv_shop_sold", "ouv_lastpay", "ouv_pulls"].forEach((k) => O.LS.del(k)); location.reload(); };
     document.getElementById("collSort").onchange = (e) => { state.sort = e.target.value; drawGrid(); };
     drawFilters(); drawGrid();
     document.addEventListener("ouv:lang", () => { drawFilters(); drawGrid(); labelOptions(); });

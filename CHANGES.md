@@ -1203,3 +1203,11 @@ Gundam images from gundam-gcg.com send `Cross-Origin-Resource-Policy: same-site`
 - Edited: `assets/shop-data.js` (image host table + path per card, set lists), `assets/shop.js` (art tiles, set filter,
   chip counts), `assets/style.css` (tile grid, hover lift; no motion under reduced-motion), `shop/index.html` (set select;
   image disclaimer: card images identify the card for sale and belong to their owners).
+
+## 2026-12-25: fairness verifier (preview)
+- New `verify.html` (EN/FR): recomputes a draw in the browser from commit hash, server seed, client seed, nonce and
+  pack (or a pasted odds version). Port of the engine's draw code with Web Crypto. Read-only; CSP blocks network calls.
+- The demo reveal now draws with the same method (same odds; commit hash is now SHA-256 of the seed bytes), links to the
+  verifier after the reveal, and lists revealed demo pulls on My collection with "Verify this pull".
+- Fairness page updated to describe the method and link the verifier (replaces the small hash calculator). No new images.
+- Tests: `tools/test_verifier.py` with 1,200 engine-generated vectors (`tools/verifier_vectors.json`).

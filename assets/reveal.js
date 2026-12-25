@@ -5,7 +5,8 @@
 (function(){
 "use strict";
 const O=window.OUV,D=window.OUV_DATA,$=O.$,$$=O.$$;
-O.mountReveal=function(root,pack){
+O.mountReveal=function(root,pack,opts){
+opts=opts||{};const NOVAL=!!opts.noValue;
 /* Final reveal button label (Legal). FR is a draft. Change it here only. */
 const REVEAL_LABEL={en:"Reveal your card",fr:"Révélez votre carte"};
 const T=(en,fr)=>`<span data-l="en">${en}</span><span data-l="fr">${fr}</span>`;
@@ -15,7 +16,7 @@ root.innerHTML=`
     <button class="ic" id="mute" aria-pressed="false"></button>
     <span class="ic" title="Session clock" id="clock">⏱ 0:00</span>
     <span class="ic" id="sess"></span>
-    <span class="sp"></span>
+    <span class="rv-sp"></span>
     <button class="ic" id="skip">${T("Skip ⏭","Passer ⏭")}</button>
   </div>
   <div class="rays" id="rays" aria-hidden="true"></div><div class="shock" id="shock" aria-hidden="true"></div><div class="shock s2" id="shock2" aria-hidden="true"></div><canvas id="fx"></canvas><div class="burst" id="burst"></div><div class="titlecard" id="titlecard" aria-live="polite"></div>
@@ -39,14 +40,28 @@ root.innerHTML=`
 O.applyLang(O.lang(),false);
 
 const stage=$("#stage"),packEl=$("#pack"),wrap=$("#packwrap"),cardsEl=$("#cards"),controls=$("#controls"),fx=$("#fx"),ctx2=fx.getContext("2d");
+if(NOVAL){
+  root.classList.add("rv-noval");stage.classList.add("noval");
+  $("#clock").hidden=true;
+  const src=document.querySelector("main .gd-media, main video.foil");
+  if(src){const art=src.cloneNode(true);art.classList.add("pack-art");art.removeAttribute("id");art.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
+    art.querySelectorAll("video").forEach(v=>{v.muted=true;v.loop=true;v.setAttribute("playsinline","")});
+    packEl.classList.add("has-art");packEl.appendChild(art);
+    const v=art.matches("video")?art:art.querySelector("video");if(v&&!v.hidden){const pp=v.play();if(pp&&pp.catch)pp.catch(()=>{})}
+  }
+  stage.dataset.brand=(pack.id||"").split("-")[0];
+  stage.style.setProperty("--b1",pack.foil[0]);stage.style.setProperty("--b2",pack.foil[1]);stage.style.setProperty("--b3",pack.foil[2]);
+  stage.style.setProperty("--bs1",pack.stage[0]);stage.style.setProperty("--bs2",pack.stage[1]);
+}
 let state="sealed",cards=[],flipped=0,session=O.LS.get("ouv_session",{opened:0,spend:0}),t0=Date.now(),seed=null;
 const reduced=O.reduced;
 /* credit wallet: pay with credit, full or partial (assets/credit.js) */
-const pay=O.payPanel?O.payPanel($("#paybox"),pack):null;
+const pay=!NOVAL&&O.payPanel?O.payPanel($("#paybox"),pack):null;
+if(NOVAL){$("#paybox").hidden=true}
 
 /* ---------- session clock (no countdowns, only elapsed time) ---------- */
 const sessEl=$("#sess");
-function drawSess(){sessEl.innerHTML=T(`Demo packs: ${session.opened} · demo spend ${O.money(session.spend,0)}`,`Paquets démo : ${session.opened} · dépense démo ${O.money(session.spend,0)}`)}
+function drawSess(){if(NOVAL){sessEl.innerHTML=T("Demo packs: "+session.opened,"Paquets démo : "+session.opened);return}sessEl.innerHTML=T(`Demo packs: ${session.opened} · demo spend ${O.money(session.spend,0)}`,`Paquets démo : ${session.opened} · dépense démo ${O.money(session.spend,0)}`)}
 drawSess();document.addEventListener("ouv:lang",drawSess);
 setInterval(()=>{const s=Math.floor((Date.now()-t0)/1000);$("#clock").textContent="⏱ "+Math.floor(s/60)+":"+String(s%60).padStart(2,"0")},1000);
 
@@ -80,10 +95,21 @@ const snd={
 let parts=[],raf=null;
 function sizeFx(){const r=stage.getBoundingClientRect(),dpr=Math.min(devicePixelRatio||1,2);fx.width=r.width*dpr;fx.height=r.height*dpr;ctx2.setTransform(dpr,0,0,dpr,0,0)}
 sizeFx();addEventListener("resize",sizeFx);
+function brandShape(g,s,kind){g.beginPath();
+  if(kind==="leaf"){g.moveTo(0,-s);g.quadraticCurveTo(s*.9,-s*.1,0,s);g.quadraticCurveTo(-s*.9,-s*.1,0,-s);}
+  else if(kind==="diamond"){g.moveTo(0,-s);g.lineTo(s*.7,0);g.lineTo(0,s);g.lineTo(-s*.7,0);g.closePath();}
+  else if(kind==="hex"){for(let i=0;i<6;i++){const a=i*Math.PI/3;g.lineTo(Math.cos(a)*s,Math.sin(a)*s)}g.closePath();}
+  else if(kind==="ring"){g.arc(0,0,s,0,7);g.moveTo(s*.55,0);g.arc(0,0,s*.55,0,7,true);}
+  else if(kind==="spark"){for(let i=0;i<8;i++){const r=i%2?s*.45:s,an=i*Math.PI/4+Math.PI/8;g.lineTo(Math.cos(an)*r,Math.sin(an)*r)}g.closePath();}
+  else {g.arc(0,0,s,0,7)}
+  g.fill()}
+const BRAND_SHAPE={pokemon:"leaf",yugioh:"diamond",onepiece:"ring",gundam:"hex",all:"spark"};
 function star(g,s){g.beginPath();for(let i=0;i<8;i++){const r=i%2?s*.32:s,an=i*Math.PI/4;g.lineTo(Math.cos(an)*r,Math.sin(an)*r)}g.closePath();g.fill()}
-function loop(){ctx2.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.life>0);for(const p of parts){p.vy+=p.g;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.life-=1;p.rot+=p.vr;ctx2.save();const tw=p.k==="g"?(.55+.45*Math.sin(p.life*.35+p.ph)):1;ctx2.globalAlpha=Math.max(0,Math.min(1,p.life/40))*tw;ctx2.translate(p.x,p.y);ctx2.rotate(p.rot);ctx2.fillStyle=p.c;if(p.k==="g"){ctx2.shadowColor=p.c;ctx2.shadowBlur=8;star(ctx2,p.s)}else{ctx2.beginPath();ctx2.arc(0,0,p.s,0,7);ctx2.fill()}ctx2.restore()}if(parts.length)raf=requestAnimationFrame(loop);else raf=null}
+function loop(){ctx2.clearRect(0,0,fx.width,fx.height);parts=parts.filter(p=>p.life>0);for(const p of parts){p.vy+=p.g;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.life-=1;p.rot+=p.vr;ctx2.save();const tw=p.k==="g"?(.55+.45*Math.sin(p.life*.35+p.ph)):1;ctx2.globalAlpha=Math.max(0,Math.min(1,p.life/40))*tw;ctx2.translate(p.x,p.y);ctx2.rotate(p.rot);ctx2.fillStyle=p.c;if(p.k==="b"){brandShape(ctx2,p.s,p.shape)}else if(p.k==="g"){ctx2.shadowColor=p.c;ctx2.shadowBlur=8;star(ctx2,p.s)}else{ctx2.beginPath();ctx2.arc(0,0,p.s,0,7);ctx2.fill()}ctx2.restore()}if(parts.length)raf=requestAnimationFrame(loop);else raf=null}
 function emit(n,x,y,opts){if(reduced)return;for(let i=0;i<n;i++){const a=(opts.spread||Math.PI*2)*Math.random()+(opts.angle||0),v=(opts.v||4)*(.4+Math.random());parts.push({x:x+(opts.jx||0)*(Math.random()-.5),y:y+(opts.jy||0)*(Math.random()-.5),vx:Math.cos(a)*v,vy:Math.sin(a)*v-(opts.up||0),g:opts.g==null?.08:opts.g,life:(opts.life||60)+Math.random()*60,s:opts.s||2+Math.random()*2,c:opts.colors[i%opts.colors.length],k:opts.k||"s",rot:Math.random()*6,vr:(Math.random()-.5)*.08,ph:Math.random()*6})}if(!raf)loop()}
 /* foil shimmer: slow, rising glints around the card (replaces v1 confetti) */
+function brandBurst(el){if(!NOVAL||lvl<3||reduced)return;const r=el.getBoundingClientRect(),sr=stage.getBoundingClientRect();
+  emit(lvl>=4?90:50,r.left-sr.left+r.width/2,r.top-sr.top+r.height/2,{v:3.2,g:.02,k:"b",shape:BRAND_SHAPE[stage.dataset.brand]||"spark",s:4+Math.random()*3,life:80,colors:[pack.foil[0],pack.foil[1],pack.foil[2],"#ffffff"]})}
 function glints(n,el,colors){const r=el.getBoundingClientRect(),sr=stage.getBoundingClientRect();emit(n,r.left-sr.left+r.width/2,r.top-sr.top+r.height/2,{v:1.6,g:-.012,k:"g",s:3+Math.random()*3,jx:r.width*1.1,jy:r.height*.9,life:70,colors})}
 
 /* ---------- pointer / gyro tilt + holo ---------- */
@@ -141,13 +167,18 @@ const priceOK=()=>total()>=pack.price;
 let lvl=0,timers=[];const later=(fn,ms)=>timers.push(setTimeout(fn,ms));const clearTimers=()=>{timers.forEach(clearTimeout);timers=[]};
 function tierIdx(k){return D.tiers.findIndex(t=>t.k===k)}
 function setFx(on){stage.classList.toggle("fx-on",on)}
+const TIER_LVL={grey:0,blue:1,purple:2,gold:3,prism:4};
+const TIER_NAMES=[{en:"Floor",fr:"Plancher"},{en:"Near",fr:"Proche"},{en:"Hit",fr:"Carte forte"},{en:"Big hit",fr:"Gros hit"},{en:"Top tier",fr:"Palier top"}];
+function tierLvl(){const h=cards[cards.length-1];const k=h&&h.tier;return k in TIER_LVL?TIER_LVL[k]:0}
 function aimAt(el){const r=el.getBoundingClientRect(),sr=stage.getBoundingClientRect();stage.style.setProperty("--cx",(r.left-sr.left+r.width/2)+"px");stage.style.setProperty("--cy",(r.top-sr.top+r.height/2)+"px")}
 function buzz(p){if(navigator.vibrate)try{navigator.vibrate(p)}catch(e){}}
 function dealCards(){
-  state="reveal";cardsEl.innerHTML="";lvl=lvlOf(total()/pack.price);
+  state="reveal";cardsEl.innerHTML="";lvl=NOVAL?tierLvl():lvlOf(total()/pack.price);
+  stage.classList.toggle("cine",NOVAL&&lvl>=3);stage.dataset.tier=["floor","near","hit","big","top"][lvl];
+  if(NOVAL&&lvl>=3&&!$(".cine-frame",stage)){const fr=document.createElement("div");fr.className="cine-frame";fr.setAttribute("aria-hidden","true");stage.appendChild(fr)}
   stage.style.setProperty("--cue",CUES[lvl].c);stage.dataset.lvl=lvl;
   cards.forEach((c,i)=>{const hit=i===cards.length-1;const t=O.tierOf(c.tier);const el=document.createElement("div");el.className="flip"+(hit?" hit":"");el.style.setProperty("--ac",hit?CUES[lvl].c:t.color);el.style.setProperty("--ai",(.35+lvl*.12).toFixed(2));
-    el.innerHTML=`<div class="aura"></div><div class="cue"></div><div class="backf"><div class="tcard back"></div></div><div class="face">${O.cardHTML(c)}<div class="sweep"></div></div>`;el.setAttribute("role","button");el.tabIndex=0;
+    el.innerHTML=`<div class="aura"></div><div class="cue"></div><div class="backf"><div class="tcard back"></div></div><div class="face">${O.cardHTML(c,NOVAL?{noValue:true}:{})}<div class="sweep"></div></div>`;el.setAttribute("role","button");el.tabIndex=0;
     el.setAttribute("aria-label",hit?O.t(`Top card, face down. ${CUES[lvl].en} glow`,`Carte principale, face cachée. Lueur ${CUES[lvl].fr.toLowerCase()}`):O.t("Card, face down. Tap to turn over","Carte face cachée. Touche pour retourner"));
     cardsEl.appendChild(el);setTimeout(()=>el.classList.add("in"),reduced?0:120+i*160);
     el.addEventListener("click",()=>onCard(i));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onCard(i)}});
@@ -182,7 +213,7 @@ function onCard(i){
     snd.impact(lvl-2);const sh=$("#shock");sh.classList.remove("go");void sh.offsetWidth;sh.classList.add("go");
     if(lvl>=3){const s2=$("#shock2");s2.classList.remove("go");void s2.offsetWidth;later(()=>s2.classList.add("go"),140)}
     stage.style.setProperty("--ri",[0,0,.3,.55,.85][lvl]);stage.classList.add("rays-hot");
-    el.classList.add("sweeping");glints([0,0,26,60,130][lvl],el,lvl>=4?["#fff","#ffd6f6","#c6f3ff","#fff1b8","#d9c8ff"]:["#fff",CUES[lvl].c,"#F6E3A1"]);
+    el.classList.add("sweeping");brandBurst(el);glints([0,0,26,60,130][lvl],el,lvl>=4?["#fff","#ffd6f6","#c6f3ff","#fff1b8","#d9c8ff"]:["#fff",CUES[lvl].c,"#F6E3A1"]);
     buzz(lvl>=4?[60,40,120,40,220]:lvl>=3?[40,30,90]:[30]);
     later(()=>snd.chord(lvl),120);
   },IMPACT[lvl]);
@@ -201,8 +232,15 @@ function finish(skipped){
   const tot=total(),hit=cards[cards.length-1],above=tot>=pack.price,mult=tot/pack.price;
   const v=$("#verdict");$("#result").classList.add("show");
   $$(".flip.open .tcard",cardsEl).forEach(e=>e.style.setProperty("--holo",above?(lvl>=4?"1":".8"):".25"));
-  const tc=$("#titlecard");const cue=CUES[lvl];const mx=(mult>=10?Math.floor(mult).toFixed(0):(Math.floor(mult*10)/10).toFixed(1)).replace(".",O.lang()==="fr"?",":".");
-  if(above){
+  const tc=$("#titlecard");const cue=NOVAL?TIER_NAMES[lvl]:CUES[lvl];const mx=(mult>=10?Math.floor(mult).toFixed(0):(Math.floor(mult*10)/10).toFixed(1)).replace(".",O.lang()==="fr"?",":".");
+  if(NOVAL){
+    const cine=lvl>=3;
+    tc.className="titlecard show lvl"+lvl+(cine?" cine":"")+(skipped||reduced?" static":"");
+    if(cine)stage.classList.add("done");
+    tc.innerHTML=`<div class="tc-tier">${T(cue.en,cue.fr)} · ${T("your pull","ton tirage")}</div><div class="tc-name">${O.esc(hit.name.split(" - ")[0])}</div><div class="tc-val small muted">${O.esc(hit.set||"")}${hit.game?" · "+O.esc(hit.game):""}</div>`;
+    v.className="verdict calm";v.innerHTML="";
+    if(!skipped&&!cine)snd.plain();
+  }else if(above){
     tc.className="titlecard show lvl"+lvl+(skipped||reduced?" static":"");stage.classList.add("done");
     tc.innerHTML=`<div class="tc-tier">${T(cue.en,cue.fr)} · ${T("demo pull","tirage démo")}</div><div class="tc-name">${O.esc(hit.name.split(" - ")[0])}</div><div class="tc-val">${O.money(hit.value,2)}${cards.length>1?` <span class="muted">(${T("pack total","total du paquet")} ${O.money(tot,2)})</span>`:""}</div><div class="tc-x">${T(`${mx}× the pack price`,`${mx} × le prix du paquet`)}</div>`;
     v.className="verdict above";v.innerHTML=T(`${O.money(tot,2)} in cards from a ${O.money(pack.price,0)} pack`,`${O.money(tot,2)} en cartes pour un paquet de ${O.money(pack.price,0)}`);
@@ -214,6 +252,7 @@ function finish(skipped){
   stage.classList.remove("push","rays-on");later(()=>stage.classList.remove("rays-hot"),reduced?0:1600);
   drawFair(true);
   const credit=Math.round(tot*0.9*100)/100;
+  if(NOVAL){finishNoValue(hit);return}
   const after=$("#after");after.classList.add("show");
   after.innerHTML=`<div class="card"><h3>${T("What do you want to do with it?","Que veux-tu en faire ?")}</h3>
   <div class="tbl-wrap" style="margin:10px 0"><table class="tbl"><tr><th>${T("Card","Carte")}</th><th>${T("Tier","Palier")}</th><th class="num">${T("Store value","Valeur en magasin")}</th></tr>
@@ -241,6 +280,27 @@ function finish(skipped){
 }
 function reset(){if(pay)pay.refresh();clearTimers();state="sealed";cards=[];cardsEl.innerHTML="";stage.classList.remove("dim","push","rays-on","rays-hot","done");const tc=$("#titlecard");tc.className="titlecard";tc.innerHTML="";$$(".shock").forEach(e=>e.classList.remove("go"));const vd=$("#verdict");vd.className="verdict";vd.innerHTML="";$$(".flip").forEach(e=>e.remove());$("#result").classList.remove("show");$("#after").classList.remove("show");wrap.classList.remove("gone");packEl.classList.remove("torn");$("#strip").classList.remove("off");setTear(0);$("#hint").style.display="";controls.innerHTML=`<button class="btn neon" id="tearBtn">${T("Tear pack (demo)","Déchirer le paquet (démo)")}</button>`;O.applyLang(O.lang(),false);$("#tearBtn").onclick=()=>{A();let p=0;const step=()=>{p+=.07;setTear(Math.min(1,p));if(p<1&&!reduced)requestAnimationFrame(step);else tearOff()};step()};newSeed();stage.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"})}
 
+function finishNoValue(hit){
+  const after=$("#after");after.classList.add("show");
+  after.innerHTML=`<div class="card"><h3>${T("What do you want to do with it?","Que veux-tu en faire ?")}</h3>
+  <p class="small muted">${O.esc(hit.name||"")}${hit.set?" · "+O.esc(hit.set):""}</p>
+  <div class="choice" id="choice">
+   <button data-c="keep" class="primary"><b>${T("Keep in my collection","Garder dans ma collection")}</b></button>
+   <button data-c="sell"><b>${T("Trade-in for store credit","Échange contre du crédit en magasin")}</b></button>
+  </div>
+  <p class="small" id="dnMsg" role="status"></p>
+  <div class="cta-row"><button class="btn ghost sm" id="again">${T("Open another demo pack","Ouvrir un autre paquet démo")}</button><a class="btn ghost sm" href="#odds">${T("See the odds","Voir les probabilités")}</a></div>
+  <p class="small muted">${T("Demo only: nothing is bought, added to your collection or credited. This demo shows the card only, with no values.","Démo seulement : rien n'est acheté, ajouté à ta collection ni crédité. Cette démo montre seulement la carte, sans valeur.")}</p></div>`;
+  O.applyLang(O.lang(),false);
+  $$("#choice button").forEach(b=>b.onclick=()=>{$$("#choice button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");
+    $("#dnMsg").innerHTML=b.dataset.c==="keep"
+      ?T("Demo: this card would be kept in your collection. Nothing is added or charged.","Démo : cette carte serait gardée dans ta collection. Rien n'est ajouté ni facturé.")
+      :T("Demo: this card would be traded in for store credit. No credit is added.","Démo : cette carte serait échangée contre du crédit en magasin. Aucun crédit n'est ajouté.");
+    O.applyLang(O.lang(),false)});
+  $("#again").onclick=reset;
+  controls.innerHTML="";
+}
+
 /* ---------- share-your-pull image ---------- */
 function shareImage(c,total){
   const W=1080,H=1350,cv=document.createElement("canvas");cv.width=W;cv.height=H;const g=cv.getContext("2d");const t=O.tierOf(c.tier);
@@ -261,4 +321,6 @@ function rr(g,x,y,w,h,r){g.beginPath();g.moveTo(x+r,y);g.arcTo(x+w,y,x+w,y+h,r);
 function wrapText(g,s,x,y,mw,lh){const w=s.split(" ");let line="",yy=y;for(const word of w){const test=line?line+" "+word:word;if(g.measureText(test).width>mw&&line){g.fillText(line,x,yy);line=word;yy+=lh}else line=test}g.fillText(line,x,yy)}
 };
 const r0=document.getElementById("reveal");if(r0&&r0.dataset.pack&&r0.dataset.pack!=="custom"){const p=O.findPack(r0.dataset.pack);if(p)O.mountReveal(r0,p)}
+/* pack pages: polished reveal on the demo, value-free */
+const r1=document.getElementById("demoReveal");if(r1&&r1.dataset.pack){const p=O.findPack(r1.dataset.pack);if(p)O.mountReveal(r1,p,{noValue:true})}
 })();

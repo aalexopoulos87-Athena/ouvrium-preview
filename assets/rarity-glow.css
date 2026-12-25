@@ -5,7 +5,7 @@
 .rg-purple{--rg:#9B5CFF}
 .rg-gold{--rg:#F2C14E}
 .rg-prism{--rg:#F5D0FF;border-color:transparent!important}
-/* CSS-only prismatic edge for Top tier (a sprite can replace it later). */
+/* CSS-only multicolour edge for Top tier (a sprite can replace it later). */
 .rg-prism::after{content:"";position:absolute;inset:-2px;border-radius:inherit;padding:2px;pointer-events:none;
   background:conic-gradient(#ff9bd2,#ffe28a,#9dffb0,#8fd8ff,#c9a6ff,#ff9bd2);
   -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;

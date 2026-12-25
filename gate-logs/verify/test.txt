@@ -1,0 +1,2 @@
+vectors from ouvrium-sales@8104c33 reproduced by the browser code: 1000/1000 draws, 200/200 rejection streams (468 rejected words), 330/330 demo-pack draws
+verifier test: PASS (1000 engine draw vectors + 200 streams + 330 demo draws)

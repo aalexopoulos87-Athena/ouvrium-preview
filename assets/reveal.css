@@ -141,3 +141,17 @@
 .pack.has-art .strip{top:0;height:15%;border-radius:8px 8px 0 0;background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.22) 0 3px,transparent 3px 9px),linear-gradient(180deg,rgba(255,255,255,.55),rgba(255,255,255,.12));opacity:1;mix-blend-mode:screen}
 .pack.has-art .grip{top:calc(7.5% - 16px)}
 .pack.has-art .cut{top:calc(15% - 2px)}
+
+/* pass 3 effects-only overlays */
+.fx-overlay{position:absolute;pointer-events:none;z-index:4}
+.fx-overlay video,.fx-overlay canvas,.fx-overlay img{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;display:block}
+.fx-overlay [hidden]{display:none!important}
+.stage.fx-live .rays,.stage.fx-live .shock,.stage.fx-live #fx,.stage.fx-live .burst,.stage.fx-live .cine-frame{opacity:0!important;visibility:hidden}
+.stage.fx-live .cards{inset:auto;display:block;transform:none!important;padding:0}
+.stage.fx-live .flip:not(.hit){display:none}
+.stage.fx-live .flip.hit{position:absolute;left:23.1481%;top:24.6875%;width:53.7037%;height:42.2917%;aspect-ratio:auto;margin:0}
+.stage.fx-below .titlecard{left:50%;transform:translate(-50%,0);z-index:10}
+.stage.fx-below .titlecard.show{animation:tcInBelow .55s .1s cubic-bezier(.2,.9,.2,1) forwards}
+@keyframes tcInBelow{from{opacity:0;transform:translate(-50%,10px)}to{opacity:1;transform:translate(-50%,0)}}
+.stage.fx-below .titlecard.static{animation:none;opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){.stage.fx-below .titlecard.show{animation:none!important;opacity:1;transform:translate(-50%,0)}}

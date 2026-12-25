@@ -1,0 +1,241 @@
+{
+  "_comment": "Preview art manifest. placeholder_art: true means testing only; the pre-launch gate (tools/placeholder_art_gate.py) blocks launch while any shipped page references it. Franchise-character pack art and retailer kit art are placeholder_art.",
+  "assets": {
+    "assets/video/pokemon5.webm": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (Pokemon)"
+    },
+    "assets/video/pokemon5.mp4": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (Pokemon)"
+    },
+    "assets/video/pokemon5.png": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (Pokemon)"
+    },
+    "assets/video/pokemon50.webm": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (Pokemon)"
+    },
+    "assets/video/pokemon50.mp4": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (Pokemon)"
+    },
+    "assets/video/pokemon50-poster.jpg": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (Pokemon)"
+    },
+    "assets/video/pokemon100.webm": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (Pokemon)"
+    },
+    "assets/video/pokemon100.mp4": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (Pokemon)"
+    },
+    "assets/video/pokemon100-poster.jpg": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (Pokemon)"
+    },
+    "assets/video/wildlands.webm": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art; no alpha channel; shown on Pokemon $25 until the distinct pack_pokemon_25 loop lands"
+    },
+    "assets/video/wildlands.mp4": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art; no alpha channel"
+    },
+    "assets/video/wildlands-poster.jpg": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art; no alpha"
+    },
+    "assets/video/treasure.webm": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art; no alpha channel; not wired"
+    },
+    "assets/video/treasure.mp4": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art; no alpha channel; not wired"
+    },
+    "assets/video/treasure-poster.jpg": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art; not wired"
+    },
+    "assets/video/yugioh.webm": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (Yu-Gi-Oh!); no alpha channel"
+    },
+    "assets/video/yugioh.mp4": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (Yu-Gi-Oh!); no alpha channel"
+    },
+    "assets/video/yugioh-poster.jpg": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (Yu-Gi-Oh!)"
+    },
+    "assets/video/yugioh25.webm": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (Yu-Gi-Oh!)"
+    },
+    "assets/video/yugioh25.png": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (Yu-Gi-Oh!)"
+    },
+    "assets/video/yugioh25.webp": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (Yu-Gi-Oh!)"
+    },
+    "assets/video/yugioh25.mp4": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (Yu-Gi-Oh!)"
+    },
+    "assets/video/onepiece25.webm": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (One Piece)"
+    },
+    "assets/video/onepiece25.png": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (One Piece)"
+    },
+    "assets/video/onepiece25.webp": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (One Piece)"
+    },
+    "assets/video/onepiece50.webm": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (One Piece)"
+    },
+    "assets/video/onepiece50.png": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (One Piece)"
+    },
+    "assets/video/onepiece50.webp": {
+      "placeholder_art": true,
+      "reason": "franchise-character pack art (One Piece)"
+    },
+    "assets/video/gundam.webm": {
+      "placeholder_art": true,
+      "reason": "franchise pack art (Gundam)"
+    },
+    "assets/video/gundam.png": {
+      "placeholder_art": true,
+      "reason": "franchise pack art (Gundam)"
+    },
+    "assets/video/gundam.webp": {
+      "placeholder_art": true,
+      "reason": "franchise pack art (Gundam)"
+    },
+    "assets/video/gundam-poster.jpg": {
+      "placeholder_art": true,
+      "reason": "franchise pack art (Gundam)"
+    },
+    "assets/video/gundam25.webm": {
+      "placeholder_art": true,
+      "reason": "franchise pack art (Gundam)"
+    },
+    "assets/video/gundam25.png": {
+      "placeholder_art": true,
+      "reason": "franchise pack art (Gundam)"
+    },
+    "assets/video/gundam25.webp": {
+      "placeholder_art": true,
+      "reason": "franchise pack art (Gundam)"
+    },
+    "assets/video/gundam50.webm": {
+      "placeholder_art": true,
+      "reason": "franchise pack art (Gundam)"
+    },
+    "assets/video/gundam50.png": {
+      "placeholder_art": true,
+      "reason": "franchise pack art (Gundam)"
+    },
+    "assets/video/gundam50.webp": {
+      "placeholder_art": true,
+      "reason": "franchise pack art (Gundam)"
+    },
+    "assets/brands/official/mega_charizard_y_retailer_kit.png": {
+      "placeholder_art": true,
+      "reason": "retailer kit art, kit terms unverified, do not publish"
+    },
+    "assets/brands/official/ace_luffy_onepiece.png": {
+      "placeholder_art": true,
+      "reason": "franchise-character art"
+    },
+    "assets/brands/official/blue_eyes_white_dragon.png": {
+      "placeholder_art": true,
+      "reason": "franchise-character art"
+    },
+    "assets/brands/official/pad_barbatos_lupus_nolabel.png": {
+      "placeholder_art": true,
+      "reason": "franchise art"
+    },
+    "assets/brands/official/ua-title-gon-na.webp": {
+      "placeholder_art": true,
+      "reason": "franchise-character art"
+    },
+    "assets/brands/official/ua-title-ichigo-na.webp": {
+      "placeholder_art": true,
+      "reason": "franchise-character art"
+    },
+    "assets/brands/official/ua-title-midoriya-na.webp": {
+      "placeholder_art": true,
+      "reason": "franchise-character art"
+    },
+    "assets/brands/official/ua_nezuko_kamado.png": {
+      "placeholder_art": true,
+      "reason": "franchise-character art"
+    },
+    "assets/brands/official/ua_tanjiro_kamado.png": {
+      "placeholder_art": true,
+      "reason": "franchise-character art"
+    },
+    "assets/brands/official/ua_tanjiro_kamado.webp": {
+      "placeholder_art": true,
+      "reason": "franchise-character art"
+    },
+    "assets/brands/official/char-jinx.webp": {
+      "placeholder_art": true,
+      "reason": "franchise-character art"
+    },
+    "assets/brands/char-pokemon.webp": {
+      "placeholder_art": true,
+      "reason": "franchise-character art"
+    },
+    "assets/brands/char-yugioh.webp": {
+      "placeholder_art": true,
+      "reason": "franchise-character art"
+    },
+    "assets/brands/char-onepiece.webp": {
+      "placeholder_art": true,
+      "reason": "franchise-character art"
+    },
+    "assets/brands/char-gundam.webp": {
+      "placeholder_art": true,
+      "reason": "franchise art"
+    },
+    "assets/brands/char-anime.webp": {
+      "placeholder_art": true,
+      "reason": "franchise-character art"
+    },
+    "assets/cards/": {
+      "placeholder_art": true,
+      "reason": "real card scans, shown only as the pulled card; placeholder until cleared"
+    }
+  },
+  "pack_loop_slots": {
+    "pokemon-5": "pack_pokemon_05_loop",
+    "pokemon-10": "pack_pokemon_10_loop",
+    "pokemon-25": "pack_pokemon_25_loop",
+    "yugioh-5": "pack_yugioh_05_loop",
+    "yugioh-10": "pack_yugioh_10_loop",
+    "yugioh-25": "pack_yugioh_25_loop",
+    "onepiece-10": "pack_onepiece_10_loop",
+    "onepiece-25": "pack_onepiece_25_loop",
+    "gundam-5": "pack_gundam_05_loop",
+    "all-50": "pack_allgames_50_loop",
+    "all-100": "pack_allgames_100_loop"
+  },
+  "pack_loop_slot_notes": {
+    "pokemon-25": "Hook only (data-pack-loop-slot on pack-pokemon-25.html). Creative Studio is making a distinct Pokemon $25 loop. Do not wire Wildlands, Treasure or Yu-Gi-Oh! loops until their re-cuts pass tools/asset_alpha_check.py."
+  }
+}

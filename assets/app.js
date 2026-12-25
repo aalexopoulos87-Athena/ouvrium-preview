@@ -93,9 +93,9 @@ function initResume(){
   $("[data-dismiss]",el).addEventListener("click",()=>el.classList.remove("show"));
 }
 
-/* ---------- demo vault ---------- */
-O.vault=()=>LS.get("ouv_vault",[]);
-O.vaultAdd=(c)=>{const v=O.vault();v.unshift({...c,ts:Date.now(),status:"kept"});LS.set("ouv_vault",v.slice(0,200))};
+/* ---------- demo collection ---------- */
+O.collection=()=>{const v=LS.get("ouv_collection",null);if(v)return v;const old=LS.get("ouv_vault",null);if(old){LS.set("ouv_collection",old);LS.del("ouv_vault");return old}return []};
+O.collectionAdd=(c)=>{const v=O.collection();v.unshift({...c,ts:Date.now(),status:"kept"});LS.set("ouv_collection",v.slice(0,200))};
 O.credit=()=>LS.get("ouv_credit",0);
 O.addCredit=(x)=>LS.set("ouv_credit",Math.round((O.credit()+x)*100)/100);
 

@@ -1203,3 +1203,8 @@ Gundam images from gundam-gcg.com send `Cross-Origin-Resource-Policy: same-site`
 - Edited: `assets/shop-data.js` (image host table + path per card, set lists), `assets/shop.js` (art tiles, set filter,
   chip counts), `assets/style.css` (tile grid, hover lift; no motion under reduced-motion), `shop/index.html` (set select;
   image disclaimer: card images identify the card for sale and belong to their owners).
+
+## 2026-12-25: pinned and recently opened packs (preview)
+- Packs page: visitors can pin packs to a "Pinned" row at the top, and see a "Recently opened" row (last 5 demo
+  packs opened). Saved only in this browser (localStorage). No results, counts or streak wording. No new images.
+- New: `assets/pins.js`, `assets/pins.css`, `tools/test_pins.py`; one script line on the packs page and the 11 pack pages.

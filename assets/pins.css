@@ -1,0 +1,12 @@
+/* Pinned and recently opened packs. */
+.pin-wrap{display:flex;flex-direction:column;gap:6px;min-width:0}
+.pin-wrap>.pack-tile{flex:1}
+.pin-btn{align-self:flex-end}
+.pin-btn[aria-pressed="true"]{border-color:var(--gold);color:var(--gold-hi)}
+#pinArea h3{margin:26px 0 10px}
+#pinArea [hidden],#lineup>[hidden]{display:none!important}
+.recent-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.recent-chip{display:inline-flex;gap:8px;padding:8px 14px;border:1px solid var(--line);border-radius:999px;text-decoration:none;color:inherit;font-size:14px}
+.recent-chip:hover{border-color:var(--gold)}
+.recent-clear{background:none;border:0;color:inherit;opacity:.7;text-decoration:underline;cursor:pointer;font:inherit;font-size:13px}
+#pinnedRow .grid{grid-template-columns:repeat(auto-fill,minmax(min(280px,100%),1fr))}

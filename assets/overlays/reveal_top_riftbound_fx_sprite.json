@@ -23,7 +23,7 @@
    "h": 406,
    "corner_radius": 13.0
   },
-  "note": "Resting card rectangle as fractions of the frame. The slot is fully transparent on every frame. corner_radius is a fraction of frame width. Big hit cards scale up to 1.04 after the turn; the rim glow sits outside the slot."
+  "note": "Resting card rectangle as fractions of the frame. The slot is fully transparent on every frame. corner_radius is a fraction of frame width. Cards at the Big hit tier scale up to 1.04 after the turn; the rim glow sits outside the slot."
  },
  "frames": [
   {

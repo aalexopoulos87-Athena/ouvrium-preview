@@ -1203,3 +1203,9 @@ Gundam images from gundam-gcg.com send `Cross-Origin-Resource-Policy: same-site`
 - Edited: `assets/shop-data.js` (image host table + path per card, set lists), `assets/shop.js` (art tiles, set filter,
   chip counts), `assets/style.css` (tile grid, hover lift; no motion under reduced-motion), `shop/index.html` (set select;
   image disclaimer: card images identify the card for sale and belong to their owners).
+
+## 2026-12-25: rarity glow (preview)
+- Collection, backdrop-preview and home feed cards show a coloured edge and a tier label for the card's actual tier
+  (Floor, Near, Hit, Big hit, Top tier), in the reveal's colours. Top tier uses a CSS prismatic edge. No animation.
+- A card with no known tier gets no label and no edge (before, the collection showed it as Floor). Nothing is ordered by value.
+- CSS only: no new images. New: `assets/rarity-glow.js`, `assets/rarity-glow.css`, `tools/test_rarity_glow.py`.

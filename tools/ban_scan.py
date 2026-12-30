@@ -27,7 +27,10 @@ BANS = [
  ('buyback / rachat', r'\bbuy[- ]?backs?\b|\brachats?\b'),
  ('sell-back / revente / revendre', r'\bsell[- ]?backs?\b|\bsold back\b|\bsell (it |any \w+ |a \w+ card )?back\b|\brevente\b|\brevendr?e?s?\b|\brevendue?s?\b'),
  ('Prismatic / Prismatique', r'\bprismatiques?\b|\bprismatic\b'),
+ ('vault / coffre', r'\bvaults?\b|\bcoffres?\b'),
+ ('hit card', r'\bhit cards?\b'),
  ('18+', r'\b18\+|\b18 ans\b|\b18 or older\b'),
+ ('carta magica', r'carta[\s_-]*magica'),
 ]
 exts = ('.html', '.js', '.json', '.svg', '.txt', '.css', '.md', '.xml')
 hits = defaultdict(list)

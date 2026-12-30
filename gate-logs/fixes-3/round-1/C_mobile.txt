@@ -1,8 +1,0 @@
-Gate C - 390x844 mobile audit, all pages, EN and FR (local preview/fixes-3)
-run: 2026-12-24 17:48:32 Athens
-$ python3 mobile_audit.py http://localhost:8768/ gate-logs/fixes-3 fixes-3 <site root>
-pages checked: 102 (EN+FR)
-cookie banner present on 102 page views; overlapping first screen: 0
-page views with sideways scroll: 0 []
-tap targets under 44px: 0
-exit code: 0

@@ -1,8 +1,8 @@
 # Ouvrium preview
 
-Clickable static preview of **Ouvrium**, a planned Canadian online pack-opening platform powered by Carta Magica (Montréal & Ottawa).
+Clickable static preview of **Ouvrium**, a planned Canadian online pack-opening platform.
 
-**Preview only: not open to the public, no purchases, payments or data collection.** `noindex` on every page. Legal texts are drafts pending legal review. Card art is stylized placeholder art; card names/values come from Carta Magica Ottawa's inventory export (10 Nov 2026). Trademarks belong to their owners.
+**Preview only: not open to the public, no purchases, payments or data collection.** `noindex` on every page. Legal texts are drafts pending legal review. Card art is stylized placeholder art; card names/values come from the Ottawa store's inventory export (10 Nov 2026). Trademarks belong to their owners.
 
 ## Standing rules
 - The preview stays noindexed (`meta robots noindex,nofollow` and `robots.txt` `User-agent: * / Disallow: /`). Nothing goes live without an explicit yes. Log every change in `CHANGES.md`. Delete nothing without a yes. Use selective `git add`. Create a backup tag before edits.

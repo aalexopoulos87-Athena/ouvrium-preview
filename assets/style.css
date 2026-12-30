@@ -151,7 +151,7 @@ details[open] summary{color:var(--gold-hi)}
 .mock:before{content:attr(data-tag);position:absolute;top:-10px;right:12px;background:#3b2e0a;color:var(--gold-hi);font-size:11px;font-weight:800;letter-spacing:.1em;padding:2px 8px;border-radius:6px}
 .toast{position:fixed;right:16px;bottom:16px;z-index:95;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:none;max-width:320px}
 .toast.show{display:block}
-.vault-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.collection-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
 .kbd{font-family:ui-monospace,monospace;font-size:12px;background:#0a0e1a;border:1px solid var(--line);border-radius:6px;padding:1px 6px;word-break:break-all}
 .sd.on{background:linear-gradient(90deg,var(--gold),var(--neon))!important}
 
@@ -262,7 +262,7 @@ td.pos{color:#9fe3b0}td.neg{color:#ffb4b4}
 
 @media (prefers-reduced-motion:reduce){.sitem,.sitem:hover{transition:none;transform:none}}
 
-/* ===== Home v3 (16 Nov 2026): PAX-style drop calendar. Ticket stubs + pop-out art reused from the Carta Magica preview Events tab ===== */
+/* ===== Home v3 (16 Nov 2026): PAX-style drop calendar. Ticket stubs + pop-out art reused from the Ottawa storefront preview Events tab ===== */
 .h3-hero{position:relative;overflow:hidden;padding:46px 0 40px;background:radial-gradient(1200px 500px at 80% -10%,rgba(223,175,72,.20),transparent 60%),#0b0b0b}
 .h3-blobs i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.45;pointer-events:none}
 .h3-blobs i:nth-child(1){width:340px;height:340px;left:-80px;top:40px;background:#ff4d8d}
@@ -333,7 +333,7 @@ td.pos{color:#9fe3b0}td.neg{color:#ffb4b4}
  .cta-blob b{font-size:26px}}
 @media (prefers-reduced-motion:reduce){.hp-art,.pa .sheen{animation:none}.h3js .rv,.rv{opacity:1;translate:none;transition:none}
  .hp,.drop,.drop-pop,.cta-blob{transition:none}.drop:hover,.cta-blob:hover,.drop:hover .drop-pop{transform:none}.hp{transform:none!important}}
-/* ===== Brand cards + day-of-week spotlight (16 Nov 2026). Pop-out character style from the Carta Magica preview Events tab
+/* ===== Brand cards + day-of-week spotlight (16 Nov 2026). Pop-out character style from the Ottawa storefront preview Events tab
    (ev-char: breaks out above the card, gold rim glow, mask fade, lift on hover, slow float). Original preview art, no logos. ===== */
 .h3-spot{padding:34px 0 10px;background:linear-gradient(180deg,#0b0b0b,#0d0a05)}
 .sp-wrap{position:relative;margin-top:64px}
@@ -766,7 +766,7 @@ td.pos{color:#9fe3b0}td.neg{color:#ffb4b4}
   .sp[data-sp="3"] .sp-spark{animation:none;opacity:.4;transform:none}
 }
 
-/* 17 Nov 2026 (b): official card art (or Ouvrium cardback) on pack / vault / daily reveals */
+/* 17 Nov 2026 (b): official card art (or Ouvrium cardback) on pack / collection / daily reveals */
 .tcard.tcard-art{padding:0;background:#111}
 .tcard-art .tcard-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center top;display:block;background:#111;border:0}
 .tcard-art .tcard-img.fb{object-fit:contain;object-position:center;padding:8%;box-sizing:border-box}

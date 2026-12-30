@@ -1,0 +1,462 @@
+{
+  "_comment": "Media reviewed against main 22cca87. A new, changed or replaced file fails tools/new_asset_check.py until reviewed. Existing franchise pack loops remain placeholder art.",
+  "base": "22cca87",
+  "media": {
+    "assets/backdrops/backdrop_dusk_desktop_2560x1440.png": {
+      "status": "NEW",
+      "category": "Creative Studio original backdrop or points icon",
+      "sha256": "22ecc970e7ce4a07e55db1f895c7ac6d99888910dc015b230717d39afabcd66c"
+    },
+    "assets/backdrops/backdrop_dusk_mobile_1080x1920.png": {
+      "status": "NEW",
+      "category": "Creative Studio original backdrop or points icon",
+      "sha256": "8284134efb589ef242f71b0a310f9f7ff047b9bc26a0360d7bb966dbdb2173f7"
+    },
+    "assets/backdrops/backdrop_ember_desktop_2560x1440.png": {
+      "status": "NEW",
+      "category": "Creative Studio original backdrop or points icon",
+      "sha256": "88b2eb0ac310a5ae75da43404781b761e0dbc34c8edef39698bf0002083c2c5e"
+    },
+    "assets/backdrops/backdrop_ember_mobile_1080x1920.png": {
+      "status": "NEW",
+      "category": "Creative Studio original backdrop or points icon",
+      "sha256": "a834031f59526b9470b07dce8e6257472998b79ccb5211e26344fe972e88551b"
+    },
+    "assets/backdrops/backdrop_facet_desktop_2560x1440.png": {
+      "status": "NEW",
+      "category": "Creative Studio original backdrop or points icon",
+      "sha256": "e8bf86627772eb56a51bd85ae24d5c01dabb15d6044eb11ec16c11b726d3c8b5"
+    },
+    "assets/backdrops/backdrop_facet_mobile_1080x1920.png": {
+      "status": "NEW",
+      "category": "Creative Studio original backdrop or points icon",
+      "sha256": "b51ce62a52f23cadcd68a63b33f4f61661ad7fde026b384291abf17ba6a6e659"
+    },
+    "assets/backdrops/backdrop_harbor_desktop_2560x1440.png": {
+      "status": "NEW",
+      "category": "Creative Studio original backdrop or points icon",
+      "sha256": "cfd772945d2f82e951e6401f4c9e1b7cd9f11baee245bb4496af7480ba6b4890"
+    },
+    "assets/backdrops/backdrop_harbor_mobile_1080x1920.png": {
+      "status": "NEW",
+      "category": "Creative Studio original backdrop or points icon",
+      "sha256": "e192f00d1367fe226d7709344123e455c4f55d8b69f27899b53cd9bebcfc38d4"
+    },
+    "assets/backdrops/backdrop_meadow_desktop_2560x1440.png": {
+      "status": "NEW",
+      "category": "Creative Studio original backdrop or points icon",
+      "sha256": "cd903b4fabeaad9cfe660a8f7d4b91317e2009edd77912ea772c787fb1af788f"
+    },
+    "assets/backdrops/backdrop_meadow_mobile_1080x1920.png": {
+      "status": "NEW",
+      "category": "Creative Studio original backdrop or points icon",
+      "sha256": "7eed4e93b5594b6f0545826b70991974c54fda829ae25ddee9ae7ff4406b5ab3"
+    },
+    "assets/backdrops/backdrop_tide_desktop_2560x1440.png": {
+      "status": "NEW",
+      "category": "Creative Studio original backdrop or points icon",
+      "sha256": "8f024120c42285ad3b83d32c53c860514c7595643ea2d0f5cf6ed85ff94f6b4f"
+    },
+    "assets/backdrops/backdrop_tide_mobile_1080x1920.png": {
+      "status": "NEW",
+      "category": "Creative Studio original backdrop or points icon",
+      "sha256": "5cc411dfb100b9c528cb2addea57f18b084d7cc2e095a812acb1d0b3a8baf3c6"
+    },
+    "assets/backdrops/points_icon.png": {
+      "status": "NEW",
+      "category": "Creative Studio original backdrop or points icon",
+      "sha256": "d528691b6a400634de692f7801e69b9a7bb8de9d7c514c120941c65c004235c1"
+    },
+    "assets/overlays/reveal_big_hit_fx.webm": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "533a50a87ae9f2b6f78e6a89e040b3f52597880b9dd03378ddc752ec0f1a9e0c"
+    },
+    "assets/overlays/reveal_big_hit_fx_poster.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "a27a90a3a1f66608fd0f21aaf59086534e0ef4c1fe088e4b7c1362c1045467ef"
+    },
+    "assets/overlays/reveal_big_hit_fx_sprite.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "f440cd87518f7489b5c3021b462d30b6816b77f70f95e82075b7d5c39d09205e"
+    },
+    "assets/overlays/reveal_bighit_allgames_fx.webm": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "b893965d68093d76b65df87202d67d0ddd1451ae2d642a3ee8dce1635bebe61d"
+    },
+    "assets/overlays/reveal_bighit_allgames_fx_poster.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "1bda2bdcb12cb72ab02aa4aa8e051ce64228e17f0d11433a6ca8db8642895217"
+    },
+    "assets/overlays/reveal_bighit_allgames_fx_sprite.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "3d307ef296292dc242b6515afd32032794731ecdda61727d9e0e6ba24e2f2310"
+    },
+    "assets/overlays/reveal_bighit_gundam_fx.webm": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "d70b7755f65dc5017aeee400dd32e899037e19a33fab68ba07201ab55eecd6c8"
+    },
+    "assets/overlays/reveal_bighit_gundam_fx_poster.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "b441aac38092e4f170cc3183143ff67981e50cd1ea1c28becbdebf7df33f347d"
+    },
+    "assets/overlays/reveal_bighit_gundam_fx_sprite.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "f0c995fcae1611dbfbd27a20362e2be15e020505a3221fbfb9580086f26ce306"
+    },
+    "assets/overlays/reveal_bighit_onepiece_fx.webm": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "1c6fbc5336919331b8947605e962ef8fcbc7344feb7fd65ffe248b895aa94f5c"
+    },
+    "assets/overlays/reveal_bighit_onepiece_fx_poster.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "88cd7179510a692225639fc201908da0aaa34e71fad51e71a84bca95a09bfa5c"
+    },
+    "assets/overlays/reveal_bighit_onepiece_fx_sprite.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "871424281ca8f76a2e21659fc5fc8ac86b393310eb7986a29e53c3e11f17abc9"
+    },
+    "assets/overlays/reveal_bighit_pokemon_fx.webm": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "72541b93ec187b299ced9baddca011b78eee4402940b87a02bafa7c2cab9e714"
+    },
+    "assets/overlays/reveal_bighit_pokemon_fx_poster.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "da0c5597c7045dcd13ca0417f7ce16ea5eec6b592d0002850aa96985b23632fd"
+    },
+    "assets/overlays/reveal_bighit_pokemon_fx_sprite.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "5887af52e0f363f7e2af7e342189c4e41d9b2502728856bb08bd4c099ae774dc"
+    },
+    "assets/overlays/reveal_bighit_riftbound_fx.webm": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "1de0312c6c126a6c1a49d6e7a48e668d0fa1d11e1693f0d39f8db57cf25678b4"
+    },
+    "assets/overlays/reveal_bighit_riftbound_fx_poster.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "aaf76628535442eb5908cced5a461502d253efc1d963b96c84abe56134a99416"
+    },
+    "assets/overlays/reveal_bighit_riftbound_fx_sprite.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "0fa168d5dd5b4307816c86131a688bf5616ff63edf45fe93afff5591d2ef8abf"
+    },
+    "assets/overlays/reveal_bighit_unionarena_fx.webm": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "753eb044bcce6b141a06903a27726376d3b43f2fbc0970f20b28592019d2222c"
+    },
+    "assets/overlays/reveal_bighit_unionarena_fx_poster.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "c67d89d71da687640969ae17af983c41fa62deb52d9e4273035744a23f1893e5"
+    },
+    "assets/overlays/reveal_bighit_unionarena_fx_sprite.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "7a8122bbb88efa69b3eea176f808cdc05ccc15f58b9ef54b9ba61986b0442ed3"
+    },
+    "assets/overlays/reveal_bighit_yugioh_fx.webm": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "c181f10afbdc44c851a65eab445c19d386471921fd00e61f10d37c178aca2e68"
+    },
+    "assets/overlays/reveal_bighit_yugioh_fx_poster.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "6785048f2ca5aeaf350b61ea4c19671d5c0898bf8b60055da9e7d8d69713a085"
+    },
+    "assets/overlays/reveal_bighit_yugioh_fx_sprite.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "666ad25ea8d49ae48e12dad95887247458194633cce4bf35e281efa2235fb6c8"
+    },
+    "assets/overlays/reveal_floor_fx.webm": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "3961ec4b5db3d5480bb71e9863cfd21c06d1249ab23aa456e071c631b508fc72"
+    },
+    "assets/overlays/reveal_floor_fx_poster.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "8fd971997c11c1c31ea47c46c70513cde0ddf19c64780c8e059ad742d74140f1"
+    },
+    "assets/overlays/reveal_floor_fx_sprite.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "a26fa818337545daa8c0fb87bb7960a298bbd965fdbe6546358f404dfef2426b"
+    },
+    "assets/overlays/reveal_hit_fx.webm": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "527e5e69360e8d6fa660164592074dd124b1c06b90a8db3d2fcee4fa21423afb"
+    },
+    "assets/overlays/reveal_hit_fx_poster.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "a11ef31b16eba40944fc7ab374a7e655161607e87ca18d3177823a4724e86145"
+    },
+    "assets/overlays/reveal_hit_fx_sprite.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "569e0819912705fd7580a24cda2d1e563c11427025f2d7ae5d906811073258bf"
+    },
+    "assets/overlays/reveal_near_fx.webm": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "6e8558358563858fc05c0e52de47139eae47458dd2026347c33d00d97c2b15ea"
+    },
+    "assets/overlays/reveal_near_fx_poster.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "54b3f3513ec155f2f4aadb02899f1b6185a68cc21328a6c893b9b1402be010d5"
+    },
+    "assets/overlays/reveal_near_fx_sprite.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "62056f381631bf255eebbd363a8bfad34b02877c2c0825bf0c90737c4ce818c9"
+    },
+    "assets/overlays/reveal_top_allgames_fx.webm": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "73cafc5e72823edf82f5bfccf0661a6624e0a103f7d57d064bc0636d55ccc502"
+    },
+    "assets/overlays/reveal_top_allgames_fx_poster.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "1f6e3d9eb5dc8667acd21c7a1d310745257f10b32c34eed439f09620cc084060"
+    },
+    "assets/overlays/reveal_top_allgames_fx_sprite.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "e965f55868d139a660811ea42055257dbc2b3c502d104cc0b061fd122b47dca5"
+    },
+    "assets/overlays/reveal_top_gundam_fx.webm": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "11c8d14ac8a47babad44c2d339b34d898553094f1f5422380bb5c9810d70b38e"
+    },
+    "assets/overlays/reveal_top_gundam_fx_poster.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "e97a4d186bea59cf495beddbd2edaf2a54df9ee1dcdfaf30eb8f53fbf14e1c13"
+    },
+    "assets/overlays/reveal_top_gundam_fx_sprite.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "87dbbf4a8d6803f816167dad5c0fad56c925ba0becfea9598ea858bd0ddb7a2f"
+    },
+    "assets/overlays/reveal_top_onepiece_fx.webm": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "d07aaf4e91c568f111e88cb141f4ca606580c194e72c21852f809f782bee0e37"
+    },
+    "assets/overlays/reveal_top_onepiece_fx_poster.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "c1a0f4243764e8206a8e667660ecf9a2b86ba53c9933a5a7cc32a9d5924c42df"
+    },
+    "assets/overlays/reveal_top_onepiece_fx_sprite.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "6e0763ea9707652eca75f2b0e71e007822920e22c8d6bc8add0bd9831da5b2b4"
+    },
+    "assets/overlays/reveal_top_pokemon_fx.webm": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "b359c984944e053d6cfea2755ee040e809264a363e2c3c89f7bba66a6e82ade2"
+    },
+    "assets/overlays/reveal_top_pokemon_fx_poster.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "13a4d16dc0aa554a83b9a86092f221ccf42a8acee1e7dea50e7e2912a900b4cd"
+    },
+    "assets/overlays/reveal_top_pokemon_fx_sprite.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "e57ef8af3a0eb440f3cd2488fe8e6e8a48bc0bdeeded72fc2f205bc54af322e2"
+    },
+    "assets/overlays/reveal_top_riftbound_fx.webm": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "fee8cace4fec5ab03d5bfc18756a42fb2a77a0f483e1a77c4df71a1383ef2c8a"
+    },
+    "assets/overlays/reveal_top_riftbound_fx_poster.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "dc8446546b4b33b0702e4f751a07d9a934322a3ccddef142e356e970cabecf35"
+    },
+    "assets/overlays/reveal_top_riftbound_fx_sprite.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "1491fa81ecebd26ffbbc29ea3bba4d5462666df3ca2cd0775ba30a326424c1c3"
+    },
+    "assets/overlays/reveal_top_unionarena_fx.webm": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "95e19915ce1669126b295f4c1300801c5327580f2f2f1f66e09436321d46bec8"
+    },
+    "assets/overlays/reveal_top_unionarena_fx_poster.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "f6e42a9bd8b1ce5549a3b5f7462ccfd40ca59a97789b9fdbafd95341bce02ad9"
+    },
+    "assets/overlays/reveal_top_unionarena_fx_sprite.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "58f0bfcba650afc8ab1b96c61f4f1ff31a03dac92374fc132fa6cb0d5f6de819"
+    },
+    "assets/overlays/reveal_top_yugioh_fx.webm": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "a47af8cbb31e5c0e34ebf50ea8117e7d32319aed3454936558f1a19cd7e42cc2"
+    },
+    "assets/overlays/reveal_top_yugioh_fx_poster.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "f97227c99b38c9bd2a99cae5fa32aa9e98d0e97bbaedf10773a883bb8a901f89"
+    },
+    "assets/overlays/reveal_top_yugioh_fx_sprite.png": {
+      "status": "NEW",
+      "category": "Creative Studio effects-only overlay",
+      "sha256": "b11739ad9fae167676279b3cd923fafeb243d9d1aaf8f0f39f5aec019a5d55bc"
+    },
+    "assets/reveals/reveal_big_hit.webm": {
+      "status": "NEW",
+      "category": "Creative Studio reference reveal study with generic example card; not played",
+      "sha256": "174e10fa6ddd8f7433663d83790c0ccf617959b80ae07c774e1127d1ab42374e"
+    },
+    "assets/reveals/reveal_big_hit_poster.png": {
+      "status": "NEW",
+      "category": "Creative Studio reference reveal study with generic example card; not played",
+      "sha256": "3cd73348516002ef1278cd38e3b777690bec3dee3a48c0ee4f2006559e69ed96"
+    },
+    "assets/reveals/reveal_big_hit_sprite.png": {
+      "status": "NEW",
+      "category": "Creative Studio reference reveal study with generic example card; not played",
+      "sha256": "8e5b92e767c4f97f4947ece2c88558874b15c47d47fea37802c0e84d7d31888e"
+    },
+    "assets/reveals/reveal_floor.webm": {
+      "status": "NEW",
+      "category": "Creative Studio reference reveal study with generic example card; not played",
+      "sha256": "461f2d22dd0c3b801c53c3b8422dfaadfb7993c4656849671ec79cf323046cf9"
+    },
+    "assets/reveals/reveal_floor_poster.png": {
+      "status": "NEW",
+      "category": "Creative Studio reference reveal study with generic example card; not played",
+      "sha256": "d4ef6981ee982243db4d2e45ec44c78c06b265ddc0edd767b62cc22c26fa1cb9"
+    },
+    "assets/reveals/reveal_floor_sprite.png": {
+      "status": "NEW",
+      "category": "Creative Studio reference reveal study with generic example card; not played",
+      "sha256": "7dabf854e3396d22984edfc8b9317bd259ba17456b0a0241c0418a4b5f0fed2b"
+    },
+    "assets/reveals/reveal_hit.webm": {
+      "status": "NEW",
+      "category": "Creative Studio reference reveal study with generic example card; not played",
+      "sha256": "4801967a8db51f73933bfe7e32e52f5d16b671186362069cd1072e5ada750539"
+    },
+    "assets/reveals/reveal_hit_poster.png": {
+      "status": "NEW",
+      "category": "Creative Studio reference reveal study with generic example card; not played",
+      "sha256": "11c0d8cd411fbe755f673f70565deca811eac06ebc8cc532532ace3ec36d2ff3"
+    },
+    "assets/reveals/reveal_hit_sprite.png": {
+      "status": "NEW",
+      "category": "Creative Studio reference reveal study with generic example card; not played",
+      "sha256": "cf95709451b9258ade8115c071bb5950058bf6aafa0af8a992cebfb47d868b10"
+    },
+    "assets/reveals/reveal_near.webm": {
+      "status": "NEW",
+      "category": "Creative Studio reference reveal study with generic example card; not played",
+      "sha256": "e563da22463a2731195dbd8cec3c6deb905078b2e953b9364b0b90b6ee4d7ea6"
+    },
+    "assets/reveals/reveal_near_poster.png": {
+      "status": "NEW",
+      "category": "Creative Studio reference reveal study with generic example card; not played",
+      "sha256": "acec8ee835106555d812f9b5fdf1d3ebd6bdb982f55eb48f02fd32f96a0633fc"
+    },
+    "assets/reveals/reveal_near_sprite.png": {
+      "status": "NEW",
+      "category": "Creative Studio reference reveal study with generic example card; not played",
+      "sha256": "527b665e4b0310b02070339ce3ae848b786f8e5b190251b059f2aee587c859fc"
+    }
+  },
+  "references": [],
+  "required_placeholder_flags": [
+    "assets/video/pokemon5.webm",
+    "assets/video/pokemon5.mp4",
+    "assets/video/pokemon5.png",
+    "assets/video/pokemon50.webm",
+    "assets/video/pokemon50.mp4",
+    "assets/video/pokemon100.webm",
+    "assets/video/pokemon100.mp4",
+    "assets/video/wildlands.webm",
+    "assets/video/wildlands.mp4",
+    "assets/video/treasure.webm",
+    "assets/video/treasure.mp4",
+    "assets/video/yugioh.webm",
+    "assets/video/yugioh.mp4",
+    "assets/video/yugioh25.webm",
+    "assets/video/yugioh25.mp4",
+    "assets/video/onepiece25.webm",
+    "assets/video/onepiece25.png",
+    "assets/video/onepiece25.webp",
+    "assets/video/onepiece50.webm",
+    "assets/video/onepiece50.png",
+    "assets/video/onepiece50.webp",
+    "assets/video/gundam.webm",
+    "assets/video/gundam.png",
+    "assets/video/gundam.webp",
+    "assets/video/gundam25.webm",
+    "assets/video/gundam25.png",
+    "assets/video/gundam25.webp",
+    "assets/video/gundam50.webm",
+    "assets/video/gundam50.png",
+    "assets/video/gundam50.webp",
+    "assets/brands/official/mega_charizard_y_retailer_kit.png",
+    "assets/brands/official/ace_luffy_onepiece.png",
+    "assets/brands/official/blue_eyes_white_dragon.png",
+    "assets/brands/official/pad_barbatos_lupus_nolabel.png",
+    "assets/brands/official/ua-title-gon-na.webp",
+    "assets/brands/official/ua-title-ichigo-na.webp",
+    "assets/brands/official/ua-title-midoriya-na.webp",
+    "assets/brands/official/ua_nezuko_kamado.png",
+    "assets/brands/official/ua_tanjiro_kamado.png",
+    "assets/brands/official/ua_tanjiro_kamado.webp",
+    "assets/brands/official/char-jinx.webp",
+    "assets/brands/char-pokemon.webp",
+    "assets/brands/char-yugioh.webp",
+    "assets/brands/char-onepiece.webp",
+    "assets/brands/char-gundam.webp",
+    "assets/brands/char-anime.webp",
+    "assets/cards/",
+    "assets/video/gundam.mp4",
+    "assets/video/gundam25.mp4",
+    "assets/video/gundam50.mp4",
+    "assets/video/gundam-poster.jpg",
+    "assets/video/pokemon100-poster.jpg",
+    "assets/video/pokemon50-poster.jpg",
+    "assets/video/treasure-poster.jpg",
+    "assets/video/wildlands-poster.jpg",
+    "assets/video/yugioh-poster.jpg",
+    "assets/video/yugioh25.png",
+    "assets/video/yugioh25.webp"
+  ]
+}

@@ -1,4 +1,4 @@
-/* Ouvrium DEMO shop: singles from Carta Magica Ottawa stock at shelf price, bought with store credit (path 2).
+/* Ouvrium DEMO shop: singles from our Ottawa inventory at shelf price, bought with store credit (path 2).
    Preview only: cart, orders and stock changes live in this browser; nothing is charged; no payment fields. */
 (function(){
 "use strict";
@@ -96,7 +96,7 @@ function renderCart(){
    :`<p class="muted small">${T("Your cart is empty. Press “Buy with credit” on any card.","Ton panier est vide. Appuie sur « Acheter avec mon crédit » sur une carte.")}</p>`}
   <h4>${T("Delivery","Livraison")}</h4>
   <div class="pay-opts">
-   <label><input type="radio" name="ful" value="pickup" ${c.ful==="pickup"?"checked":""}> ${T("Pick up at Carta Magica Ottawa · free","Ramasser chez Carta Magica Ottawa · gratuit")}<div class="small muted">1179 St. Laurent Blvd, Ottawa ON K1K 3B7</div></label>
+   <label><input type="radio" name="ful" value="pickup" ${c.ful==="pickup"?"checked":""}> ${T("Pick up in Ottawa · free","Ramasser à Ottawa · gratuit")}<div class="small muted">1179 St. Laurent Blvd, Ottawa ON K1K 3B7</div></label>
    <label><input type="radio" name="ful" value="ship" ${c.ful==="ship"?"checked":""}> ${T(`Ship in Canada, tracked · ${O.money(S.ship,2)}`,`Expédier au Canada, avec suivi · ${O.money(S.ship,2)}`)}<div class="small muted">${T("Sleeved, toploaded, and tracked.","En pochette et toploader, avec suivi.")}</div></label>
   </div>
   ${sumHTML(t)}
@@ -114,7 +114,7 @@ function sumHTML(t){return `<div class="sum-lines">
   <div class="bld-kv tot"><span>${T("Total","Total")}</span><b>${O.money(t.total,2)}</b></div></div>`}
 function reviewHTML(c,t){return `<div class="eyebrow">${T("Demo checkout","Paiement démo")}</div><h3 style="margin-top:4px">${T("Review your order","Vérifie ta commande")}</h3>
   <div class="cart-lines">${t.lines.map(l=>`<div class="cl"><div><div class="cl-n">${O.esc(l.c[0].split(" - ").slice(0,2).join(" - "))}</div><div class="small muted">${l.q} × ${O.money(l.c[3],2)}</div></div><b>${O.money(r2(l.q*l.c[3]),2)}</b></div>`).join("")}</div>
-  <div class="small" style="margin:8px 0">${c.ful==="ship"?T("<b>Ship in Canada</b>, tracked. Address is collected at the real checkout (not in this preview).","<b>Expédition au Canada</b>, avec suivi. L'adresse est demandée au vrai paiement (pas dans cet aperçu)."):T("<b>Pickup</b> at Carta Magica Ottawa, 1179 St. Laurent Blvd, during store hours. Bring your order number.","<b>Ramassage</b> chez Carta Magica Ottawa, 1179, boul. St-Laurent, aux heures d'ouverture. Apporte ton numéro de commande.")}</div>
+  <div class="small" style="margin:8px 0">${c.ful==="ship"?T("<b>Ship in Canada</b>, tracked. Address is collected at the real checkout (not in this preview).","<b>Expédition au Canada</b>, avec suivi. L'adresse est demandée au vrai paiement (pas dans cet aperçu)."):T("<b>Pickup</b> at 1179 St. Laurent Blvd, during store hours. Bring your order number.","<b>Ramassage</b> au 1179, boul. St-Laurent, aux heures d'ouverture. Apporte ton numéro de commande.")}</div>
   ${sumHTML(t)}
   <div class="bld-kv"><span>${T("Paid with store credit","Payé en crédit")}</span><b class="gold-t">−${O.money(t.cr,2)}</b></div>
   <div class="bld-kv tot"><span>${T("Rest at checkout","Reste au paiement")}</span><b>${O.money(t.rest,2)}</b></div>

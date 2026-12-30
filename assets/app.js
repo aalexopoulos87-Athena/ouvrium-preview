@@ -81,7 +81,7 @@ function initFeed(){
   const D=window.OUV_DATA;const r=O.rng(Date.now()&0xffffffff);const items=[];
   const cities=["Ottawa","Gatineau","Montréal","Laval","Kanata","Québec","Toronto","Orléans","Longueuil","Sherbrooke"];
   for(let i=0;i<18;i++){const p=D.packs[Math.floor(r()*D.packs.length)];const cs=O.openPack(p,r);const hit=cs[cs.length-1];const tot=cs.reduce((a,c)=>a+c.value,0);items.push({p,hit,tot,city:cities[Math.floor(r()*cities.length)]})}
-  const html=items.map(x=>{const t=O.tierOf(x.hit.tier);return `<div class="fi" style="--c:${t.color}"><i></i><div><b>${esc(x.hit.name.split(" - ")[0])}</b><br><span class="muted">${x.p.name} ${O.money(x.p.price,0)} · ${O.money(x.tot,2)} · ${x.city}</span></div></div>`}).join("");
+  const html=items.map(x=>{const t=O.tierOf(x.hit.tier);const G=window.OUV_GLOW;return `<div class="fi${G?G.cls(x.hit.tier):""}" style="--c:${t.color}"><i></i><div><b>${esc(x.hit.name.split(" - ")[0])}</b>${G?G.label(x.hit.tier):""}<br><span class="muted">${x.p.name} ${O.money(x.p.price,0)} · ${O.money(x.tot,2)} · ${x.city}</span></div></div>`}).join("");
   el.innerHTML=`<div class="feed-track">${html}${html}</div>`;
   if(O.reduced)el.querySelector(".feed-track").style.animation="none";
 }
@@ -93,9 +93,9 @@ function initResume(){
   $("[data-dismiss]",el).addEventListener("click",()=>el.classList.remove("show"));
 }
 
-/* ---------- demo vault ---------- */
-O.vault=()=>LS.get("ouv_vault",[]);
-O.vaultAdd=(c)=>{const v=O.vault();v.unshift({...c,ts:Date.now(),status:"kept"});LS.set("ouv_vault",v.slice(0,200))};
+/* ---------- demo collection ---------- */
+O.collection=()=>{const v=LS.get("ouv_collection",null);if(v)return v;const old=LS.get("ouv_vault",null);if(old){LS.set("ouv_collection",old);LS.del("ouv_vault");return old}return []};
+O.collectionAdd=(c)=>{const v=O.collection();v.unshift({...c,ts:Date.now(),status:"kept"});LS.set("ouv_collection",v.slice(0,200))};
 O.credit=()=>LS.get("ouv_credit",0);
 O.addCredit=(x)=>LS.set("ouv_credit",Math.round((O.credit()+x)*100)/100);
 

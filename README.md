@@ -15,3 +15,7 @@ Clickable static preview of **Ouvrium**, a planned Canadian online pack-opening 
 - The odds on each themed page are exactly the odds the demo draw uses (`assets/tp/<pack>.js`). They are set against competitor medians from public data (RipIndex Rip Sim data and the RipVault API, 16 Nov 2026). Top card = card worth 5× the pack price or more.
 - The confetti is gone. The reveal is now staged by tier: a grey, blue, purple, gold or iridescent cue on the face-down card, light rays, shockwave, push-in and slow-motion flip for the top tiers, foil glints, holo sweep and a title card. A low pull gets a calm summary. The WebAudio riser, impact and shimmer chord are muted by default. Skip and reduced motion are supported throughout.
 - `fairness.html#economics`: Ouvrium vs competitor median for every pack.
+
+## Launch gate
+
+Run `python3 tools/launch_gate.py .`. It runs both `tools/placeholder_art_gate.py` and `tools/thirdparty_images_gate.py`. Launch stays blocked while placeholder art is referenced or any image loads from an absolute or protocol-relative URL. Before launch, card images must be our own scans. Tests: `python3 tools/test_thirdparty_images_gate.py`.

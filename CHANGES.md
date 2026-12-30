@@ -1209,3 +1209,7 @@ Gundam images from gundam-gcg.com send `Cross-Origin-Resource-Policy: same-site`
   (Floor, Near, Hit, Big hit, Top tier), in the reveal's colours. Top tier uses a CSS prismatic edge. No animation.
 - A card with no known tier gets no label and no edge (before, the collection showed it as Floor). Nothing is ordered by value.
 - CSS only: no new images. New: `assets/rarity-glow.js`, `assets/rarity-glow.css`, `tools/test_rarity_glow.py`.
+## 2026-12-25: pinned and recently opened packs (preview)
+- Packs page: visitors can pin packs to a "Pinned" row at the top, and see a "Recently opened" row (last 5 demo
+  packs opened). Saved only in this browser (localStorage). No results, counts or streak wording. No new images.
+- New: `assets/pins.js`, `assets/pins.css`, `tools/test_pins.py`; one script line on the packs page and the 11 pack pages.

@@ -1,0 +1,60 @@
+{
+  "reveal_button": {
+    "en": "Reveal your card",
+    "fr": "R\u00e9v\u00e9lez votre carte"
+  },
+  "exports": [
+    {
+      "id": "reveal_floor",
+      "duration_s": 4.93,
+      "frames": 148,
+      "timeline_ms": {
+        "flip_start": 2000,
+        "flip": 600,
+        "impact": 2600,
+        "title": 3050,
+        "actions": 3950,
+        "end": 4950
+      }
+    },
+    {
+      "id": "reveal_near",
+      "duration_s": 4.93,
+      "frames": 148,
+      "timeline_ms": {
+        "flip_start": 2000,
+        "flip": 600,
+        "impact": 2600,
+        "title": 3050,
+        "actions": 3950,
+        "end": 4950
+      }
+    },
+    {
+      "id": "reveal_hit",
+      "duration_s": 5.03,
+      "frames": 151,
+      "timeline_ms": {
+        "flip_start": 2000,
+        "flip": 650,
+        "impact": 2650,
+        "title": 3130,
+        "actions": 4030,
+        "end": 5030
+      }
+    },
+    {
+      "id": "reveal_big_hit",
+      "duration_s": 5.8,
+      "frames": 174,
+      "timeline_ms": {
+        "flip_start": 2000,
+        "flip": 1150,
+        "impact": 3150,
+        "title": 3900,
+        "actions": 4800,
+        "end": 5800
+      }
+    }
+  ]
+}

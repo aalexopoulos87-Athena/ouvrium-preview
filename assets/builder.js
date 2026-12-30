@@ -113,8 +113,8 @@
     h += "</details></div>";
     h += '<p class="muted" style="margin-top:14px">' + t("Most pulls are worth less than the pack price.", "La plupart des tirages valent moins que le prix du paquet.") + "</p>";
     h += '<p class="small"><a href="../fairness.html">' + t("How the draw works: Odds & fairness", "Comment fonctionne le tirage : page Équité") + " →</a></p>";
-    h += '<p class="small muted">' + t("Only stock that is not reserved to one of the 11 packs is used (Carta Magica Ottawa inventory export, 23 Nov 2026). If the live expected card value moves outside 88–92% of the price, the build pauses automatically; nothing is adjusted.",
-      "Seul le stock non réservé à l'un des 11 paquets est utilisé (export d'inventaire de Carta Magica Ottawa, 23 nov. 2026). Si la valeur attendue en direct sort de la fourchette de 88 à 92 % du prix, la composition se met en pause automatiquement; rien n'est modifié.") + "</p>";
+    h += '<p class="small muted">' + t("Only stock that is not reserved to one of the 11 packs is used (our Ottawa inventory export, 23 Nov 2026). If the live expected card value moves outside 88–92% of the price, the build pauses automatically; nothing is adjusted.",
+      "Seul le stock non réservé à l'un des 11 paquets est utilisé (export de notre inventaire d'Ottawa, 23 nov. 2026). Si la valeur attendue en direct sort de la fourchette de 88 à 92 % du prix, la composition se met en pause automatiquement; rien n'est modifié.") + "</p>";
     h += "</div>";
     return h;
   }

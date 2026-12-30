@@ -17,7 +17,7 @@ function ageGate(){
   document.body.appendChild(bg);O.applyLang(O.lang(),false);
   $("#agLang").onclick=()=>{O.applyLang(O.lang()==="fr"?"en":"fr",true);$("#agLang").textContent=O.lang()==="fr"?"English":"Français"};
   $("#agYes").onclick=()=>{LS.set("ouv_age",{ok:true,prov:$("#agProv").value,ts:Date.now()});bg.remove();cookies()};
-  $("#agNo").onclick=()=>{$("#agMsg").innerHTML=`<p style="color:#ffd37a">${T(`Sorry, Ouvrium is only for adults who have reached the age of majority where they live. Come visit the game room at Carta Magica for events instead.`,`Désolé, Ouvrium est réservé aux adultes ayant atteint l'âge de la majorité là où ils habitent. Viens plutôt aux événements de la salle de jeu Carta Magica.`)}</p>`;O.applyLang(O.lang(),false)};
+  $("#agNo").onclick=()=>{$("#agMsg").innerHTML=`<p style="color:#ffd37a">${T(`Sorry, Ouvrium is only for adults who have reached the age of majority where they live. Come visit our Ottawa game room for events instead.`,`Désolé, Ouvrium est réservé aux adultes ayant atteint l'âge de la majorité là où ils habitent. Viens plutôt aux événements de notre salle de jeu à Ottawa.`)}</p>`;O.applyLang(O.lang(),false)};
 }
 function cookies(force){
   if(!force&&LS.get("ouv_cookies",null))return;if(!LS.get("ouv_age",null)?.ok&&!force)return;

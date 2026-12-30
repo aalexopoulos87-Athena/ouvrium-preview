@@ -197,7 +197,16 @@
       root.querySelectorAll(".bd-card").forEach((c) => c.classList.toggle("on", c.dataset.id === b.id));
       O.applyLang(O.lang(), false);
     }
-    root.querySelectorAll("[data-preview]").forEach((btn) => btn.onclick = () => { preview = btn.dataset.preview; O.LS.set("ouv_backdrop_preview", preview); drawPreview(); });
+
+    function scrollPreviewIntoView() {
+      const el = document.getElementById("bdPreview");
+      const go = () => el.scrollIntoView({ behavior: "auto", block: "start" });
+      go();
+      requestAnimationFrame(() => requestAnimationFrame(go));
+      const imgs = [...el.querySelectorAll("img")];
+      Promise.all(imgs.map((img) => img.complete ? Promise.resolve() : new Promise((res) => { img.addEventListener("load", res, { once: true }); img.addEventListener("error", res, { once: true }); }))).then(() => setTimeout(go, 50));
+    }
+    root.querySelectorAll("[data-preview]").forEach((btn) => btn.onclick = () => { preview = btn.dataset.preview; O.LS.set("ouv_backdrop_preview", preview); drawPreview(); scrollPreviewIntoView(); });
     drawPreview();
     document.addEventListener("ouv:lang", drawPreview);
   }

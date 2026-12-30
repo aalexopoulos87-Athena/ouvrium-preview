@@ -46,3 +46,22 @@
 .bd-coll-card{border-radius:12px;overflow:hidden;box-shadow:0 0 0 2px var(--c)}
 @media (max-width:900px){.bd-grid-6{grid-template-columns:repeat(2,minmax(0,1fr))}.bd-coll-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.bd-grid-6{grid-template-columns:1fr}}
+
+/* keep the collection-on-backdrop heading below the sticky site header */
+#bdPreview,.bd-collection{scroll-margin-top:84px}
+@media (max-width:520px){.bd-coll-head{flex-wrap:wrap}.bd-coll-points{border-radius:16px;flex-wrap:wrap;max-width:100%}}
+
+/* Collection and backdrop pages: affiliation notice placement from the Creative Studio mockups. */
+main + footer{margin-top:24px}
+main + footer > .ouv-not-affiliated{
+  box-sizing:border-box;position:relative;margin:20px 16px 14px !important;
+  padding:10px 0 0;border-top:1px solid var(--line);
+  color:#aab2c5;font-size:11px;line-height:1.4;text-align:left
+}
+@media (min-width:1000px){
+  main + footer > .ouv-not-affiliated{
+    max-width:1124px;margin:20px auto 16px !important;padding-left:18px;padding-right:18px;
+    font-size:12px;text-align:center
+  }
+}
+.bd-coll-inner{padding-bottom:26px}

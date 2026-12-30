@@ -3,6 +3,7 @@
 
 Reads assets/placeholder-art.json. A directory key ending in "/" covers every file under it.
 Usage: python3 tools/placeholder_art_gate.py [root]
+Full launch gate: python3 tools/launch_gate.py [root]
 Exit 1 if any referenced asset is placeholder_art (launch blocked), 0 if none.
 Preview branches are expected to be blocked until placeholder art is replaced or cleared.
 """
@@ -14,7 +15,7 @@ shipped = []
 for ext in ("*.html", "*.js", "*.css", "*.json"):
     for f in glob.glob(os.path.join(root, "**", ext), recursive=True):
         rel = os.path.relpath(f, root)
-        if rel.startswith(("gate-logs/", ".git/")) or rel in ("assets/placeholder-art.json", "tools/reviewed-media.json"):
+        if rel.startswith(("gate-logs/", ".git/", "graphify-out/")) or rel in ("assets/placeholder-art.json", "tools/reviewed-media.json"):
             continue
         shipped.append(rel)
 

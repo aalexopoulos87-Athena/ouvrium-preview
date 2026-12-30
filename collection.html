@@ -13,6 +13,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="assets/style.css?v=20261117b">
 <link rel="stylesheet" href="assets/fixes2.css?v=20261224f2">
+<link rel="stylesheet" href="assets/collection-ui.css?v=sprint1">
 </head>
 <body>
 <div class="pv" role="note">✦ <span data-l="en"><b>Preview, not live.</b> Ouvrium is not open to the public. No purchases, payments or sign-ups are possible.</span><span data-l="fr"><b>Aperçu, pas en ligne.</b> Ouvrium n'est pas ouvert au public. Aucun achat, paiement ni inscription possible.</span></div>
@@ -24,18 +25,10 @@
 <a class="btn gold sm" href="signup.html" style="margin-left:6px"><span data-l="en">Try the sign-up demo</span><span data-l="fr">Essayer l'inscription démo</span></a>
 <button class="lang" id="langBtn">FR</button></nav>
 </div></header>
-<main><section style="padding-top:34px"><div class="wrap"><div class="eyebrow"><span data-l="en">Collection</span><span data-l="fr">Collection</span></div><h1><span data-l="en">My collection (demo)</span><span data-l="fr">Ma collection (démo)</span></h1>
-<p class="lead"><span data-l="en">Your demo pulls, saved only in this browser. Track sets and your store-credit balance.</span><span data-l="fr">Tes tirages démo, sauvegardés dans ce navigateur seulement. Suis tes collections et ton crédit.</span></p>
-<div class="stats" style="margin:16px 0"><div class="stat"><b id="vCount">0</b><span data-l="en">cards in collection</span><span data-l="fr">cartes dans la collection</span></div><div class="stat"><b id="vValue">$0</b><span data-l="en">store value kept</span><span data-l="fr">valeur gardée</span></div><div class="stat"><b id="vCredit">$0</b><span data-l="en">demo store credit</span><span data-l="fr">crédit démo</span></div></div>
-<h2><span data-l="en">Set progress</span><span data-l="fr">Progression des collections</span> <span class="pill a">AMBER</span></h2>
-<div class="grid g2" id="sets"></div>
-<p class="small muted"><span data-l="en">Sets are a collector goal, not a reason to buy more. We never show "almost complete" nudges after a low pull.</span><span data-l="fr">Les collections sont un objectif de collectionneur, pas une raison d'acheter plus. Aucune relance « presque complété » après une petite carte.</span></p>
-<div class="grid g2" style="margin-top:20px;align-items:start">
-<div><h2><span data-l="en">Cards</span><span data-l="fr">Cartes</span></h2><div class="collection-grid" id="vGrid"></div><p class="muted" id="vEmpty"><span data-l="en">Nothing yet. Open a demo pack.</span><span data-l="fr">Rien encore. Ouvre un paquet démo.</span></p></div>
-</div>
+<main><section style="padding-top:34px"><div class="wrap"><div id="collApp"></div>
 <p class="small" style="margin-top:14px"><span data-l="en">Store credit balance and history:</span><span data-l="fr">Solde et historique du crédit :</span> <a href="credit/"><span data-l="en">My credit</span><span data-l="fr">Mon crédit</span> →</a> · <a href="shop/"><span data-l="en">Spend it in the shop</span><span data-l="fr">L'utiliser en boutique</span> →</a></p>
-<div class="cta-row"><button class="btn ghost sm" id="vClear"><span data-l="en">Clear all demo data in this browser</span><span data-l="fr">Effacer toutes les données démo de ce navigateur</span></button></div>
-<script>window.OUV_SETS={"pk8": ["Mega-Rayquaza-EX - 105/108 - Full Art Ultra Rare", "Team Magma's Groudon-EX - 15/34 - Holo Rare EX", "Charizard - 4/102 - Holo Rare - Unlimited Edition", "Dragonite V - 192/203 - Full Art Ultra Rare", "Umbreon ex - 161/131 - Special Illustration Rare", "Pikachu ex - 276/217 - Special Illustration Rare"]};</script></div></section></main>
+<div class="cta-row"><button class="btn ghost sm" id="collClear"><span data-l="en">Clear all demo data in this browser</span><span data-l="fr">Effacer toutes les données démo de ce navigateur</span></button></div>
+</div></section></main>
 <footer><div class="wrap">
 <div class="cols">
 <div><a class="brand" href="index.html" style="margin-bottom:10px"><img src="assets/logo.svg" alt=""><span class="wm">OUVRIUM</span></a>
@@ -50,5 +43,5 @@
 <div class="resume" id="resume"><b><span data-l="en">Pick up where you left off</span><span data-l="fr">Reprends là où tu étais</span></b>
 <div class="bar" style="margin:8px 0"><i></i></div><div class="small muted"><span data-pct>0%</span> <span data-l="en">of the sign-up demo done. Saved only in this browser.</span><span data-l="fr">de l'inscription démo terminée. Sauvegardé dans ce navigateur seulement.</span></div>
 <div class="cta-row" style="margin:8px 0 0"><a class="btn gold sm" href="signup.html"><span data-l="en">Continue</span><span data-l="fr">Continuer</span></a><button class="btn ghost sm" data-dismiss><span data-l="en">Not now</span><span data-l="fr">Pas maintenant</span></button></div></div>
-<script src="assets/data.js"></script><script src="assets/app.js?v=20261117d"></script><script src="assets/gates.js"></script><script src="assets/credit.js"></script><script src="assets/pool.js?v=20261123a"></script><script src="assets/shop-data.js?v=20261123a"></script><script src="assets/collection.js"></script>
+<script src="assets/data.js"></script><script src="assets/app.js?v=20261117d"></script><script src="assets/gates.js"></script><script src="assets/credit.js"></script><script src="assets/pool.js?v=20261123a"></script><script src="assets/shop-data.js?v=20261123a"></script><script src="assets/collection-ui.js?v=sprint1"></script>
 </body></html>

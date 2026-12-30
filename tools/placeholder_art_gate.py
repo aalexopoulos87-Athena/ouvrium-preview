@@ -14,7 +14,7 @@ shipped = []
 for ext in ("*.html", "*.js", "*.css", "*.json"):
     for f in glob.glob(os.path.join(root, "**", ext), recursive=True):
         rel = os.path.relpath(f, root)
-        if rel.startswith(("gate-logs/", ".git/")) or rel == "assets/placeholder-art.json":
+        if rel.startswith(("gate-logs/", ".git/")) or rel in ("assets/placeholder-art.json", "tools/reviewed-media.json"):
             continue
         shipped.append(rel)
 

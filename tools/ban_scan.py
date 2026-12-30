@@ -30,6 +30,7 @@ BANS = [
  ('vault / coffre', r'\bvaults?\b|\bcoffres?\b'),
  ('hit card', r'\bhit cards?\b'),
  ('18+', r'\b18\+|\b18 ans\b|\b18 or older\b'),
+ ('carta magica', r'carta[\s_-]*magica'),
 ]
 exts = ('.html', '.js', '.json', '.svg', '.txt', '.css', '.md', '.xml')
 hits = defaultdict(list)

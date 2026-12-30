@@ -1213,3 +1213,10 @@ Gundam images from gundam-gcg.com send `Cross-Origin-Resource-Policy: same-site`
 - Packs page: visitors can pin packs to a "Pinned" row at the top, and see a "Recently opened" row (last 5 demo
   packs opened). Saved only in this browser (localStorage). No results, counts or streak wording. No new images.
 - New: `assets/pins.js`, `assets/pins.css`, `tools/test_pins.py`; one script line on the packs page and the 11 pack pages.
+## 2026-12-25: fairness verifier (preview)
+- New `verify.html` (EN/FR): recomputes a draw in the browser from commit hash, server seed, client seed, nonce and
+  pack (or a pasted odds version). Port of the engine's draw code with Web Crypto. Read-only; CSP blocks network calls.
+- The demo reveal now draws with the same method (same odds; commit hash is now SHA-256 of the seed bytes), links to the
+  verifier after the reveal, and lists revealed demo pulls on My collection with "Verify this pull".
+- Fairness page updated to describe the method and link the verifier (replaces the small hash calculator). No new images.
+- Tests: `tools/test_verifier.py` with 1,200 engine-generated vectors (`tools/verifier_vectors.json`).

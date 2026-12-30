@@ -6,23 +6,23 @@ Earlier releases are in the git history (v1 8354ec2, v2 0094c5b, build-your-own 
 ## 2026-12-24 (housekeeping): gate logs no longer served, README brand line · BRANCH preview/housekeeping
 
 - gate-logs/ removed from the branch so GitHub Pages no longer serves the fixes-3 gate logs. Pages publishes the branch root, and the repo has a .nojekyll file, so Jekyll is off and a Jekyll exclude would have no effect. The 36 log files stay in git history (main 22cca87) and are preserved in this PR's comments.
-- README.md: dropped "powered by Carta Magica (Montréal & Ottawa)" from the opening line.
+- README.md: dropped the old store credit line ("powered by ...") from the opening line.
 
 ## 2026-12-24 (fixes-3): footer brand line, founding-member offer, reveal sound · BRANCH preview/fixes-3
 
-- Footer: "Powered by Carta Magica, Montréal & Ottawa." / "Propulsé par Carta Magica, Montréal et Ottawa." removed on all 30 pages that had it. The line now reads "Open real packs online in Canada." / "Ouvre de vrais boosters en ligne au Canada."
+- Footer: The old store credit line (EN and FR) removed on all 30 pages that had it. The line now reads "Open real packs online in Canada." / "Ouvre de vrais boosters en ligne au Canada."
 - signup.html: founding-member offer removed (both offer callouts with the "skill-testing question required" text, EN + FR). "Welcome, founding collector." is now "Welcome." The +24 h reminder email "Your founding-member welcome is still there" is now "Your sign-up is still saved" with neutral reminder text.
 - Home: the "Founding members" section (offer and waitlist form) removed, EN + FR.
 - assets/app.js: dead exit pop-up handler (initExit) and daily free reveal handler (initDaily, O.daily, O.today, dayDiff) removed.
 - assets/reveal.js: sound constant restored from .19+lvl*.05 to .18+lvl*.05 (the .18 is a known ban-scan false match).
 - All changes are made by the generator post-step fixes3.py, run after fixes2.
-- CTO review follow-up: the share image drawn by assets/reveal.js no longer has the "Powered by Carta Magica · Ottawa & Montréal" line (it was English only; there was no FR equivalent). The remaining caption ("DEMO PULL · Ouvrium preview · not a real award" / "TIRAGE DÉMO · aperçu Ouvrium · aucun prix réel") moves down from y=1200 to y=1230 on the 1080x1350 image so the bottom stays balanced.
+- CTO review follow-up: the share image drawn by assets/reveal.js no longer has the old store credit line (it was English only; there was no FR equivalent). The remaining caption ("DEMO PULL · Ouvrium preview · not a real award" / "TIRAGE DÉMO · aperçu Ouvrium · aucun prix réel") moves down from y=1200 to y=1230 on the 1080x1350 image so the bottom stays balanced.
 - CTO review follow-up: tools/ban_scan.py now skips the gate-logs/ folder and CHANGES.md. Documentation: tools/BAN_SCAN.md.
 - Removing the home waitlist form (inside the removed "Founding members" section) was approved by the CTO. assets/builder-core.js is left for a later, separate PR.
 
 ## 2026-12-24 (fixes-2): quick fixes and Build-your-own back · BRANCH preview/fixes-2
 
-- Header: "by Carta Magica" / "par Carta Magica" removed on every page. "Carta Magica store credit" (and FR "crédit Carta Magica" / "crédit en magasin Carta Magica") is now "Ouvrium store credit" / "crédit Ouvrium" in the trade-in, FAQ, home, credit and reveal copy. Sample email footer: "Sent by Ouvrium".
+- Header: The old store credit in the header (EN and FR) removed on every page. The old store-branded store credit wording (EN and FR) is now "Ouvrium store credit" / "crédit Ouvrium" in the trade-in, FAQ, home, credit and reveal copy. Sample email footer: "Sent by Ouvrium".
 - Trade-in: every "7 days to decide", "7-day window" and "open for 7 days" removed (home, trade-in, FAQ, terms, fairness, credit, reveal). Copy now says: Keep in my collection is the default, trade-in is optional at any time, trade-ins are final.
 - Age: responsible.html meta description "Age limits by province" replaced with "19+ everywhere in Canada". No other 18+ remained.
 - Removed the "Daily free reveal" contest card (home and vault, with its skill-testing sentence and streak badge) and the founding-member pop-up on every page.
@@ -38,7 +38,7 @@ Earlier releases are in the git history (v1 8354ec2, v2 0094c5b, build-your-own 
 
 ## 2026-12-24 (CTO decisions): stock check, no-value demo reveal, contest and build-your-own hidden · BRANCH preview/odds-update
 
-- Validator: copies of one product may be split across packs if each physical copy is reserved to one pack. tools/validate_pools.py now checks, per product, that the sum of reserved copies across all packs is at most the stock ("Total Qty") in the Ottawa export cartamagicaottawa-inventory-search-326.csv (23 Nov 2026). Result: PASS, 0 over-reserved products.
+- Validator: copies of one product may be split across packs if each physical copy is reserved to one pack. tools/validate_pools.py now checks, per product, that the sum of reserved copies across all packs is at most the stock ("Total Qty") in the Ottawa store export (inventory-search-326.csv (23 Nov 2026). Result: PASS, 0 over-reserved products.
 - Pack pages: demo reveal added back with no values, no tier labels and no timers. Labelled "Demo" / "Démo". "Keep in my collection" is primary, "Trade-in for store credit" secondary.
 - Fix: every pack page loaded assets/tp/pokemon-5.js. Each page now loads its own pack data file.
 - Contest page hidden: contest.html redirects to the home page; footer link, footer contest paragraph and "Contest Rules" mentions removed.
@@ -154,7 +154,7 @@ The $5 tiers keep their art (Wing Gundam Zero `gundam.*`, Dark Magician Girl `yu
   showed the poster video beside the still (a duplicate pack) on every alpha pack.
   `style.css` / `app.js` tags bumped to `?v=20261126gy` on the 6 changed pages.
 - Generator: `PACK_LOOP_BY_PRICE` in `src/themes_build.py` now has ('gundam',25), ('gundam',50),
-  ('yugioh',25). No full regeneration. Carta Magica logo and cartamagica.com untouched.
+  ('yugioh',25). No full regeneration. The old store logo and its site untouched.
 
 ## 2026-11-23 (op): One Piece $25 and $50 transparent pack loops
 
@@ -173,8 +173,8 @@ hero three-pack still use the shared treasure loop.
 
 ## 2026-11-23 (inv): Ottawa singles inventory sync · DEPLOYED TO PREVIEW
 
-Synced the preview shop (and pack/builder stock counts) to today's Carta Magica
-Ottawa Crystal Commerce export (`cartamagicaottawa-inventory-search-326.csv`,
+Synced the preview shop (and pack/builder stock counts) to today's Ottawa store
+inventory export (the 23 Nov 2026 CSV,
 TCG Singles category 7466 with descendants, Total Qty ≥ 1). Source pipeline
 is `src/ott4.pkl` → `credit_shop_build.py` (shop) plus in-place qty/price
 updates on pack pools. Backup: `/workspace/ouvrium-site/backups/2026-11-23-pre-ottawa-inv`.
@@ -1026,7 +1026,7 @@ cards, art clipped to the rounded panel. The "Example promotion · preview" labe
 - **Wednesday · Yu-Gi-Oh! · Blue-Eyes White Dragon (mockup v13e).** Unaltered PNG
   (`assets/brands/official/blue_eyes_white_dragon.png`, md5 `a79470f8fd70b5ce9afc198df51f64c1`). Icy navy panel,
   blue/gold sparks, art clipped to the rounded gold frame. No featured card.
-- **Sunday · Riftbound · Jinx (mockup v11b).** Carta Magica events-preview art
+- **Sunday · Riftbound · Jinx (mockup v11b).** the store's events-preview art
   (`assets/brands/official/char-jinx.webp`, md5 `629c6d8584c99a3dc2c5ba4d5e2b5ac1`). Maroon panel, left-edge fade,
   no effects layer. The Sunday day chip now reads Riftbound. The Brands-section "Build your own" / Tess tile is
   unchanged. CTAs: browse all singles, and "On the drawing board" (no themed pack yet).
@@ -1071,7 +1071,7 @@ generated, cut out or edited.
   screenshotted; (b) ships (`SP_CZ_LAYOUT='b'`). On desktop (a) covered the right edge of the Pikachu card. (b) spreads the
   two cards across the art area and covers neither the copy nor the CTAs. On mobile it overlaps the Pikachu card less.
 - The Pokémon brand tile (Juniper & Voltkit pop-out) is unchanged.
-- One Piece Luffy images: unchanged. Every official source checked has the "SAMPLE" watermark: the Carta Magica preview
+- One Piece Luffy images: unchanged. Every official source checked has the "SAMPLE" watermark: the store's preview
   data (the same limitlesstcg CDN), optcgapi.com (Bandai images), TCGplayer product images. en.onepiece-cardgame.com did
   not respond from the box.
 - Version tags bumped to `?v=20261116v`.
@@ -1116,11 +1116,11 @@ home3.js, shop.js, src/home3_build.py, src/build.py).
   Juniper & Voltkit (trainer + electric fox), Captain Reyes (pirate on a treasure chest), Vespera (duelist sorceress + spirit
   dragon), Crimson Vanguard (original mobile suit), Kaze (anime hero, neon blade), The Gilded Lion (bursting out of a pack),
   Tess the Packsmith (inventor building a pack). Painted on black, background made transparent with alpha = max(subject
-  mask, luminance), the same processing as the Carta Magica preview event characters (`src/brand_art.py`, sources in
+  mask, luminance), the same processing as the store's preview event characters (`src/brand_art.py`, sources in
   `src/brand_src/`, outside the repo).
 - New home section `#brands` ("Pick your brand"): one card per brand with its own brand card art (SVG card frame, brand
   colours, motif, character in the art window) and the character popping out behind/above the tile, same style as the Luffy /
-  Lorcana cards on the Carta Magica preview events calendar (break-out above the top edge, gold rim glow, mask fade, lift on
+  Lorcana cards on the store's preview events calendar (break-out above the top edge, gold rim glow, mask fade, lift on
   hover, slow float). Each card: pack prices, "Browse <brand> singles" (shop deep link) and the brand's pack/theme page.
 - New home section `#spotlight` (right under the hero): the brand for the visitor's own weekday (`Date().getDay()`, client
   side), with the date stub, character, brand card, a one-line promo, CTA into that brand's shop browse and its packs. Day
@@ -1151,7 +1151,7 @@ Backup before editing: `/workspace/ouvrium-site/backups/2026-11-16-home3-1548/` 
 - Big CTA cards to themed packs, shop singles and the builder; "Upcoming" ideas shown as "Date TBC · preview", no dates.
 - Original pack art (SVG from the existing foil colours + theme motifs); no card images, no logos, no PAX assets,
   no One Piece card back.
-- Reused from the Carta Magica storefront preview Events tab: gold ticket-stub date tile with dashed tear line, pop-out
+- Reused from the store's storefront preview Events tab: gold ticket-stub date tile with dashed tear line, pop-out
   art that breaks out above the card with a gold glow and lifts on hover, slow float, scroll reveal; gold/black/white
   palette. `assets/home3.js` adds real dates, IntersectionObserver reveal, light parallax and hover tilt; all motion off under
   `prefers-reduced-motion`.
@@ -1168,7 +1168,7 @@ Backup before editing: `/workspace/ouvrium-site/backups/2026-11-16-credit-*` (sr
 - `assets/shop.js`: /shop/ UI: game chips, price band, search, sort, stock counts, "Buy with credit" into a cart, pickup in
   Ottawa (free) or tracked shipping ($9.99 demo placeholder), credit slider, demo checkout and order confirmation. Stock
   reservations (`ouv_shop_sold`), orders (`ouv_orders`), cart (`ouv_cart`) stay in the browser.
-- `assets/shop-data.js`: 5,390 in-stock singles at $1+ from the five themed games, Carta Magica Ottawa export 10 Nov 2026
+- `assets/shop-data.js`: 5,390 in-stock singles at $1+ from the five themed games, Ottawa store export 10 Nov 2026
   (name, set, game, shelf price, real quantity, product id).
 - `assets/creditpage.js`: /credit/ wallet balance, history table, "Demo: sell back a sample pull".
 - `shop/index.html`: shop page (EN/FR, mobile bottom-sheet cart).
@@ -1191,9 +1191,9 @@ Backup before editing: `/workspace/ouvrium-site/backups/2026-11-16-credit-*` (sr
 ### Unchanged
 Preview banner, noindex, no payment fields, waitlist disabled, fan-made disclaimers, original art only, published odds = draw odds.
 
-## 2026-11-16 (b): shop modelled on the Carta Magica storefront preview
+## 2026-11-16 (b): shop modelled on the store's storefront preview
 
-Read-only reuse from `/workspace/cm-art` (Carta Magica storefront preview repo; not modified):
+Read-only reuse from `/workspace/cm-art` (the store's storefront preview repo; not modified):
 - Card-image matching: `data/ottawa-singles/{pokemon,one-piece,yugioh,gundam,union-arena}.json` maps Crystal Commerce
   Product ID → public card-image URL. 5,255 of 5,390 shop singles now show card art (hotlinked like the CM site,
   `loading=lazy`, `referrerpolicy=no-referrer`, fallback image on error).
@@ -1201,7 +1201,7 @@ Read-only reuse from `/workspace/cm-art` (Carta Magica storefront preview repo; 
   sets ordered by in-stock count.
 - Product-card pattern: art-first tiles in a responsive grid (48 per page, "Show more").
 
-Not reused: Carta Magica logo, card back, colours of the CM brand assets. Fallback art is a new Ouvrium card back.
+Not reused: the old store logo, card back, colours of the CM brand assets. Fallback art is a new Ouvrium card back.
 Gundam images from gundam-gcg.com send `Cross-Origin-Resource-Policy: same-site`, so those 119 cards use the fallback.
 
 - New: `assets/cardback-ouvrium.svg` (original fallback art).
@@ -1225,3 +1225,10 @@ Gundam images from gundam-gcg.com send `Cross-Origin-Resource-Policy: same-site`
   verifier after the reveal, and lists revealed demo pulls on My collection with "Verify this pull".
 - Fairness page updated to describe the method and link the verifier (replaces the small hash calculator). No new images.
 - Tests: `tools/test_verifier.py` with 1,200 engine-generated vectors (`tools/verifier_vectors.json`).
+
+## 2026-12-30: sprint preview bundle
+- Combines #5, #6, #7, #8 (rarity glow), #9 (pinned and recently opened packs), #10 (fairness verifier) and housekeeping #4.
+- Old store name removed from README, tools/builder_manifest.json, tools/build_builder.py, tools/validate_pools.py and the
+  CHANGES.md history. tools/validate_pools.py reads the stock export path from STOCK_EXPORT_PATH (or its second argument).
+- Mobile footer: links stack one per line again above the disclaimer (the tap-target rule had made them inline).
+- gate-logs/ is not committed.

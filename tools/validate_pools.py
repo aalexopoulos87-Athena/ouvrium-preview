@@ -2,7 +2,7 @@
 """Validate the reserved pools CSV against the approved 11-pack lineup (Spec for CTO, 24 Dec 2026).
 
 Usage: python3 tools/validate_pools.py [reserved_pools.csv] [stock_export.csv]
-Stock export: Carta Magica Ottawa Crystal Commerce inventory search 326 (23 Nov 2026), column "Total Qty".
+Stock export: the Ottawa store inventory export (23 Nov 2026), column "Total Qty".
 Read-only: never modifies the CSV. Exit code 1 if any pack fails.
 
 Checks per pack:
@@ -17,7 +17,8 @@ Within a tier each reserved copy is equally likely, so tier means are copy-weigh
 import csv, sys, os
 from collections import defaultdict
 
-STOCK_DEFAULT = '/workspace/ottawa-exports/2026-11-23/cartamagicaottawa-inventory-search-326.csv'
+# The stock export path comes from the STOCK_EXPORT_PATH environment variable (or the second argument).
+STOCK_DEFAULT = os.environ.get('STOCK_EXPORT_PATH', '')
 DEFAULT = '/workspace/shared/artifacts/legal-director/2026-12/ouvrium-pack-pricing/2026-12-24_Ouvrium_Pack_Pricing_vs_Stock_v2_reserved_pools.csv'
 ODDS = {'Floor': 0.50, 'Near': 0.20, 'Hit': 0.24, 'Big': 0.045, 'Top': 0.015}
 EV_LO, EV_HI = 88.0, 92.0
@@ -132,7 +133,7 @@ def main(path):
     print(f'\nProducts reserved in more than one pack pool: {len(multi)} (allowed: copies may be split across packs if each physical copy is reserved to one pack)')
     stock_fail = False; over = []; missing = []; unparsed = []
     if not os.path.exists(stock_path):
-        print(f'STOCK CHECK: NOT RUN. Stock export not found at {stock_path}. Pass it as the second argument.')
+        print(f'STOCK CHECK: NOT RUN. Stock export not found at {stock_path}. Set STOCK_EXPORT_PATH or pass it as the second argument.')
         stock_fail = True
     else:
         stock = {}

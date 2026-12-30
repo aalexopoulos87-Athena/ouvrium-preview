@@ -33,3 +33,6 @@
 .bld-step{margin-top:22px}
 .bld-pools,.bld-builds{display:flex;flex-wrap:wrap;gap:8px}
 .bld .callout{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+
+/* Mobile footer: the 44px tap-target rule makes links inline-flex, so they ran together. Stack them again. */
+@media (max-width:900px), (pointer:coarse){footer .cols a[href]{display:flex;width:fit-content;max-width:100%}}

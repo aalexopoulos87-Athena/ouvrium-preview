@@ -52,7 +52,7 @@ def main():
     site = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(HERE), 'site')
     stock = load_stock()
     pools = []
-    manifest = {'stock_export': 'Carta Magica Ottawa inventory export, 23 Nov 2026', 'pools': []}
+    manifest = {'stock_export': 'Ottawa store inventory export, 23 Nov 2026', 'pools': []}
     for pid, en, fr, game in POOLS:
         st = stock if game is None else [s for s in stock if s['game'] == game]
         ok, rej = bc.pool_builds(st)

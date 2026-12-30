@@ -588,6 +588,50 @@
     "assets/overlays/reveal_top_yugioh_fx_sprite.png": {
       "placeholder_art": false,
       "reason": "Creative Studio pass 3 effects-only overlay, no card image"
+    },
+    "assets/packs/pack_pokemon_05.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio original Ouvrium pack face, no franchise characters"
+    },
+    "assets/packs/pack_pokemon_10.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio original Ouvrium pack face, no franchise characters"
+    },
+    "assets/packs/pack_pokemon_25.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio original Ouvrium pack face, no franchise characters"
+    },
+    "assets/packs/pack_yugioh_05.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio original Ouvrium pack face, no franchise characters"
+    },
+    "assets/packs/pack_yugioh_10.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio original Ouvrium pack face, no franchise characters"
+    },
+    "assets/packs/pack_yugioh_25.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio original Ouvrium pack face, no franchise characters"
+    },
+    "assets/packs/pack_onepiece_10.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio original Ouvrium pack face, no franchise characters"
+    },
+    "assets/packs/pack_onepiece_25.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio original Ouvrium pack face, no franchise characters"
+    },
+    "assets/packs/pack_gundam_05.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio original Ouvrium pack face, no franchise characters"
+    },
+    "assets/packs/pack_allgames_50.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio original Ouvrium pack face, no franchise characters"
+    },
+    "assets/packs/pack_allgames_100.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio original Ouvrium pack face, no franchise characters"
     }
   },
   "pack_loop_slots": {

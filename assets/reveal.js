@@ -25,7 +25,7 @@ root.innerHTML=`
   <div class="packwrap" id="packwrap">
     <div class="pack" id="pack" style="--p1:${pack.foil[0]};--p2:${pack.foil[1]};--p3:${pack.foil[2]}">
       <div class="strip" id="strip"></div><div class="cut"></div><div class="grip" id="grip" aria-hidden="true">➜</div>
-      <div class="body">${pack.motif?`<div class="motif" style="background-image:url(&quot;${pack.motif}&quot;)"></div>`:""}<div class="pwm">OUVRIUM</div><div class="pname">${pack.short||pack.name}</div><div class="pprice">${O.money(pack.price,0)} CAD</div><div class="small" style="margin-top:6px">${pack.cards} ${pack.cards>1?T("cards","cartes"):T("card","carte")}</div><div class="pser">${pack.theme?T("Fan-made theme","Thème non officiel")+" · ":""}Series 1 · Carta Magica Ottawa</div></div>
+      <div class="body">${pack.motif?`<div class="motif" style="background-image:url(&quot;${pack.motif}&quot;)"></div>`:""}<div class="pwm">OUVRIUM</div><div class="pname">${pack.short||pack.name}</div><div class="pprice">${O.money(pack.price,0)} CAD</div><div class="small" style="margin-top:6px">${pack.cards} ${pack.cards>1?T("cards","cartes"):T("card","carte")}</div><div class="pser">${pack.theme?T("Fan-made theme","Thème non officiel")+" · ":""}Series 1 · Ouvrium</div></div>
       <div class="sheen"></div>
     </div>
   </div>
@@ -44,7 +44,7 @@ const stage=$("#stage"),packEl=$("#pack"),wrap=$("#packwrap"),cardsEl=$("#cards"
 if(NOVAL){
   root.classList.add("rv-noval");stage.classList.add("noval");
   $("#clock").hidden=true;
-  const src=document.querySelector("main .gd-media, main video.foil");
+  const src=document.querySelector("main .gd-media, main video.foil, main img.foil");
   if(src){const art=src.cloneNode(true);art.classList.add("pack-art");art.removeAttribute("id");art.querySelectorAll("[id]").forEach(e=>e.removeAttribute("id"));
     art.querySelectorAll("video").forEach(v=>{v.muted=true;v.loop=true;v.setAttribute("playsinline","")});
     packEl.classList.add("has-art");packEl.appendChild(art);
@@ -180,7 +180,7 @@ function dealCards(){
   if(NOVAL&&lvl>=3&&!$(".cine-frame",stage)){const fr=document.createElement("div");fr.className="cine-frame";fr.setAttribute("aria-hidden","true");stage.appendChild(fr)}
   stage.style.setProperty("--cue",CUES[lvl].c);stage.dataset.lvl=lvl;
   cards.forEach((c,i)=>{const hit=i===cards.length-1;const t=O.tierOf(c.tier);const el=document.createElement("div");el.className="flip"+(hit?" hit":"");el.style.setProperty("--ac",hit?CUES[lvl].c:t.color);el.style.setProperty("--ai",(.35+lvl*.12).toFixed(2));
-    el.innerHTML=`<div class="aura"></div><div class="cue"></div><div class="backf"><div class="tcard back"></div></div><div class="face">${O.cardHTML(c,NOVAL?{noValue:true}:{})}<div class="sweep"></div></div>`;el.setAttribute("role","button");el.tabIndex=0;
+    el.innerHTML=`<div class="aura"></div><div class="cue"></div><div class="backf"><div class="tcard back"></div></div><div class="face">${O.cardHTML(c,NOVAL?{noValue:true}:{})}<div class="sweep"></div></div>`;el.setAttribute("role","button");if(NOVAL)el.querySelectorAll(".face .tmeta").forEach(m=>m.remove());el.tabIndex=0;
     el.setAttribute("aria-label",hit?O.t(`Top card, face down. ${CUES[lvl].en} glow`,`Carte principale, face cachée. Lueur ${CUES[lvl].fr.toLowerCase()}`):O.t("Card, face down. Tap to turn over","Carte face cachée. Touche pour retourner"));
     cardsEl.appendChild(el);setTimeout(()=>el.classList.add("in"),reduced?0:120+i*160);
     el.addEventListener("click",()=>onCard(i));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onCard(i)}});
@@ -268,7 +268,7 @@ function finish(skipped){
    <button data-c="pickup"><b>${T("Pick up in Ottawa","Ramasser à Ottawa")}</b>${T("1179 St. Laurent Blvd, during store hours.","1179, boul. St-Laurent, aux heures d'ouverture.")}</button>
   </div>
   <div class="cta-row"><button class="btn ghost sm" id="share">${T("Share this pull (image)","Partager cette carte (image)")}</button><button class="btn ghost sm" id="again">${T("Reset demo","Réinitialiser la démo")}</button><a class="btn ghost sm" href="#odds">${T("See the odds","Voir les probabilités")}</a></div>
-  <p class="small muted">${T("Demo only. No card, credit or money changes hands. Values are Carta Magica Ottawa store prices (10 Nov 2026 export). Low tiers draw from a sample of the pool.","Démo seulement. Aucune carte, aucun crédit ni argent n'est échangé. Valeurs : prix en magasin Ouvrium Ottawa (export du 10 nov. 2026). Les paliers bas utilisent un échantillon du stock.")}</p></div>`;
+  <p class="small muted">${T("Demo only. No card, credit or money changes hands. Values are our Ottawa store prices (10 Nov 2026 export). Low tiers draw from a sample of the pool.","Démo seulement. Aucune carte, aucun crédit ni argent n'est échangé. Valeurs : prix en magasin Ouvrium Ottawa (export du 10 nov. 2026). Les paliers bas utilisent un échantillon du stock.")}</p></div>`;
   O.applyLang(O.lang(),false);
   $$("#choice button").forEach(b=>b.onclick=()=>{$$("#choice button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");const c=b.dataset.c;
     cards.forEach(cd=>O.collectionAdd({...cd,pack:pack.name}));

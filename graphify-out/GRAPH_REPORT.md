@@ -1,17 +1,17 @@
 # Graph Report - art-restore  (2026-12-30)
 
 ## Corpus Check
-- 93 files · ~395,629 words
+- 93 files · ~396,115 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 7 file(s) not represented in the graph (top: (none) 5, .csv 2)
 
 ## Summary
-- 395 nodes · 643 edges · 47 communities (18 shown, 29 thin omitted)
+- 396 nodes · 645 edges · 47 communities (18 shown, 29 thin omitted)
 - Extraction: 97% EXTRACTED · 3% INFERRED · 0% AMBIGUOUS · INFERRED: 22 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `dd6b89a9`
+- Built from commit: `6b374110`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -49,9 +49,9 @@
 5. `renderCart()` - 9 edges
 6. `build()` - 9 edges
 7. `main()` - 9 edges
-8. `initCollection()` - 8 edges
-9. `onCard()` - 8 edges
-10. `scan_repo()` - 8 edges
+8. `main()` - 9 edges
+9. `initCollection()` - 8 edges
+10. `onCard()` - 8 edges
 
 ## Surprising Connections (you probably didn't know these)
 - `main()` --calls--> `pool_builds()`  [EXTRACTED]
@@ -75,7 +75,7 @@ Cohesion: 0.04
 Nodes (56): 2026-11-16 (b): shop modelled on the store's storefront preview, 2026-11-16 (c): front page v3, PAX-style drop calendar, 2026-11-16 (d): brand card art, pop-out characters, day-of-week spotlight, 2026-11-16 (e): official card images in the brand cards and spotlight; version-tagged CSS/JS, 2026-11-16 (f): drop-in slot for licensed official character art; version tags bumped, 2026-11-16 (g): Pokémon pack showcase, Monday spotlight official card art, Charizard layout, version tags, 2026-11-16 (h): Monday spotlight illustration restored; robots.txt, 2026-11-17 (a): approved daily spotlights live (Mon / Tue / Wed / Sun) (+48 more)
 
 ### Community 1 - "json"
-Cohesion: 0.15
+Cohesion: 0.12
 Nodes (13): decode_frames(), edge_stats(), probe(), blob(), git(), is_media(), main(), references() (+5 more)
 
 ### Community 2 - "test_builder.py"
@@ -87,8 +87,8 @@ Cohesion: 0.11
 Nodes (33): A(), aimAt(), askGyro(), brandBurst(), brandShape(), buzz(), cueStage(), dealCards() (+25 more)
 
 ### Community 4 - "visual_regression_check.py"
-Cohesion: 0.11
-Nodes (9): Quiet, Quiet, Quiet, dismiss_gates(), main(), make_composite(), QuietHandler, shot_page() (+1 more)
+Cohesion: 0.10
+Nodes (10): Quiet, Quiet, Quiet, check_containment(), dismiss_gates(), main(), make_composite(), QuietHandler (+2 more)
 
 ### Community 5 - "shop.js"
 Cohesion: 0.28
@@ -139,7 +139,7 @@ Cohesion: 0.50
 Nodes (3): Ban scan (`tools/ban_scan.py`), Exclusions (from preview/fixes-3, CTO decision, 24 Dec 2026), Preview sprint, 25 Dec 2026
 
 ### Community 46 - "os"
-Cohesion: 0.12
+Cohesion: 0.15
 Nodes (11): is_exempt(), scan_repo(), load_stock(), main(), pick_representatives(), test_non_card_ticket_in_shop_data_still_caught(), test_ticket_card_name_exception_in_shop_data(), test_ticket_caught_in_copy() (+3 more)
 
 ## Knowledge Gaps
@@ -154,11 +154,11 @@ _Questions this graph is uniquely positioned to answer:_
   _Cohesion score 0.03508771929824561 - nodes in this community are weakly interconnected._
 - **Why does `pool_builds()` connect `test_builder.py` to `os`?**
   _High betweenness centrality (0.005) - this node is a cross-community bridge._
+- **Should `json` be split into smaller, more focused modules?**
+  _Cohesion score 0.12121212121212122 - nodes in this community are weakly interconnected._
 - **Should `test_builder.py` be split into smaller, more focused modules?**
   _Cohesion score 0.10336817653890824 - nodes in this community are weakly interconnected._
 - **Should `reveal.js` be split into smaller, more focused modules?**
   _Cohesion score 0.11095305832147938 - nodes in this community are weakly interconnected._
 - **Should `visual_regression_check.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.10574712643678161 - nodes in this community are weakly interconnected._
-- **Should `os` be split into smaller, more focused modules?**
-  _Cohesion score 0.11931818181818182 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.10080645161290322 - nodes in this community are weakly interconnected._

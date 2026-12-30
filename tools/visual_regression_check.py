@@ -77,6 +77,80 @@ def shot_page(page, url, out_path, selector=None, full_page=True):
     else:
         page.screenshot(path=out_path, full_page=full_page)
 
+CONTAINMENT_JS = """(kind) => {
+  const vw = window.innerWidth;
+  const tol = 0.5;
+  const errors = [];
+  const fmt = b => [b.left, b.top, b.right, b.bottom].map(x => x.toFixed(1)).join(',');
+  const inside = (a, b) => a.left >= b.left - tol && a.top >= b.top - tol &&
+                           a.right <= b.right + tol && a.bottom <= b.bottom + tol;
+  const innerBox = e => {
+    const b = e.getBoundingClientRect(), cs = getComputedStyle(e);
+    return {
+      left: b.left + (parseFloat(cs.borderLeftWidth) || 0),
+      top: b.top + (parseFloat(cs.borderTopWidth) || 0),
+      right: b.right - (parseFloat(cs.borderRightWidth) || 0),
+      bottom: b.bottom - (parseFloat(cs.borderBottomWidth) || 0)
+    };
+  };
+  const tiles = kind === 'lineup'
+    ? [...document.querySelectorAll('#lineup .drop')]
+    : [...document.querySelectorAll('.pack-tile .art')];
+  tiles.forEach((tile, i) => {
+    const id = '#' + (i + 1);
+    const item = kind === 'lineup' ? tile.querySelector('.drop-pop img.off-card') : tile.querySelector('.foil-pack');
+    if (!item) { errors.push(id + ': missing artwork'); return; }
+    const a = item.getBoundingClientRect();
+    const t = kind === 'lineup' ? tile.getBoundingClientRect() : innerBox(tile);
+    if (!a.width || !a.height) errors.push(id + ': artwork has no size');
+    if (!inside(a, t)) errors.push(id + ': artwork [' + fmt(a) + '] outside container [' + fmt(t) + ']');
+    // The page scrolls vertically; check horizontal viewport bounds and vertical document bounds.
+    if (kind === 'lineup') {
+      if (a.left < -tol || a.right > vw + tol ||
+          a.top + scrollY < -tol || a.bottom + scrollY > document.documentElement.scrollHeight + tol)
+        errors.push(id + ': card back [' + fmt(a) + '] outside viewport/document (width ' + vw + ')');
+    } else {
+      for (let el = item.parentElement; el && el !== document.documentElement; el = el.parentElement) {
+        const cs = getComputedStyle(el);
+        const b = innerBox(el);
+        const cx = cs.overflowX !== 'visible' && (a.left < b.left - tol || a.right > b.right + tol);
+        const cy = cs.overflowY !== 'visible' && (a.top < b.top - tol || a.bottom > b.bottom + tol);
+        if (cx || cy || (cs.clipPath && cs.clipPath !== 'none'))
+          errors.push(id + ': foil clipped by ' + String(el.className || el.tagName));
+      }
+    }
+  });
+  return {count: tiles.length, errors: errors};
+}"""
+
+def check_containment(page, kind, vw, failures):
+    page.evaluate("""() => {
+      if (!document.getElementById('containment-no-transition')) {
+        const st = document.createElement('style');
+        st.id = 'containment-no-transition';
+        st.textContent = '.drop, .drop *, .pack-tile, .pack-tile *{transition:none!important}';
+        document.head.appendChild(st);
+      }
+      document.querySelectorAll('.rv').forEach(e => e.classList.add('in'));
+    }""")
+    page.mouse.move(0, 0)
+    page.wait_for_timeout(100)
+    results = [("rest", page.evaluate(CONTAINMENT_JS, kind))]
+    selector = "#lineup .drop" if kind == "lineup" else ".pack-tile"
+    loc = page.locator(selector).first
+    if loc.count():
+        loc.scroll_into_view_if_needed()
+        loc.hover()
+        page.wait_for_timeout(100)
+        results.append(("hover", page.evaluate(CONTAINMENT_JS, kind)))
+        page.mouse.move(0, 0)
+    for state, res in results:
+        print(f"ASSERT {vw} {kind} containment ({state}): {res['count']} tiles, {len(res['errors'])} error(s)")
+        if res["count"] != 11:
+            failures.append(f"{kind} containment @ {vw}px ({state}): expected 11 tiles, got {res['count']}")
+        for e in res["errors"]:
+            failures.append(f"{kind} containment @ {vw}px ({state}): {e}")
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--before", default="/workspace/drift-audit/e523314")
@@ -267,6 +341,10 @@ def main():
                     sw = p2.evaluate("document.documentElement.scrollWidth")
                     if sw > vw:
                         failures.append(f"OVERFLOW {op} @ {vw}px: scrollWidth={sw}")
+                    if op == "index.html":
+                        check_containment(p2, "lineup", vw, failures)
+                    elif op == "packs.html":
+                        check_containment(p2, "packs", vw, failures)
                 ctx.close()
             print(f"ASSERT overflow check across {len(overflow_pages)} pages x 5 viewports done.")
             browser.close()

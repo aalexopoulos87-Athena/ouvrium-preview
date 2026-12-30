@@ -1,17 +1,17 @@
-# Graph Report - fallback  (2026-12-30)
+# Graph Report - shop-overflow  (2026-12-30)
 
 ## Corpus Check
-- 91 files · ~391,542 words
+- 91 files · ~391,608 words
 - Verdict: corpus is large enough that graph structure adds value.
 - Unclassified: 7 file(s) not represented in the graph (top: (none) 5, .csv 2)
 
 ## Summary
-- 386 nodes · 607 edges · 46 communities (17 shown, 29 thin omitted)
+- 387 nodes · 608 edges · 46 communities (17 shown, 29 thin omitted)
 - Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 23 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `7658f859`
+- Built from commit: `5be60afa`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -67,7 +67,7 @@
 
 ### Community 0 - "Ouvrium preview: change log"
 Cohesion: 0.03
-Nodes (57): 2026-11-16 (b): shop modelled on the store's storefront preview, 2026-11-16 (c): front page v3, PAX-style drop calendar, 2026-11-16 (d): brand card art, pop-out characters, day-of-week spotlight, 2026-11-16 (e): official card images in the brand cards and spotlight; version-tagged CSS/JS, 2026-11-16 (f): drop-in slot for licensed official character art; version tags bumped, 2026-11-16 (g): Pokémon pack showcase, Monday spotlight official card art, Charizard layout, version tags, 2026-11-16 (h): Monday spotlight illustration restored; robots.txt, 2026-11-17 (a): approved daily spotlights live (Mon / Tue / Wed / Sun) (+49 more)
+Nodes (58): 2026-11-16 (b): shop modelled on the store's storefront preview, 2026-11-16 (c): front page v3, PAX-style drop calendar, 2026-11-16 (d): brand card art, pop-out characters, day-of-week spotlight, 2026-11-16 (e): official card images in the brand cards and spotlight; version-tagged CSS/JS, 2026-11-16 (f): drop-in slot for licensed official character art; version tags bumped, 2026-11-16 (g): Pokémon pack showcase, Monday spotlight official card art, Charizard layout, version tags, 2026-11-16 (h): Monday spotlight illustration restored; robots.txt, 2026-11-17 (a): approved daily spotlights live (Mon / Tue / Wed / Sun) (+50 more)
 
 ### Community 1 - "json"
 Cohesion: 0.08
@@ -142,7 +142,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `Ouvrium preview: change log` connect `Ouvrium preview: change log` to `2026-11-16: store credit wallet, pay with credit, shop singles (preview)`?**
   _High betweenness centrality (0.025) - this node is a cross-community bridge._
 - **Should `Ouvrium preview: change log` be split into smaller, more focused modules?**
-  _Cohesion score 0.034482758620689655 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.03389830508474576 - nodes in this community are weakly interconnected._
 - **Why does `pool_builds()` connect `test_builder.py` to `json`?**
   _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Should `json` be split into smaller, more focused modules?**

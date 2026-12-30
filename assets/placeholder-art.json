@@ -572,6 +572,14 @@
     "assets/video/yugioh25.webp": {
       "placeholder_art": true,
       "reason": "franchise pack art; original from main 22cca87; placeholder until cleared"
+    },
+    "assets/brands/gilded_lion.webp": {
+      "placeholder_art": true,
+      "reason": "brand card character art; placeholder until cleared"
+    },
+    "assets/brands/char-build.webp": {
+      "placeholder_art": true,
+      "reason": "brand card character art; placeholder until cleared"
     }
   },
   "pack_loop_slots": {

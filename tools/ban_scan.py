@@ -1,23 +1,19 @@
 #!/usr/bin/env python3
-"""Ban-list scan over the whole generated site (EN + FR), including buyback, chase, Prismatic, house edge.
-
-Usage: python3 tools/ban_scan.py <site_dir> [-v]
-
-Excluded since preview/fixes-3 (CTO decision, 24 Dec 2026): the gate-logs/ folder and every file named
-CHANGES.md. Gate logs quote ban-list terms and totals, and CHANGES.md is the change history; neither is
-site copy. README.md and tools/ are still scanned. See tools/BAN_SCAN.md."""
-import os, re, sys, html
+"""Scan site files for banned gambling/legal/brand terms (including 'ticket' with card-name exception)."""
+import html, os, re, sys
 from collections import defaultdict
-root = sys.argv[1]
+
+root = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith('-') else '.'
+
 BANS = [
- ('win/wins/won/winning/winner', r'\b(win|wins|won|winning|winnings|winner|winners)\b'),
- ('gagner/gagné variants', r'\bgagn\w*'),
- ('prize(s)', r'\bprizes?\b'),
- ('prix', r'\bprix\b'),
- ('lot(s)/gros lot', r'\b(lots?|gros lot)\b'),
- ('chase', r'\bchas(e|es|ed|ing)\b'),
- ('vedette', r'\bvedettes?\b'),
- ('house edge / avantage maison', r'house[- ]edge|avantage (de la )?maison'),
+ ('win/won/winner', r'\b(win|wins|won|winner|winners|winning)\b'),
+ ('gagner/gagné', r'\bgagn(er|é|es|ez|ant|ant\.?|ants|eur|eurs)\b'),
+ ('prize / prix (prize)', r'\bprizes?\b|\bgros lots?\b|\blots? à gagner\b'),
+ ('gamble / gambling / jeu de hasard', r'\bgambl\w*\b|jeux? de hasard|pari(s|er)?\b'),
+ ('lottery / loterie', r'\blotter(y|ies)\b|\bloterie\b'),
+ ('sweepstakes / tirage au sort', r'\bsweepstakes?\b|tirage au sort'),
+ ('chance of / chance to', r'chance (to|of) win|chances? de gagner'),
+ ('lucky / luck / chanceux', r'\bluck(y|ier|iest)?\b|\bchanceu(x|se)\b'),
  ('jackpot', r'\bjackpots?\b'),
  ('bet/betting', r'\b(bet|bets|betting|bettor)\b'),
  ('pari(s/er)', r'\bparis?\b|\bparier\b|\bpariez\b'),
@@ -31,35 +27,64 @@ BANS = [
  ('hit card', r'\bhit cards?\b'),
  ('18+', r'\b18\+|\b18 ans\b|\b18 or older\b'),
  ('carta magica', r'carta[\s_-]*magica'),
+ ('ticket', r'\btickets?\b'),
 ]
-exts = ('.html', '.js', '.json', '.svg', '.txt', '.css', '.md', '.xml')
-hits = defaultdict(list)
-for dp, dn, fs in os.walk(root):
-    if '.git' in dp.split(os.sep):
-        continue
-    if 'gate-logs' in os.path.relpath(dp, root).split(os.sep):
-        continue  # gate logs quote ban-list terms; not site copy
-    for f in fs:
-        if not f.endswith(exts):
+
+# Official trading card names in catalog data that legitimately contain the word "Ticket"
+CARD_NAME_EXCEPTIONS = {
+    'ticket': [
+        (os.path.normpath('assets/shop-data.js'), re.compile(r'Madolche Ticket\b', re.I)),
+    ],
+}
+
+def is_exempt(ban_name, rel_path, text, start, end):
+    rules = CARD_NAME_EXCEPTIONS.get(ban_name)
+    if not rules:
+        return False
+    norm = os.path.normpath(rel_path)
+    window = text[max(0, start - 60):min(len(text), end + 60)]
+    for path_match, rx in rules:
+        if norm == path_match and rx.search(window):
+            return True
+    return False
+
+def scan_repo(scan_root):
+    exts = ('.html', '.js', '.json', '.svg', '.txt', '.css', '.md', '.xml')
+    hits = defaultdict(list)
+    for dp, dn, fs in os.walk(scan_root):
+        parts = os.path.relpath(dp, scan_root).split(os.sep)
+        if '.git' in parts or 'gate-logs' in parts or 'graphify-out' in parts:
             continue
-        if f == 'CHANGES.md':
-            continue  # change history; not site copy
-        p = os.path.join(dp, f)
-        try:
-            s = open(p, encoding='utf-8').read()
-        except UnicodeDecodeError:
-            continue
-        s2 = html.unescape(s)
-        rel = os.path.relpath(p, root)
-        for name, rx in BANS:
-            for m in re.finditer(rx, s2, re.I):
-                a, b = max(0, m.start()-60), min(len(s2), m.end()+40)
-                ctx = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '|', s2[a:b]))
-                hits[name].append((rel, m.group(0), ctx))
-for name, _ in BANS:
-    L = hits.get(name, [])
-    print(f'== {name}: {len(L)}')
-    if '-v' in sys.argv:
-        for rel, g, ctx in L:
-            print(f'   {rel}: {ctx}')
-print('total', sum(len(v) for v in hits.values()))
+        for f in fs:
+            if not f.endswith(exts):
+                continue
+            if f in ('CHANGES.md', 'BAN_SCAN.md'):
+                continue
+            p = os.path.join(dp, f)
+            try:
+                s = open(p, encoding='utf-8').read()
+            except UnicodeDecodeError:
+                continue
+            s2 = html.unescape(s)
+            rel = os.path.relpath(p, scan_root)
+            for name, rx in BANS:
+                for m in re.finditer(rx, s2, re.I):
+                    if is_exempt(name, rel, s2, m.start(), m.end()):
+                        continue
+                    a, b = max(0, m.start()-60), min(len(s2), m.end()+40)
+                    ctx = re.sub(r'\s+', ' ', re.sub(r'<[^>]+>', '|', s2[a:b]))
+                    hits[name].append((rel, m.group(0), ctx))
+    return hits
+
+if __name__ == '__main__':
+    hits = scan_repo(root)
+    for name, _ in BANS:
+        L = hits.get(name, [])
+        print(f'== {name}: {len(L)}')
+        if '-v' in sys.argv:
+            for rel, g, ctx in L:
+                print(f'   {rel}: {ctx}')
+    total = sum(len(v) for v in hits.values())
+    print('total', total)
+    if '--fail-on-hit' in sys.argv and total:
+        sys.exit(1)

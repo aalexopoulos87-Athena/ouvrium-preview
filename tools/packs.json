@@ -1,0 +1,576 @@
+{
+  "packs": [
+    {
+      "id": "Pokémon $5",
+      "price": 5,
+      "live": true,
+      "run": 750,
+      "floor": 0.3,
+      "pool_file": "tools/reserved_pools.csv",
+      "caps": {
+        "Hit": 1.75,
+        "Big": 5,
+        "Top": 8
+      },
+      "odds": {
+        "Floor": 0.5,
+        "Near": 0.2,
+        "Hit": 0.24,
+        "Big": 0.045,
+        "Top": 0.015
+      },
+      "tiers": {
+        "Floor": {
+          "min": 1.5,
+          "max": 3,
+          "max_inclusive": false,
+          "copies": 407
+        },
+        "Near": {
+          "min": 3,
+          "max": 5,
+          "max_inclusive": false,
+          "copies": 176
+        },
+        "Hit": {
+          "min": 5,
+          "max": 8.75,
+          "max_inclusive": true,
+          "copies": 208
+        },
+        "Big": {
+          "min": 10,
+          "max": 25,
+          "max_inclusive": true,
+          "copies": 47
+        },
+        "Top": {
+          "min": 25,
+          "max": 40,
+          "max_inclusive": true,
+          "copies": 20
+        }
+      }
+    },
+    {
+      "id": "Yu-Gi-Oh! $5",
+      "price": 5,
+      "live": true,
+      "run": 550,
+      "floor": 0.3,
+      "pool_file": "tools/reserved_pools.csv",
+      "caps": {
+        "Hit": 1.75,
+        "Big": 5,
+        "Top": 8
+      },
+      "odds": {
+        "Floor": 0.5,
+        "Near": 0.2,
+        "Hit": 0.24,
+        "Big": 0.045,
+        "Top": 0.015
+      },
+      "tiers": {
+        "Floor": {
+          "min": 1.5,
+          "max": 3,
+          "max_inclusive": false,
+          "copies": 303
+        },
+        "Near": {
+          "min": 3,
+          "max": 5,
+          "max_inclusive": false,
+          "copies": 132
+        },
+        "Hit": {
+          "min": 5,
+          "max": 8.75,
+          "max_inclusive": true,
+          "copies": 156
+        },
+        "Big": {
+          "min": 10,
+          "max": 25,
+          "max_inclusive": true,
+          "copies": 37
+        },
+        "Top": {
+          "min": 25,
+          "max": 40,
+          "max_inclusive": true,
+          "copies": 15
+        }
+      }
+    },
+    {
+      "id": "Gundam $5",
+      "price": 5,
+      "live": true,
+      "run": 200,
+      "floor": 0.3,
+      "pool_file": "tools/reserved_pools.csv",
+      "caps": {
+        "Hit": 1.75,
+        "Big": 4,
+        "Top": 8
+      },
+      "odds": {
+        "Floor": 0.5,
+        "Near": 0.2,
+        "Hit": 0.24,
+        "Big": 0.045,
+        "Top": 0.015
+      },
+      "tiers": {
+        "Floor": {
+          "min": 1.5,
+          "max": 3,
+          "max_inclusive": false,
+          "copies": 117
+        },
+        "Near": {
+          "min": 3,
+          "max": 5,
+          "max_inclusive": false,
+          "copies": 54
+        },
+        "Hit": {
+          "min": 5,
+          "max": 8.75,
+          "max_inclusive": true,
+          "copies": 63
+        },
+        "Big": {
+          "min": 10,
+          "max": 20,
+          "max_inclusive": true,
+          "copies": 16
+        },
+        "Top": {
+          "min": 25,
+          "max": 40,
+          "max_inclusive": true,
+          "copies": 8
+        }
+      }
+    },
+    {
+      "id": "Pokémon $10",
+      "price": 10,
+      "live": true,
+      "run": 500,
+      "floor": 0.3,
+      "pool_file": "tools/reserved_pools.csv",
+      "caps": {
+        "Hit": 1.75,
+        "Big": 4,
+        "Top": 8
+      },
+      "odds": {
+        "Floor": 0.5,
+        "Near": 0.2,
+        "Hit": 0.24,
+        "Big": 0.045,
+        "Top": 0.015
+      },
+      "tiers": {
+        "Floor": {
+          "min": 3,
+          "max": 6,
+          "max_inclusive": false,
+          "copies": 277
+        },
+        "Near": {
+          "min": 6,
+          "max": 10,
+          "max_inclusive": false,
+          "copies": 121
+        },
+        "Hit": {
+          "min": 10,
+          "max": 17.5,
+          "max_inclusive": true,
+          "copies": 143
+        },
+        "Big": {
+          "min": 20,
+          "max": 40,
+          "max_inclusive": true,
+          "copies": 34
+        },
+        "Top": {
+          "min": 50,
+          "max": 80,
+          "max_inclusive": true,
+          "copies": 14
+        }
+      }
+    },
+    {
+      "id": "Yu-Gi-Oh! $10",
+      "price": 10,
+      "live": true,
+      "run": 500,
+      "floor": 0.3,
+      "pool_file": "tools/reserved_pools.csv",
+      "caps": {
+        "Hit": 1.75,
+        "Big": 4,
+        "Top": 8
+      },
+      "odds": {
+        "Floor": 0.5,
+        "Near": 0.2,
+        "Hit": 0.24,
+        "Big": 0.045,
+        "Top": 0.015
+      },
+      "tiers": {
+        "Floor": {
+          "min": 3,
+          "max": 6,
+          "max_inclusive": false,
+          "copies": 277
+        },
+        "Near": {
+          "min": 6,
+          "max": 10,
+          "max_inclusive": false,
+          "copies": 121
+        },
+        "Hit": {
+          "min": 10,
+          "max": 17.5,
+          "max_inclusive": true,
+          "copies": 143
+        },
+        "Big": {
+          "min": 20,
+          "max": 40,
+          "max_inclusive": true,
+          "copies": 34
+        },
+        "Top": {
+          "min": 50,
+          "max": 80,
+          "max_inclusive": true,
+          "copies": 14
+        }
+      }
+    },
+    {
+      "id": "One Piece $10",
+      "price": 10,
+      "live": true,
+      "run": 110,
+      "floor": 0.3,
+      "pool_file": "tools/reserved_pools.csv",
+      "caps": {
+        "Hit": 1.9,
+        "Big": 4,
+        "Top": 8
+      },
+      "odds": {
+        "Floor": 0.5,
+        "Near": 0.2,
+        "Hit": 0.24,
+        "Big": 0.045,
+        "Top": 0.015
+      },
+      "tiers": {
+        "Floor": {
+          "min": 3,
+          "max": 6,
+          "max_inclusive": false,
+          "copies": 68
+        },
+        "Near": {
+          "min": 6,
+          "max": 10,
+          "max_inclusive": false,
+          "copies": 32
+        },
+        "Hit": {
+          "min": 10,
+          "max": 19,
+          "max_inclusive": true,
+          "copies": 37
+        },
+        "Big": {
+          "min": 20,
+          "max": 40,
+          "max_inclusive": true,
+          "copies": 11
+        },
+        "Top": {
+          "min": 50,
+          "max": 80,
+          "max_inclusive": true,
+          "copies": 5
+        }
+      }
+    },
+    {
+      "id": "Pokémon $25",
+      "price": 25,
+      "live": true,
+      "run": 250,
+      "floor": 0.4,
+      "pool_file": "tools/reserved_pools.csv",
+      "caps": {
+        "Hit": 1.75,
+        "Big": 4,
+        "Top": 8
+      },
+      "odds": {
+        "Floor": 0.5,
+        "Near": 0.2,
+        "Hit": 0.24,
+        "Big": 0.045,
+        "Top": 0.015
+      },
+      "tiers": {
+        "Floor": {
+          "min": 10,
+          "max": 15,
+          "max_inclusive": false,
+          "copies": 144
+        },
+        "Near": {
+          "min": 15,
+          "max": 25,
+          "max_inclusive": false,
+          "copies": 65
+        },
+        "Hit": {
+          "min": 25,
+          "max": 43.75,
+          "max_inclusive": true,
+          "copies": 76
+        },
+        "Big": {
+          "min": 50,
+          "max": 100,
+          "max_inclusive": true,
+          "copies": 19
+        },
+        "Top": {
+          "min": 125,
+          "max": 200,
+          "max_inclusive": true,
+          "copies": 9
+        }
+      }
+    },
+    {
+      "id": "Yu-Gi-Oh! $25",
+      "price": 25,
+      "live": true,
+      "run": 280,
+      "floor": 0.4,
+      "pool_file": "tools/reserved_pools.csv",
+      "caps": {
+        "Hit": 1.75,
+        "Big": 4,
+        "Top": 10
+      },
+      "odds": {
+        "Floor": 0.5,
+        "Near": 0.2,
+        "Hit": 0.24,
+        "Big": 0.045,
+        "Top": 0.015
+      },
+      "tiers": {
+        "Floor": {
+          "min": 10,
+          "max": 15,
+          "max_inclusive": false,
+          "copies": 160
+        },
+        "Near": {
+          "min": 15,
+          "max": 25,
+          "max_inclusive": false,
+          "copies": 72
+        },
+        "Hit": {
+          "min": 25,
+          "max": 43.75,
+          "max_inclusive": true,
+          "copies": 84
+        },
+        "Big": {
+          "min": 50,
+          "max": 100,
+          "max_inclusive": true,
+          "copies": 21
+        },
+        "Top": {
+          "min": 125,
+          "max": 250,
+          "max_inclusive": true,
+          "copies": 9
+        }
+      }
+    },
+    {
+      "id": "One Piece $25",
+      "price": 25,
+      "live": true,
+      "run": 100,
+      "floor": 0.4,
+      "pool_file": "tools/reserved_pools.csv",
+      "caps": {
+        "Hit": 1.75,
+        "Big": 4,
+        "Top": 8
+      },
+      "odds": {
+        "Floor": 0.5,
+        "Near": 0.2,
+        "Hit": 0.24,
+        "Big": 0.045,
+        "Top": 0.015
+      },
+      "tiers": {
+        "Floor": {
+          "min": 10,
+          "max": 15,
+          "max_inclusive": false,
+          "copies": 62
+        },
+        "Near": {
+          "min": 15,
+          "max": 25,
+          "max_inclusive": false,
+          "copies": 30
+        },
+        "Hit": {
+          "min": 25,
+          "max": 43.75,
+          "max_inclusive": true,
+          "copies": 34
+        },
+        "Big": {
+          "min": 50,
+          "max": 100,
+          "max_inclusive": true,
+          "copies": 10
+        },
+        "Top": {
+          "min": 125,
+          "max": 200,
+          "max_inclusive": true,
+          "copies": 5
+        }
+      }
+    },
+    {
+      "id": "All games $50",
+      "price": 50,
+      "live": true,
+      "run": 200,
+      "floor": 0.4,
+      "pool_file": "tools/reserved_pools.csv",
+      "caps": {
+        "Hit": 1.75,
+        "Big": 4,
+        "Top": 8
+      },
+      "odds": {
+        "Floor": 0.5,
+        "Near": 0.2,
+        "Hit": 0.24,
+        "Big": 0.045,
+        "Top": 0.015
+      },
+      "tiers": {
+        "Floor": {
+          "min": 20,
+          "max": 30,
+          "max_inclusive": false,
+          "copies": 117
+        },
+        "Near": {
+          "min": 30,
+          "max": 50,
+          "max_inclusive": false,
+          "copies": 54
+        },
+        "Hit": {
+          "min": 50,
+          "max": 87.5,
+          "max_inclusive": true,
+          "copies": 63
+        },
+        "Big": {
+          "min": 100,
+          "max": 200,
+          "max_inclusive": true,
+          "copies": 16
+        },
+        "Top": {
+          "min": 250,
+          "max": 400,
+          "max_inclusive": true,
+          "copies": 8
+        }
+      }
+    },
+    {
+      "id": "All games $100",
+      "price": 100,
+      "live": true,
+      "run": 200,
+      "floor": 0.4,
+      "pool_file": "tools/reserved_pools.csv",
+      "caps": {
+        "Hit": 1.75,
+        "Big": 4,
+        "Top": 10
+      },
+      "odds": {
+        "Floor": 0.5,
+        "Near": 0.2,
+        "Hit": 0.24,
+        "Big": 0.045,
+        "Top": 0.015
+      },
+      "tiers": {
+        "Floor": {
+          "min": 40,
+          "max": 60,
+          "max_inclusive": false,
+          "copies": 117
+        },
+        "Near": {
+          "min": 60,
+          "max": 100,
+          "max_inclusive": false,
+          "copies": 54
+        },
+        "Hit": {
+          "min": 100,
+          "max": 175,
+          "max_inclusive": true,
+          "copies": 63
+        },
+        "Big": {
+          "min": 200,
+          "max": 400,
+          "max_inclusive": true,
+          "copies": 16
+        },
+        "Top": {
+          "min": 500,
+          "max": 1000,
+          "max_inclusive": true,
+          "copies": 8
+        }
+      }
+    }
+  ]
+}

@@ -1,17 +1,17 @@
-# Graph Report - bundle  (2026-12-30)
+# Graph Report - fallback  (2026-12-30)
 
 ## Corpus Check
-- 90 files · ~390,936 words
+- 91 files · ~391,542 words
 - Verdict: corpus is large enough that graph structure adds value.
-- Unclassified: 6 file(s) not represented in the graph (top: (none) 4, .csv 2)
+- Unclassified: 7 file(s) not represented in the graph (top: (none) 5, .csv 2)
 
 ## Summary
-- 375 nodes · 588 edges · 46 communities (17 shown, 29 thin omitted)
-- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 22 edges (avg confidence: 0.85)
+- 386 nodes · 607 edges · 46 communities (17 shown, 29 thin omitted)
+- Extraction: 96% EXTRACTED · 4% INFERRED · 0% AMBIGUOUS · INFERRED: 23 edges (avg confidence: 0.85)
 - Token cost: 0 input · 0 output
 
 ## Graph Freshness
-- Built from commit: `a7254290`
+- Built from commit: `7658f859`
 - Run `git rev-parse HEAD` and compare to check if the graph is stale.
 - Run `graphify update .` after code changes (no API cost).
 
@@ -20,7 +20,7 @@
 - json
 - test_builder.py
 - reveal.js
-- test_pins.py
+- test_card_image_fallback.py
 - shop.js
 - gen_verifier_vectors.mjs
 - initCollection
@@ -66,8 +66,8 @@
 ## Communities (46 total, 29 thin omitted)
 
 ### Community 0 - "Ouvrium preview: change log"
-Cohesion: 0.04
-Nodes (56): 2026-11-16 (b): shop modelled on the store's storefront preview, 2026-11-16 (c): front page v3, PAX-style drop calendar, 2026-11-16 (d): brand card art, pop-out characters, day-of-week spotlight, 2026-11-16 (e): official card images in the brand cards and spotlight; version-tagged CSS/JS, 2026-11-16 (f): drop-in slot for licensed official character art; version tags bumped, 2026-11-16 (g): Pokémon pack showcase, Monday spotlight official card art, Charizard layout, version tags, 2026-11-16 (h): Monday spotlight illustration restored; robots.txt, 2026-11-17 (a): approved daily spotlights live (Mon / Tue / Wed / Sun) (+48 more)
+Cohesion: 0.03
+Nodes (57): 2026-11-16 (b): shop modelled on the store's storefront preview, 2026-11-16 (c): front page v3, PAX-style drop calendar, 2026-11-16 (d): brand card art, pop-out characters, day-of-week spotlight, 2026-11-16 (e): official card images in the brand cards and spotlight; version-tagged CSS/JS, 2026-11-16 (f): drop-in slot for licensed official character art; version tags bumped, 2026-11-16 (g): Pokémon pack showcase, Monday spotlight official card art, Charizard layout, version tags, 2026-11-16 (h): Monday spotlight illustration restored; robots.txt, 2026-11-17 (a): approved daily spotlights live (Mon / Tue / Wed / Sun) (+49 more)
 
 ### Community 1 - "json"
 Cohesion: 0.08
@@ -81,9 +81,9 @@ Nodes (17): bands(), best_window(), build(), candidates(), check_build(), pool_b
 Cohesion: 0.11
 Nodes (33): A(), aimAt(), askGyro(), brandBurst(), brandShape(), buzz(), cueStage(), dealCards() (+25 more)
 
-### Community 4 - "test_pins.py"
-Cohesion: 0.14
-Nodes (3): Quiet, Quiet, Quiet
+### Community 4 - "test_card_image_fallback.py"
+Cohesion: 0.10
+Nodes (4): Q, Quiet, Quiet, Quiet
 
 ### Community 5 - "shop.js"
 Cohesion: 0.28
@@ -106,8 +106,8 @@ Cohesion: 0.29
 Nodes (4): canonicalJson(), drawFromSeeds(), RollStream, seedBytes()
 
 ### Community 10 - "app.js"
-Cohesion: 0.24
-Nodes (4): esc(), initFeed(), initGdPackLoops(), supportsWebmAlpha()
+Cohesion: 0.21
+Nodes (6): esc(), initFeed(), initGdPackLoops(), replace(), supportsWebmAlpha(), sweep()
 
 ### Community 11 - "builder-core.js"
 Cohesion: 0.44
@@ -142,7 +142,7 @@ _Questions this graph is uniquely positioned to answer:_
 - **Why does `Ouvrium preview: change log` connect `Ouvrium preview: change log` to `2026-11-16: store credit wallet, pay with credit, shop singles (preview)`?**
   _High betweenness centrality (0.025) - this node is a cross-community bridge._
 - **Should `Ouvrium preview: change log` be split into smaller, more focused modules?**
-  _Cohesion score 0.03508771929824561 - nodes in this community are weakly interconnected._
+  _Cohesion score 0.034482758620689655 - nodes in this community are weakly interconnected._
 - **Why does `pool_builds()` connect `test_builder.py` to `json`?**
   _High betweenness centrality (0.005) - this node is a cross-community bridge._
 - **Should `json` be split into smaller, more focused modules?**
@@ -151,5 +151,5 @@ _Questions this graph is uniquely positioned to answer:_
   _Cohesion score 0.10336817653890824 - nodes in this community are weakly interconnected._
 - **Should `reveal.js` be split into smaller, more focused modules?**
   _Cohesion score 0.11095305832147938 - nodes in this community are weakly interconnected._
-- **Should `test_pins.py` be split into smaller, more focused modules?**
-  _Cohesion score 0.14035087719298245 - nodes in this community are weakly interconnected._
+- **Should `test_card_image_fallback.py` be split into smaller, more focused modules?**
+  _Cohesion score 0.09971509971509972 - nodes in this community are weakly interconnected._

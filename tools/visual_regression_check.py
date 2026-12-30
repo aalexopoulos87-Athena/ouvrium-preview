@@ -127,7 +127,7 @@ def main():
                 const bcs = [...document.querySelectorAll('#brands .bc')];
                 const bcLoaded = bcs.filter(b => { const i = b.querySelector('.bc-char'); return i && i.complete && i.naturalWidth > 0; }).length;
                 const drops = document.querySelectorAll('#lineup .drop').length;
-                const foils = document.querySelectorAll('#lineup .drop-pop .foil-pack').length;
+                const foils = document.querySelectorAll('#lineup .drop-pop img.off-card[src*="cardback-ouvrium.svg"]').length;
                 const wks = document.querySelectorAll('.h3-week .wk').length;
                 return {
                     spVisible: !!(sp && spRect && spRect.height > 200),
@@ -198,7 +198,63 @@ def main():
             print("ASSERT 390 hero art widths (Item A):", mhero)
             if not mhero or min(mhero) < 126:
                 failures.append(f"Item A mobile hero art width < 126px (target ~136px): {mhero}")
+            mspot390 = pg390.evaluate("""() => {
+                const box = e => { const b = e.getBoundingClientRect(); return {t:b.top+scrollY, b:b.bottom+scrollY, l:b.left, r:b.right}; };
+                const sp = document.querySelector('.sp.sp-static');
+                const ch = sp.querySelector('.sp-char');
+                const art = sp.querySelector('.sp-art');
+                const next = document.querySelector('#lineup');
+                const S = box(sp), C = box(ch), N = box(next);
+                const clippedBy = [];
+                let el = ch.parentElement;
+                while (el) {
+                  const cs = getComputedStyle(el);
+                  if (cs.overflowX !== 'visible' || cs.overflowY !== 'visible') clippedBy.push(String(el.className || el.tagName));
+                  el = el.parentElement;
+                }
+                return {
+                  panel: S, char: C, nextTop: N.t,
+                  bottomInside: C.b <= S.b + 1,
+                  sidesInside: C.l >= S.l - 1 && C.r <= S.r + 1,
+                  overlapsNext: C.b > N.t + 1,
+                  liftedAboveFrame: C.t < S.t - 8,
+                  artOverflow: getComputedStyle(art).overflow,
+                  clippedBy,
+                };
+            }""")
+            print("ASSERT 390 spotlight containment:", mspot390)
+            if (not mspot390["bottomInside"] or not mspot390["sidesInside"] or mspot390["overlapsNext"]
+                    or not mspot390["liftedAboveFrame"] or mspot390["artOverflow"] != "visible" or mspot390["clippedBy"]):
+                failures.append(f"Mobile spotlight character clipped, not lifted, or overlapping next section: {mspot390}")
             ctx390.close()
+
+            # 4b. Spotlight character stays inside the panel bottom and does not overlap the next section (1440)
+            ctxs = browser.new_context(viewport={"width": 1440, "height": 900})
+            pgs = ctxs.new_page()
+            pgs.goto(f"http://127.0.0.1:{port_after}/index.html", wait_until="networkidle")
+            dismiss_gates(pgs)
+            mspot1440 = pgs.evaluate("""() => {
+                const box = e => { const b = e.getBoundingClientRect(); return {t:b.top+scrollY, b:b.bottom+scrollY, l:b.left, r:b.right}; };
+                const sp = document.querySelector('.sp.sp-static');
+                const ch = sp.querySelector('.sp-char');
+                const next = document.querySelector('#lineup');
+                const S = box(sp), C = box(ch), N = box(next);
+                const cards = [...document.querySelectorAll('#lineup .drop')].map(box);
+                const hitsCard = cards.some(k => !(C.r <= k.l || C.l >= k.r || C.b <= k.t || C.t >= k.b));
+                return {
+                  panel: S, char: C, nextTop: N.t,
+                  bottomInside: C.b <= S.b + 1,
+                  sidesInside: C.l >= S.l - 1 && C.r <= S.r + 1,
+                  overlapsNext: C.b > N.t + 1,
+                  hitsLineupCard: hitsCard,
+                  topBreakout: +(S.t - C.t).toFixed(1),
+                };
+            }""")
+            print("ASSERT 1440 spotlight containment:", mspot1440)
+            if (not mspot1440["bottomInside"] or not mspot1440["sidesInside"]
+                    or mspot1440["overlapsNext"] or mspot1440["hitsLineupCard"]):
+                failures.append(f"Desktop spotlight character falls below the panel or overlaps the lineup: {mspot1440}")
+            ctxs.close()
 
             # 5. Zero horizontal overflow across 320, 375, 390, 414, 1440
             overflow_pages = ["index.html", "packs.html", "pack-pokemon-25.html", "collection.html", "backdrops.html", "verify.html"]

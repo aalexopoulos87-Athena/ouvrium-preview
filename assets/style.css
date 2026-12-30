@@ -2042,17 +2042,34 @@ video.yg25-vid{background:none}
 .sp.sp-static .sp-h{font-size:clamp(34px,4.8vw,58px);font-weight:900;line-height:1.02;letter-spacing:-.02em}
 .sp.sp-static .sp-art{overflow:visible;background:transparent;border-radius:0 22px 22px 0;min-height:360px}
 .sp.sp-static .sp-char-wrap{
-  position:absolute;right:-3%;bottom:-4%;width:128%;max-width:none;z-index:3;pointer-events:none
+  position:absolute;right:0;bottom:0;width:128%;height:112%;max-width:none;z-index:3;pointer-events:none
 }
 .sp.sp-static .sp-char-wrap .sp-char{
-  width:100%;height:auto;display:block;
-  filter:drop-shadow(0 26px 40px rgba(0,0,0,.75)) drop-shadow(0 0 28px rgba(223,175,72,.35))
+  position:relative !important;z-index:1;inset:auto !important;
+  top:auto !important;right:auto !important;bottom:auto !important;left:auto !important;
+  display:block !important;
+  width:100% !important;height:100% !important;
+  max-width:none !important;max-height:none !important;
+  object-fit:cover !important;object-position:right 82% !important;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 35%, #000 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%) !important;
+  -webkit-mask-composite:source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 35%, #000 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%) !important;
+  mask-composite:intersect;mask-mode:alpha;
+  animation:none !important;transform:none !important;filter:none !important;
+  background:transparent;
 }
 .sp.sp-static .sp-copy{position:relative;z-index:4}
-.sp.sp-static .sp-stub{background:linear-gradient(180deg,rgba(223,175,72,.22),rgba(223,175,72,.08));border-right:1px dashed rgba(223,175,72,.45)}
 @media (max-width:900px){
-  .sp.sp-static .sp-art{min-height:240px;overflow:hidden;border-radius:0 0 22px 22px}
-  .sp.sp-static .sp-char-wrap{position:relative;right:auto;bottom:auto;width:100%;max-width:340px;margin:0 auto}
+  .h3-spot{overflow:visible}
+  .sp.sp-static .sp-art{min-height:240px;overflow:visible;border-radius:22px 22px 0 0}
+  .sp.sp-static .sp-char-wrap{
+    position:absolute;left:4%;right:4%;top:auto;bottom:0;width:92%;height:118%;
+    max-width:none;margin:0
+  }
 }
 
 /* Items 3 & 6: inline-SVG foil pack cards, gold rims & resting glow */
@@ -2074,7 +2091,7 @@ video.yg25-vid{background:none}
 
 .pack-tile{
   border:1.5px solid rgba(223,175,72,.45);
-  background:radial-gradient(120% 70% at 75% 0%,color-mix(in srgb,var(--stage1) 42%,#0b0e18),var(--stage2) 68%,#080a12);
+  background:radial-gradient(120% 70% at 75% 0%,var(--stage1),var(--stage2) 68%,#080a12);
   box-shadow:0 14px 32px rgba(0,0,0,.48),0 0 18px rgba(223,175,72,.14);
   overflow:hidden
 }
@@ -2088,8 +2105,24 @@ video.yg25-vid{background:none}
   background:radial-gradient(130% 90% at 70% 10%,var(--stage1),var(--stage2) 72%,#070910);
   border-bottom:1px solid rgba(223,175,72,.35)
 }
-.pack-tile .art .foil-pack{width:104px;transform:rotate(-4deg)}
+.pack-tile .art .foil-pack{width:130px;transform:rotate(-4deg)}
 .pack-tile:hover .art .foil-pack{transform:rotate(-1deg) translateY(-4px) scale(1.04)}
 
 /* Prevent any horizontal overflow on small viewports (320-414px) */
-.h3-spot,.h3-brands,.h3-today,.h3-week,.h3-up{overflow-x:clip}
+.h3-brands,.h3-today,.h3-week,.h3-up{overflow-x:clip}
+.h3-spot{overflow-x:clip}
+@media (max-width:900px){.h3-spot{overflow:visible}}
+
+/* Creative Studio v2: brand-card glow, lineup card backs */
+#brands .bc-card::before{
+  content:"";position:absolute;inset:-28px;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,var(--s1),transparent 72%);
+  opacity:.75
+}
+#brands .bc-card .off-card{
+  box-shadow:0 0 0 2px var(--gold-hi),0 0 0 5px var(--s1),0 0 22px 6px color-mix(in srgb,var(--s1) 70%,transparent),0 12px 18px rgba(0,0,0,.6)
+}
+.drop-pop .off-card{height:100%;width:auto;transform:rotate(6deg)}
+@media (max-width:600px){
+  .drop-body{padding-right:46%}
+}

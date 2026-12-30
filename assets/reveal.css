@@ -172,3 +172,8 @@
   border:1.5px solid rgba(223,175,72,.78);
   box-shadow:0 0 22px rgba(223,175,72,.35),0 16px 34px rgba(0,0,0,.65)
 }
+
+/* Creative Studio v2 optional: mobile reveal card ~199x279 */
+@media (max-width:560px){
+  .stage .flip.hit{width:199px;height:auto;aspect-ratio:63/88}
+}

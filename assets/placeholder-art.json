@@ -248,6 +248,50 @@
     "assets/video/yugioh25-poster.png": {
       "placeholder_art": true,
       "reason": "franchise-character pack art (Yu-Gi-Oh!); pass2 recut, alpha ok; placeholder until cleared"
+    },
+    "assets/packs/pack_pokemon_05.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio original Ouvrium pack face, no franchise characters"
+    },
+    "assets/packs/pack_pokemon_10.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio original Ouvrium pack face, no franchise characters"
+    },
+    "assets/packs/pack_pokemon_25.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio original Ouvrium pack face, no franchise characters"
+    },
+    "assets/packs/pack_yugioh_05.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio original Ouvrium pack face, no franchise characters"
+    },
+    "assets/packs/pack_yugioh_10.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio original Ouvrium pack face, no franchise characters"
+    },
+    "assets/packs/pack_yugioh_25.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio original Ouvrium pack face, no franchise characters"
+    },
+    "assets/packs/pack_onepiece_10.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio original Ouvrium pack face, no franchise characters"
+    },
+    "assets/packs/pack_onepiece_25.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio original Ouvrium pack face, no franchise characters"
+    },
+    "assets/packs/pack_gundam_05.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio original Ouvrium pack face, no franchise characters"
+    },
+    "assets/packs/pack_allgames_50.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio original Ouvrium pack face, no franchise characters"
+    },
+    "assets/packs/pack_allgames_100.png": {
+      "placeholder_art": false,
+      "reason": "Creative Studio original Ouvrium pack face, no franchise characters"
     }
   },
   "pack_loop_slots": {

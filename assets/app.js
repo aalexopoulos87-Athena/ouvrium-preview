@@ -58,6 +58,38 @@ O.shopById=(function(){let map;return function(){if(map)return map;map=Object.cr
 /* Official card art from the shop catalog (host+path), looked up by Crystal Commerce product id.
    If the shop has no usable image (all Gundam, plus a few others, plus pool cards not in the shop),
    show the Ouvrium cardback — never a "?" monogram. Image pixels are unaltered. */
+/* One shared fallback for every card image, static or added dynamically (shop, collection, reveal).
+   Capture phase: image error events do not bubble. The existing alt text (the card name) is kept. */
+(function(){
+const FALLBACK=new URL(O.root+"assets/cardback-ouvrium.svg",document.baseURI).href;
+const CARD=".tcard,.tcard-img,.sitem,.si-art,.coll-card,.coll-art,.coll-detail-art,.bd-coll-card,.dn-face,.face";
+function replace(img){
+ if(!(img instanceof HTMLImageElement))return;
+ if(!img.closest(CARD))return;
+ if(img.dataset.cardFallback==="1")return;
+ img.dataset.cardFallback="1";
+ const before=img.getBoundingClientRect();
+ img.removeAttribute("onerror");img.onerror=null;
+ img.removeAttribute("srcset");
+ const pic=img.parentElement;
+ if(pic&&pic.tagName==="PICTURE")pic.querySelectorAll("source").forEach(s=>{s.removeAttribute("srcset")});
+ if(!img.hasAttribute("alt")||img.getAttribute("alt")===""){
+   const tile=img.closest(".sitem,.tcard,.coll-card,.bd-coll-card,.face");
+   const name=tile&&tile.querySelector(".nm");
+   if(name&&name.textContent.trim())img.setAttribute("alt",name.textContent.trim());
+ }
+ if(!img.classList.contains("tcard-img")&&!(pic&&pic.classList.contains("si-art"))&&before.width>0&&before.height>0){
+   img.style.aspectRatio=before.width+" / "+before.height;
+ }
+ img.classList.add("fb","card-img-fallback");
+ img.style.objectFit="contain";
+ img.style.objectPosition="center";
+ img.src=FALLBACK;
+}
+document.addEventListener("error",e=>{if(e.target instanceof HTMLImageElement)replace(e.target)},true);
+function sweep(){document.querySelectorAll("img").forEach(img=>{if(img.complete&&img.naturalWidth===0&&(img.getAttribute("src")||img.getAttribute("srcset")))replace(img)})}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",sweep,{once:true});else sweep();
+})();
 O.cardArtUrl=c=>{
   const S=window.OUV_SHOP,id=c&&c.id!=null?c.id:null,row=id!=null?O.shopById()[id]:null;
   const loc=S&&S.local&&id!=null&&(S.local[String(id)]||S.local[id]);

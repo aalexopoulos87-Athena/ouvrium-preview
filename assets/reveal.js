@@ -6,6 +6,8 @@
 "use strict";
 const O=window.OUV,D=window.OUV_DATA,$=O.$,$$=O.$$;
 O.mountReveal=function(root,pack){
+/* Final reveal button label (Legal). FR is a draft. Change it here only. */
+const REVEAL_LABEL={en:"Reveal your card",fr:"Révélez votre carte"};
 const T=(en,fr)=>`<span data-l="en">${en}</span><span data-l="fr">${fr}</span>`;
 root.innerHTML=`
 <div class="stage" id="stage" style="--s1:${pack.stage[0]};--s2:${pack.stage[1]}">
@@ -146,13 +148,13 @@ function dealCards(){
   stage.style.setProperty("--cue",CUES[lvl].c);stage.dataset.lvl=lvl;
   cards.forEach((c,i)=>{const hit=i===cards.length-1;const t=O.tierOf(c.tier);const el=document.createElement("div");el.className="flip"+(hit?" hit":"");el.style.setProperty("--ac",hit?CUES[lvl].c:t.color);el.style.setProperty("--ai",(.35+lvl*.12).toFixed(2));
     el.innerHTML=`<div class="aura"></div><div class="cue"></div><div class="backf"><div class="tcard back"></div></div><div class="face">${O.cardHTML(c)}<div class="sweep"></div></div>`;el.setAttribute("role","button");el.tabIndex=0;
-    el.setAttribute("aria-label",hit?O.t(`Hit card, face down. ${CUES[lvl].en} glow`,`Carte forte, face cachée. Lueur ${CUES[lvl].fr.toLowerCase()}`):O.t("Card, face down. Tap to turn over","Carte face cachée. Touche pour retourner"));
+    el.setAttribute("aria-label",hit?O.t(`Top card, face down. ${CUES[lvl].en} glow`,`Carte principale, face cachée. Lueur ${CUES[lvl].fr.toLowerCase()}`):O.t("Card, face down. Tap to turn over","Carte face cachée. Touche pour retourner"));
     cardsEl.appendChild(el);setTimeout(()=>el.classList.add("in"),reduced?0:120+i*160);
     el.addEventListener("click",()=>onCard(i));el.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();onCard(i)}});
   });
   flipped=0;nextControls();
 }
-/* Stage 1 (anticipation): the hit card glows in its tier colour; riser and light rays scale with the tier. */
+/* Stage 1 (anticipation): the top card glows in its tier colour; riser and light rays scale with the tier. */
 function cueStage(hitEl){
   hitEl.classList.add("cue-on","cue-"+lvl);aimAt(hitEl);
   if(reduced)return;
@@ -163,7 +165,7 @@ function nextControls(){
   const nCommons=cards.length-1;
   if(flipped<nCommons){controls.innerHTML=`<button class="btn ghost" id="nx">${T(`Turn over card ${flipped+1} of ${nCommons}`,`Retourner la carte ${flipped+1} sur ${nCommons}`)}</button>`;$("#nx").onclick=()=>onCard(flipped)}
   else if(flipped===nCommons){const hitEl=cardsEl.children[nCommons];later(()=>{hitEl.classList.add("charge");cueStage(hitEl)},reduced?0:250);
-    controls.innerHTML=`<button class="btn gold" id="flipBtn">${T("Flip the hit card","Retourner la carte top")}</button>`;$("#flipBtn").onclick=()=>onCard(nCommons)}
+    controls.innerHTML=`<button class="btn gold" id="flipBtn">${T(REVEAL_LABEL.en,REVEAL_LABEL.fr)}</button>`;$("#flipBtn").onclick=()=>onCard(nCommons)}
   O.applyLang(O.lang(),false);
 }
 /* Stage 2 (flip): calm for grey/blue; push-in, slow-mo, shockwave and glints scale up for purple, gold, prismatic. */
@@ -227,9 +229,9 @@ function finish(skipped){
   <p class="small muted">${T("Demo only. No card, credit or money changes hands. Values are Carta Magica Ottawa store prices (10 Nov 2026 export). Low tiers draw from a sample of the pool.","Démo seulement. Aucune carte, aucun crédit ni argent n'est échangé. Valeurs : prix en magasin Ouvrium Ottawa (export du 10 nov. 2026). Les paliers bas utilisent un échantillon du stock.")}</p></div>`;
   O.applyLang(O.lang(),false);
   $$("#choice button").forEach(b=>b.onclick=()=>{$$("#choice button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel");const c=b.dataset.c;
-    cards.forEach(cd=>O.vaultAdd({...cd,pack:pack.name}));
-    if(c==="sell"){const nm=cards.map(x=>x.name.split(" - ")[0]).join(", ");if(O.creditEarn)O.creditEarn(credit,`Trade-in 90%: ${nm}`,`Échange 90 % : ${nm}`);else O.addCredit(credit);const ac=$("#after .card");if(ac&&O.root!=null)ac.insertAdjacentHTML("beforeend",`<p class="small" id="spendLinks">${T("Spend your credit:","Utilise ton crédit :")} <a href="${O.root}packs.html">${T("on packs","sur des paquets")}</a> · <a href="${O.root}shop/">${T("on cards in the shop","sur des cartes de la boutique")}</a> · <a href="${O.root}credit/">${T("balance and history","solde et historique")}</a></p>`),O.applyLang(O.lang(),false);const v=O.vault();for(let i=0;i<cards.length;i++)v[i].status="sold";O.LS.set("ouv_vault",v);O.toast(O.t(`Demo: ${O.money(credit,2)} store credit added. Trade-ins are final.`,`Démo : ${O.money(credit,2)} de crédit ajouté. Les échanges sont définitifs.`))}
-    else O.toast(O.t("Demo: saved to your demo vault.","Démo : ajouté à ton coffre démo."));
+    cards.forEach(cd=>O.collectionAdd({...cd,pack:pack.name}));
+    if(c==="sell"){const nm=cards.map(x=>x.name.split(" - ")[0]).join(", ");if(O.creditEarn)O.creditEarn(credit,`Trade-in 90%: ${nm}`,`Échange 90 % : ${nm}`);else O.addCredit(credit);const ac=$("#after .card");if(ac&&O.root!=null)ac.insertAdjacentHTML("beforeend",`<p class="small" id="spendLinks">${T("Spend your credit:","Utilise ton crédit :")} <a href="${O.root}packs.html">${T("on packs","sur des paquets")}</a> · <a href="${O.root}shop/">${T("on cards in the shop","sur des cartes de la boutique")}</a> · <a href="${O.root}credit/">${T("balance and history","solde et historique")}</a></p>`),O.applyLang(O.lang(),false);const v=O.collection();for(let i=0;i<cards.length;i++)v[i].status="sold";O.LS.set("ouv_vault",v);O.toast(O.t(`Demo: ${O.money(credit,2)} store credit added. Trade-ins are final.`,`Démo : ${O.money(credit,2)} de crédit ajouté. Les échanges sont définitifs.`))}
+    else O.toast(O.t("Demo: saved to your demo collection.","Démo : ajouté à ta collection démo."));
     $$("#choice button").forEach(x=>x.disabled=true)});
   $("#share").onclick=()=>shareImage(hit,tot);
   $("#again").onclick=reset;

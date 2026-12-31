@@ -151,6 +151,218 @@ def check_containment(page, kind, vw, failures):
         for e in res["errors"]:
             failures.append(f"{kind} containment @ {vw}px ({state}): {e}")
 
+# Normalized face regions within each original spotlight image: left, top, right, bottom.
+ROTATION = {
+    "yugioh": {
+        "art": "assets/brands/official/blue_eyes_white_dragon.png",
+        "pack": "pack-yugioh-25.html", "price": "$25",
+        "faces": [(0.355, 0.185, 0.535, 0.455)],
+    },
+    "onepiece": {
+        "art": "assets/brands/official/ace_luffy_onepiece.png",
+        "pack": "pack-onepiece-25.html", "price": "$25",
+        "faces": [(0.380, 0.185, 0.470, 0.350), (0.595, 0.195, 0.695, 0.320)],
+    },
+    "pokemon": {
+        "art": "assets/brands/official/mega_charizard_y_retailer_kit.png",
+        "pack": "pack-pokemon-25.html", "price": "$25",
+        "faces": [(0.715, 0.425, 0.830, 0.580)],
+    },
+    "gundam": {
+        "art": "assets/brands/official/pad_barbatos_lupus_nolabel.png",
+        "pack": "pack-gundam-5.html", "price": "$5",
+        "faces": [(0.535, 0.375, 0.630, 0.535)],
+    },
+}
+
+ROTATION_JS = r"""({brand, expected}) => {
+  const errors = [];
+  const visible = e => {
+    if (!e || !e.getClientRects().length) return false;
+    for (let n = e; n && n.nodeType === 1; n = n.parentElement) {
+      const cs = getComputedStyle(n);
+      if (cs.display === 'none' || cs.visibility === 'hidden' || parseFloat(cs.opacity) === 0) return false;
+    }
+    return true;
+  };
+  const panels = [...document.querySelectorAll('#spotlight [data-spotlight]')];
+  const shown = panels.filter(visible);
+  if (shown.length !== 1 || shown[0].dataset.spotlight !== brand)
+    return {errors:[ 'expected only ' + brand + ' to be visible, got ' + shown.map(p => p.dataset.spotlight).join(',') ]};
+  const sp = shown[0], img = sp.querySelector('.sp-char');
+  if (!img || !img.complete || !img.naturalWidth) return {errors:['spotlight image did not load']};
+  const src = new URL(img.currentSrc || img.src, location.href).pathname;
+  if (!src.endsWith('/' + expected.art)) errors.push('unexpected art ' + src);
+  const cta = sp.querySelector('.cta-row a.btn.gold');
+  if (!cta) errors.push('missing CTA');
+  else {
+    const href = new URL(cta.href).pathname;
+    if (!href.endsWith('/' + expected.pack)) errors.push('unexpected CTA link ' + href);
+    const en = cta.querySelector('[data-l="en"]');
+    if (!en || en.textContent.trim() !== 'Reveal your card') errors.push('unexpected CTA text');
+    if (![...document.querySelectorAll('#lineup .drop')].some(a => a.getAttribute('href').split('?')[0] === expected.pack))
+      errors.push('CTA is not a live lineup pack');
+  }
+  if (sp.querySelector('.sp-stub b [data-l="en"]')?.textContent.trim() !== expected.price)
+    errors.push('unexpected price');
+
+  const C = img.getBoundingClientRect(), S = sp.getBoundingClientRect();
+  const next = document.querySelector('#lineup').getBoundingClientRect();
+  const cs = getComputedStyle(img);
+  let w = C.width, h = C.height, x = C.left, y = C.top;
+  if (cs.objectFit === 'contain' || cs.objectFit === 'cover') {
+    const ratios = [C.width / img.naturalWidth, C.height / img.naturalHeight];
+    const scale = cs.objectFit === 'contain' ? Math.min(...ratios) : Math.max(...ratios);
+    w = img.naturalWidth * scale; h = img.naturalHeight * scale;
+    const pos = cs.objectPosition.split(' ').map(v => {
+      if (v === 'left' || v === 'top') return 0;
+      if (v === 'right' || v === 'bottom') return 1;
+      if (v === 'center') return .5;
+      return parseFloat(v) / 100;
+    });
+    x += (C.width - w) * pos[0]; y += (C.height - h) * pos[1];
+  }
+  const overlap = (a,b) => a.left < b.right - .5 && a.right > b.left + .5 &&
+                           a.top < b.bottom - .5 && a.bottom > b.top + .5;
+  if (C.left < S.left - 1 || C.right > S.right + 1 || C.bottom > S.bottom + 1)
+    errors.push('character extends outside the panel sides or bottom');
+  if (C.bottom > next.top + 1) errors.push('character overlaps the lineup');
+  if (innerWidth <= 900) {
+    if (C.top >= S.top - 8) errors.push('mobile character does not rise above the frame');
+    for (let el = img.parentElement; el; el = el.parentElement) {
+      const st = getComputedStyle(el);
+      if (st.overflowX !== 'visible' || st.overflowY !== 'visible')
+        errors.push('mobile character clipped by ' + (el.className || el.tagName));
+    }
+  }
+  if (document.documentElement.scrollWidth > innerWidth) errors.push('horizontal overflow');
+
+  const faces = expected.faces.map((f,i) => {
+    const face = {left:x+f[0]*w, top:y+f[1]*h, right:x+f[2]*w, bottom:y+f[3]*h};
+    if (face.left < Math.max(0,C.left) - .5 || face.right > Math.min(innerWidth,C.right) + .5 ||
+        face.top < C.top - .5 || face.bottom > C.bottom + .5)
+      errors.push('face ' + (i+1) + ' is cropped');
+    return face;
+  });
+
+  const label = e => e.tagName.toLowerCase() + (e.id ? '#' + e.id : '') +
+    (typeof e.className === 'string' && e.className.trim() ? '.' + e.className.trim().split(/\s+/).join('.') : '');
+  const check = (rect, e, kind) => {
+    if (rect.width <= 0 || rect.height <= 0) return;
+    faces.forEach((face,i) => {
+      if (overlap(face,rect)) errors.push('face ' + (i+1) + ' covered by ' + kind + ' ' + label(e));
+    });
+  };
+  for (const e of document.body.querySelectorAll('*')) {
+    if (e === img || e.contains(img) || ['SCRIPT','STYLE','NOSCRIPT'].includes(e.tagName) || !visible(e)) continue;
+    // Only check separately painted elements; transparent layout wrappers are not overlays.
+    if (e.matches('img,picture,video,canvas,svg,.sp-stub,.pill,.btn,.sp-card,.bc-card')) {
+      check(e.getBoundingClientRect(), e, 'media or badge');
+      continue;
+    }
+    if (e.closest('svg')) continue;
+    const st = getComputedStyle(e);
+    const bg = st.backgroundColor;
+    const hasBg = bg && bg !== 'transparent' && bg !== 'rgba(0, 0, 0, 0)';
+    if (sp.contains(e) || e.closest('#spotlight')) {
+      if (hasBg || st.backgroundImage !== 'none') check(e.getBoundingClientRect(), e, 'overlay');
+    } else {
+      const r = e.getBoundingClientRect();
+      if ((st.position === 'fixed' || st.position === 'sticky') && (hasBg || st.backgroundImage !== 'none'))
+        check(r,e,'overlay');
+    }
+    for (const pseudo of ['::before','::after']) {
+      const ps = getComputedStyle(e,pseudo);
+      if (ps.content && ps.content !== 'none' && ps.content !== 'normal' && ps.display !== 'none' &&
+          e.closest('#spotlight')) {
+        const r = e.getBoundingClientRect();
+        // Conservatively fail when a spotlight pseudo-element could paint over a face.
+        if (ps.backgroundImage !== 'none' || (ps.backgroundColor !== 'transparent' && ps.backgroundColor !== 'rgba(0, 0, 0, 0)'))
+          check(r,e,'pseudo-element');
+      }
+    }
+  }
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  while (walker.nextNode()) {
+    const node = walker.currentNode, parent = node.parentElement;
+    if (!node.textContent.trim() || !parent || ['SCRIPT','STYLE','NOSCRIPT'].includes(parent.tagName) || !visible(parent)) continue;
+    const range = document.createRange();
+    range.selectNodeContents(node);
+    for (const rect of range.getClientRects()) check(rect,parent,'text');
+  }
+  const section = document.querySelector('#spotlight').getBoundingClientRect();
+  return {errors, faces, clip:{
+    x:Math.max(0,section.left+scrollX),
+    y:Math.max(0,Math.min(section.top,C.top)+scrollY),
+    width:Math.min(innerWidth,section.right)-Math.max(0,section.left),
+    height:section.bottom-Math.min(section.top,C.top)
+  }};
+}"""
+
+
+def check_rotation(browser, port, out, failures):
+    base = f"http://127.0.0.1:{port}/index.html"
+    for vw, vh in [(390, 844), (1440, 900)]:
+        ctx = browser.new_context(viewport={"width": vw, "height": vh}, device_scale_factor=1,
+                                  reduced_motion="reduce")
+        page = ctx.new_page()
+        for brand, expected in ROTATION.items():
+            page.goto(f"{base}?spotlight={brand}", wait_until="networkidle", timeout=30000)
+            dismiss_gates(page)
+            sp = page.locator(f'#spotlight [data-spotlight="{brand}"]')
+            try:
+                sp.locator(".sp-char").evaluate("(img) => { img.loading = 'eager'; return img.decode(); }")
+            except Exception as exc:
+                failures.append(f"spotlight {brand} @ {vw}px: image failed to load: {exc}")
+                continue
+            # Center the panel in a tall enough viewport so fixed headers do not cover the screenshot.
+            page.set_viewport_size({"width": vw, "height": 1400 if vw == 390 else 1200})
+            page.evaluate("""() => {
+                const s = document.querySelector('#spotlight');
+                window.scrollTo(0, s.getBoundingClientRect().top + scrollY - 180);
+            }""")
+            page.wait_for_timeout(200)
+            result = page.evaluate(ROTATION_JS, {"brand": brand, "expected": expected})
+            print(f"ASSERT {vw} spotlight {brand}: containment and faces, {len(result['errors'])} error(s)")
+            failures.extend(f"spotlight {brand} @ {vw}px: {e}" for e in result["errors"])
+            if "clip" in result:
+                path = os.path.join(out, f"spotlight-{brand}-{vw}.png")
+                page.screenshot(path=path, clip=result["clip"], full_page=True)
+                print(f"SAVED {path}")
+        page.set_viewport_size({"width": vw, "height": vh})
+        ctx.close()
+
+        nojs = browser.new_context(viewport={"width": vw, "height": vh}, java_script_enabled=False)
+        npage = nojs.new_page()
+        npage.goto(base, wait_until="networkidle", timeout=30000)
+        shown = [b for b in ROTATION if npage.locator(f'#spotlight [data-spotlight="{b}"]').is_visible()]
+        print(f"ASSERT {vw} spotlight without JavaScript: {shown}")
+        if shown != ["yugioh"]:
+            failures.append(f"spotlight without JavaScript @ {vw}px: expected yugioh, got {shown}")
+        nojs.close()
+
+        clock = browser.new_context(viewport={"width": vw, "height": vh}, timezone_id="Asia/Tokyo")
+        clock.add_init_script("""(() => {
+            const RealDate = Date;
+            const fixed = RealDate.parse('2027-01-01T04:30:00Z');
+            class FixedDate extends RealDate {
+              constructor(...args) { if (args.length) super(...args); else super(fixed); }
+              static now() { return fixed; }
+            }
+            window.Date = FixedDate;
+        })();""")
+        cp = clock.new_page()
+        for suffix, expected_brand in [
+            ("", "yugioh"), ("?spotlight=unknown", "yugioh"), ("?spotlight=pokemon", "pokemon")
+        ]:
+            cp.goto(base + suffix, wait_until="networkidle", timeout=30000)
+            shown = cp.locator("#spotlight [data-spotlight]:not([hidden])").evaluate_all(
+                "els => els.map(e => e.dataset.spotlight)")
+            if shown != [expected_brand]:
+                failures.append(f"spotlight default/override @ {vw}px {suffix!r}: expected {expected_brand}, got {shown}")
+        clock.close()
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--before", default="/workspace/drift-audit/e523314")
@@ -194,7 +406,7 @@ def main():
             pg.goto(f"http://127.0.0.1:{port_after}/index.html", wait_until="networkidle")
             dismiss_gates(pg)
             m1440 = pg.evaluate("""() => {
-                const sp = document.querySelector('#spotlight .sp.sp-static');
+                const sp = document.querySelector('#spotlight .sp.sp-static:not([hidden])');
                 const sph = sp ? parseFloat(getComputedStyle(sp.querySelector('.sp-h')).fontSize) : 0;
                 const spImg = sp ? sp.querySelector('.sp-char') : null;
                 const spRect = sp ? sp.getBoundingClientRect() : null;
@@ -274,7 +486,7 @@ def main():
                 failures.append(f"Item A mobile hero art width < 126px (target ~136px): {mhero}")
             mspot390 = pg390.evaluate("""() => {
                 const box = e => { const b = e.getBoundingClientRect(); return {t:b.top+scrollY, b:b.bottom+scrollY, l:b.left, r:b.right}; };
-                const sp = document.querySelector('.sp.sp-static');
+                const sp = document.querySelector('#spotlight .sp.sp-static:not([hidden])');
                 const ch = sp.querySelector('.sp-char');
                 const art = sp.querySelector('.sp-art');
                 const next = document.querySelector('#lineup');
@@ -309,7 +521,7 @@ def main():
             dismiss_gates(pgs)
             mspot1440 = pgs.evaluate("""() => {
                 const box = e => { const b = e.getBoundingClientRect(); return {t:b.top+scrollY, b:b.bottom+scrollY, l:b.left, r:b.right}; };
-                const sp = document.querySelector('.sp.sp-static');
+                const sp = document.querySelector('#spotlight .sp.sp-static:not([hidden])');
                 const ch = sp.querySelector('.sp-char');
                 const next = document.querySelector('#lineup');
                 const S = box(sp), C = box(ch), N = box(next);
@@ -329,6 +541,9 @@ def main():
                     or mspot1440["overlapsNext"] or mspot1440["hitsLineupCard"]):
                 failures.append(f"Desktop spotlight character falls below the panel or overlaps the lineup: {mspot1440}")
             ctxs.close()
+
+            # 4c. Every daily rotation brand: containment and uncovered faces
+            check_rotation(browser, port_after, args.out, failures)
 
             # 5. Zero horizontal overflow across 320, 375, 390, 414, 1440
             overflow_pages = ["index.html", "packs.html", "pack-pokemon-25.html", "collection.html", "backdrops.html", "verify.html"]

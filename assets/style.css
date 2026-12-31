@@ -2135,3 +2135,56 @@ video.yg25-vid{background:none}
 
 /* Creative Studio v3: stretch pack art areas across centered mobile tiles */
 .pack-tile > .art{align-self:stretch;width:calc(100% + 36px)}
+
+/* Daily spotlight: large pop-out art, with faces clear of text and badges */
+#spotlight .sp-daily[hidden]{display:none!important}
+#spotlight .sp.sp-daily{
+  background:radial-gradient(62% 110% at 78% 58%,rgba(223,175,72,.14),rgba(var(--sp-glow),.34) 44%,rgba(12,15,24,.94) 84%),linear-gradient(135deg,var(--s2),#090c14 70%)
+}
+#spotlight [data-spotlight="yugioh"]{--sp-ratio:1.365385}
+#spotlight [data-spotlight="onepiece"]{--sp-ratio:1.25}
+#spotlight [data-spotlight="pokemon"]{--sp-ratio:1.282387}
+#spotlight [data-spotlight="gundam"]{--sp-ratio:1.642469}
+
+#spotlight .sp-wrap .sp.sp-daily .sp-char-wrap{
+  position:absolute!important;left:auto!important;right:0!important;bottom:0!important;top:auto!important;
+  width:128%!important;height:auto!important;aspect-ratio:var(--sp-ratio)!important;max-width:none!important
+}
+#spotlight .sp-wrap .sp.sp-daily .sp-char-wrap .sp-char{
+  object-fit:contain!important;object-position:50% 100%!important;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 14%,#000 96%,transparent 100%),linear-gradient(to top,transparent 0%,#000 10%)!important;
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent 0%,#000 14%,#000 96%,transparent 100%),linear-gradient(to top,transparent 0%,#000 10%)!important;
+  mask-composite:intersect;
+}
+@media (min-width:901px){
+  #spotlight .sp.sp-daily{grid-template-columns:100px minmax(0,1fr) minmax(0,51%);min-height:0}
+  #spotlight .sp.sp-daily .sp-art{min-height:420px}
+  #spotlight .sp.sp-daily .sp-copy{justify-content:center;padding:22px 16px 22px 24px}
+  #spotlight .sp.sp-daily h2.sp-h{font-size:clamp(48px,3.6vw,52px);overflow-wrap:break-word}
+  #spotlight .sp-wrap .sp.sp-daily .sp-char-wrap{
+    width:108%!important;top:-44px!important;bottom:0!important;height:auto!important;aspect-ratio:auto!important
+  }
+  #spotlight .sp-wrap .sp.sp-daily .sp-char-wrap .sp-char{
+    position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+    object-fit:cover!important;object-position:60% 0%!important
+  }
+  #spotlight .sp-wrap .sp.sp-daily[data-spotlight="pokemon"] .sp-char-wrap .sp-char{object-position:90% 0%!important}
+  #spotlight .sp-wrap .sp.sp-daily[data-spotlight="gundam"] .sp-char-wrap{width:120%!important}
+  #spotlight .sp-wrap .sp.sp-daily[data-spotlight="gundam"] .sp-char-wrap .sp-char{object-position:80% 50%!important}
+  #spotlight .sp-wrap .sp.sp-daily .sp-char-wrap .sp-char{
+    -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 28%,#000 97%,transparent 100%),linear-gradient(to top,transparent 0%,#000 8%)!important;
+    mask-image:linear-gradient(to right,transparent 0%,#000 28%,#000 97%,transparent 100%),linear-gradient(to top,transparent 0%,#000 8%)!important
+  }
+}
+@media (max-width:900px){
+  #spotlight .sp-wrap .sp.sp-daily .sp-char-wrap{
+    right:0!important;left:0!important;width:100%!important;
+    top:-44px!important;bottom:auto!important;height:auto!important
+  }
+  #spotlight .sp.sp-daily{container-type:inline-size}
+  #spotlight .sp-wrap .sp.sp-daily .sp-art{
+    height:calc(100cqw / var(--sp-ratio) - 40px)!important;min-height:0!important
+  }
+  #spotlight .sp-wrap .sp.sp-daily .sp-copy{padding-top:20px}
+}

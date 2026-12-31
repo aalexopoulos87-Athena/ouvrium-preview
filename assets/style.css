@@ -262,7 +262,7 @@ td.pos{color:#9fe3b0}td.neg{color:#ffb4b4}
 
 @media (prefers-reduced-motion:reduce){.sitem,.sitem:hover{transition:none;transform:none}}
 
-/* ===== Home v3 (16 Nov 2026): PAX-style drop calendar. Ticket stubs + pop-out art reused from the Ottawa storefront preview Events tab ===== */
+/* ===== Home v3 (16 Nov 2026): PAX-style drop calendar. Pack stubs + pop-out art reused from the Ottawa storefront preview Events tab ===== */
 .h3-hero{position:relative;overflow:hidden;padding:46px 0 40px;background:radial-gradient(1200px 500px at 80% -10%,rgba(223,175,72,.20),transparent 60%),#0b0b0b}
 .h3-blobs i{position:absolute;border-radius:50%;filter:blur(40px);opacity:.45;pointer-events:none}
 .h3-blobs i:nth-child(1){width:340px;height:340px;left:-80px;top:40px;background:#ff4d8d}
@@ -1193,7 +1193,7 @@ td.pos{color:#9fe3b0}td.neg{color:#ffb4b4}
 
 /* ===== 17 Nov 2026 (g): shop category heroes reuse homepage spotlight art =====
    Same gold frame, pop-out, CSS crop/masks and FX as the daily spotlight.
-   Official art is unaltered. The weekday ticket stub is hidden — this is a
+   Official art is unaltered. The weekday drop stub is hidden — this is a
    category page, not the daily front-page rotation. */
 .shop-page,
 section.shop{overflow:visible}
@@ -2025,3 +2025,166 @@ video.yg25-vid{background:none}
   .week .wk-l{gap:4px}.week .wk-l a{padding:3px 7px;font-size:11.5px}
 }
 
+/* === Dec 19 art direction restore (selective rebuild) === */
+/* Item A: keep .hp full-stretch on mobile so hero pack video stays ~136px wide (overrides fixes2.css a[href]{align-items:center}) */
+@media (max-width:900px), (pointer:coarse){
+  a.hp{display:flex;align-items:stretch;justify-content:flex-start}
+  .hp .hp-art{width:100%}
+}
+
+/* Item 1: static spotlight (same gold frame + pop-out character framing as Dec 19 sp[data-sp="2"]) */
+.sp.sp-static{
+  overflow:visible;
+  border-color:rgba(223,175,72,.65);
+  background:radial-gradient(62% 110% at 78% 58%,rgba(223,175,72,.18),rgba(181,43,32,.34) 44%,rgba(12,15,24,.94) 84%),linear-gradient(135deg,#2a1014,#090c14 70%);
+  box-shadow:0 24px 60px rgba(0,0,0,.6),0 0 32px rgba(223,175,72,.18)
+}
+.sp.sp-static .sp-h{font-size:clamp(34px,4.8vw,58px);font-weight:900;line-height:1.02;letter-spacing:-.02em}
+.sp.sp-static .sp-art{overflow:visible;background:transparent;border-radius:0 22px 22px 0;min-height:360px}
+.sp.sp-static .sp-char-wrap{
+  position:absolute;right:0;bottom:0;width:128%;height:112%;max-width:none;z-index:3;pointer-events:none
+}
+.sp.sp-static .sp-char-wrap .sp-char{
+  position:relative !important;z-index:1;inset:auto !important;
+  top:auto !important;right:auto !important;bottom:auto !important;left:auto !important;
+  display:block !important;
+  width:100% !important;height:100% !important;
+  max-width:none !important;max-height:none !important;
+  object-fit:cover !important;object-position:right 82% !important;
+  -webkit-mask-image:
+    linear-gradient(to right, transparent 0%, #000 35%, #000 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%) !important;
+  -webkit-mask-composite:source-in;
+  mask-image:
+    linear-gradient(to right, transparent 0%, #000 35%, #000 88%, transparent 100%),
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 88%, transparent 100%) !important;
+  mask-composite:intersect;mask-mode:alpha;
+  animation:none !important;transform:none !important;filter:none !important;
+  background:transparent;
+}
+.sp.sp-static .sp-copy{position:relative;z-index:4}
+@media (max-width:900px){
+  .h3-spot{overflow:visible}
+  .sp.sp-static .sp-art{min-height:240px;overflow:visible;border-radius:22px 22px 0 0}
+  .sp.sp-static .sp-char-wrap{
+    position:absolute;left:4%;right:4%;top:auto;bottom:0;width:92%;height:118%;
+    max-width:none;margin:0
+  }
+}
+
+/* Items 3 & 6: inline-SVG foil pack cards, gold rims & resting glow */
+.foil-pack{
+  display:block;width:100%;height:auto;
+  filter:drop-shadow(0 16px 24px rgba(0,0,0,.65)) drop-shadow(0 0 18px rgba(223,175,72,.24));
+  transition:transform .35s cubic-bezier(.2,.8,.2,1),filter .35s ease
+}
+.drop{
+  border:1.5px solid rgba(223,175,72,.48);
+  box-shadow:0 14px 34px rgba(0,0,0,.48),0 0 20px rgba(223,175,72,.12)
+}
+.drop:hover{
+  border-color:rgba(223,175,72,.82);
+  box-shadow:0 18px 42px rgba(0,0,0,.58),0 0 28px rgba(223,175,72,.24)
+}
+.drop-pop .foil-pack{width:92px;transform:rotate(-6deg)}
+.drop:hover .drop-pop .foil-pack{transform:rotate(-2deg) translateY(-6px) scale(1.04)}
+
+.pack-tile{
+  border:1.5px solid rgba(223,175,72,.45);
+  background:radial-gradient(120% 70% at 75% 0%,var(--stage1),var(--stage2) 68%,#080a12);
+  box-shadow:0 14px 32px rgba(0,0,0,.48),0 0 18px rgba(223,175,72,.14);
+  overflow:hidden
+}
+.pack-tile:hover{
+  border-color:rgba(223,175,72,.85);
+  box-shadow:0 18px 42px rgba(0,0,0,.6),0 0 26px rgba(223,175,72,.26)
+}
+.pack-tile .art{
+  position:relative;height:220px;margin:-18px -18px 12px;
+  display:flex;align-items:center;justify-content:center;overflow:hidden;
+  background:radial-gradient(130% 90% at 70% 10%,var(--stage1),var(--stage2) 72%,#070910);
+  border-bottom:1px solid rgba(223,175,72,.35)
+}
+.pack-tile .art .foil-pack{width:130px;transform:rotate(-4deg)}
+.pack-tile:hover .art .foil-pack{transform:rotate(-1deg) translateY(-4px) scale(1.04)}
+
+/* Prevent any horizontal overflow on small viewports (320-414px) */
+.h3-brands,.h3-today,.h3-week,.h3-up{overflow-x:clip}
+.h3-spot{overflow-x:clip}
+@media (max-width:900px){.h3-spot{overflow:visible}}
+
+/* Creative Studio v2: brand-card glow, lineup card backs */
+#brands .bc-card::before{
+  content:"";position:absolute;inset:-28px;z-index:-1;pointer-events:none;
+  background:radial-gradient(closest-side,var(--s1),transparent 72%);
+  opacity:.75
+}
+#brands .bc-card .off-card{
+  box-shadow:0 0 0 2px var(--gold-hi),0 0 0 5px var(--s1),0 0 22px 6px color-mix(in srgb,var(--s1) 70%,transparent),0 12px 18px rgba(0,0,0,.6)
+}
+.drop:has(.drop-pop .off-card) .drop-pop{
+  top:50%;bottom:auto;right:18px;transform:translateY(-50%);
+  height:85%;width:auto;max-width:32%;
+  display:flex;align-items:center;justify-content:center
+}
+.drop:has(.drop-pop .off-card):hover .drop-pop{transform:translateY(calc(-50% - 2px))}
+.drop-pop .off-card{width:100%;height:auto;max-width:100%;max-height:100%;object-fit:contain;transform:rotate(6deg) scale(.86)}
+@media (max-width:600px){
+  .drop-body{padding-right:46%}
+}
+
+/* Creative Studio v3: stretch pack art areas across centered mobile tiles */
+.pack-tile > .art{align-self:stretch;width:calc(100% + 36px)}
+
+/* Daily spotlight: large pop-out art, with faces clear of text and badges */
+#spotlight .sp-daily[hidden]{display:none!important}
+#spotlight .sp.sp-daily{
+  background:radial-gradient(62% 110% at 78% 58%,rgba(223,175,72,.14),rgba(var(--sp-glow),.34) 44%,rgba(12,15,24,.94) 84%),linear-gradient(135deg,var(--s2),#090c14 70%)
+}
+#spotlight [data-spotlight="yugioh"]{--sp-ratio:1.365385}
+#spotlight [data-spotlight="onepiece"]{--sp-ratio:1.25}
+#spotlight [data-spotlight="pokemon"]{--sp-ratio:1.282387}
+#spotlight [data-spotlight="gundam"]{--sp-ratio:1.642469}
+
+#spotlight .sp-wrap .sp.sp-daily .sp-char-wrap{
+  position:absolute!important;left:auto!important;right:0!important;bottom:0!important;top:auto!important;
+  width:128%!important;height:auto!important;aspect-ratio:var(--sp-ratio)!important;max-width:none!important
+}
+#spotlight .sp-wrap .sp.sp-daily .sp-char-wrap .sp-char{
+  object-fit:contain!important;object-position:50% 100%!important;
+  -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 14%,#000 96%,transparent 100%),linear-gradient(to top,transparent 0%,#000 10%)!important;
+  -webkit-mask-composite:source-in;
+  mask-image:linear-gradient(to right,transparent 0%,#000 14%,#000 96%,transparent 100%),linear-gradient(to top,transparent 0%,#000 10%)!important;
+  mask-composite:intersect;
+}
+@media (min-width:901px){
+  #spotlight .sp.sp-daily{grid-template-columns:100px minmax(0,1fr) minmax(0,51%);min-height:0}
+  #spotlight .sp.sp-daily .sp-art{min-height:420px}
+  #spotlight .sp.sp-daily .sp-copy{justify-content:center;padding:22px 16px 22px 24px}
+  #spotlight .sp.sp-daily h2.sp-h{font-size:clamp(48px,3.6vw,52px);overflow-wrap:break-word}
+  #spotlight .sp-wrap .sp.sp-daily .sp-char-wrap{
+    width:108%!important;top:-44px!important;bottom:0!important;height:auto!important;aspect-ratio:auto!important
+  }
+  #spotlight .sp-wrap .sp.sp-daily .sp-char-wrap .sp-char{
+    position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+    object-fit:cover!important;object-position:60% 0%!important
+  }
+  #spotlight .sp-wrap .sp.sp-daily[data-spotlight="pokemon"] .sp-char-wrap .sp-char{object-position:90% 0%!important}
+  #spotlight .sp-wrap .sp.sp-daily[data-spotlight="gundam"] .sp-char-wrap{width:120%!important}
+  #spotlight .sp-wrap .sp.sp-daily[data-spotlight="gundam"] .sp-char-wrap .sp-char{object-position:80% 50%!important}
+  #spotlight .sp-wrap .sp.sp-daily .sp-char-wrap .sp-char{
+    -webkit-mask-image:linear-gradient(to right,transparent 0%,#000 28%,#000 97%,transparent 100%),linear-gradient(to top,transparent 0%,#000 8%)!important;
+    mask-image:linear-gradient(to right,transparent 0%,#000 28%,#000 97%,transparent 100%),linear-gradient(to top,transparent 0%,#000 8%)!important
+  }
+}
+@media (max-width:900px){
+  #spotlight .sp-wrap .sp.sp-daily .sp-char-wrap{
+    right:0!important;left:0!important;width:100%!important;
+    top:-44px!important;bottom:auto!important;height:auto!important
+  }
+  #spotlight .sp.sp-daily{container-type:inline-size}
+  #spotlight .sp-wrap .sp.sp-daily .sp-art{
+    height:calc(100cqw / var(--sp-ratio) - 40px)!important;min-height:0!important
+  }
+  #spotlight .sp-wrap .sp.sp-daily .sp-copy{padding-top:20px}
+}

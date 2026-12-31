@@ -7,3 +7,29 @@
 .pull-list{list-style:none;padding:0;margin:0 0 20px}
 .pull-list li{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:8px 0;border-bottom:1px solid var(--line)}
 #demoPulls{max-width:1160px;margin:24px auto 0;padding:0 20px}
+
+/* === Dec 19 art restore: Item D (verify page colored header & gold-rimmed cards, CSS only) === */
+main > section:first-child{
+  background:radial-gradient(120% 90% at 50% 0%,rgba(223,175,72,.16),rgba(18,28,54,.68) 52%,transparent 85%);
+  border-bottom:1px solid rgba(223,175,72,.28)
+}
+.vf{
+  background:radial-gradient(120% 80% at 50% 0%,rgba(223,175,72,.11),rgba(10,13,24,.94) 70%);
+  border:1.5px solid rgba(223,175,72,.48);
+  border-radius:18px;
+  padding:20px 22px;
+  box-shadow:0 16px 38px rgba(0,0,0,.5)
+}
+.vf-out{
+  background:rgba(8,11,20,.85);
+  border:1px solid rgba(223,175,72,.35);
+  border-radius:14px;
+  padding:14px 16px
+}
+#demoPulls{
+  background:radial-gradient(120% 80% at 50% 0%,rgba(223,175,72,.09),rgba(10,13,24,.92) 70%);
+  border:1.5px solid rgba(223,175,72,.42);
+  border-radius:18px;
+  padding:18px 22px;
+  box-shadow:0 14px 34px rgba(0,0,0,.46)
+}

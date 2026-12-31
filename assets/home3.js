@@ -29,7 +29,7 @@
   function spot(){
     var L=fr()?'fr':'en', now=new Date(), td=now.getDay(), d=spSel===null?td:spSel;
     var mon=new Date(now); mon.setHours(12,0,0,0); mon.setDate(now.getDate()-((now.getDay()+6)%7));
-    document.querySelectorAll('.sp').forEach(function(el){
+    document.querySelectorAll('.sp[data-sp]').forEach(function(el){
       var k=+el.getAttribute('data-sp'), on=k===d; el.hidden=!on; el.classList.toggle('is-today',k===td);
       if(on){var dt=new Date(mon); dt.setDate(mon.getDate()+((k+6)%7));
         el.querySelector('[data-sp-d]').textContent=dt.getDate(); el.querySelector('[data-sp-m]').textContent=MO[L][dt.getMonth()];
